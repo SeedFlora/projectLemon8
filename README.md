@@ -98,12 +98,19 @@ Buka: `http://127.0.0.1:7899`
 ## 7) Struktur Folder Kunci
 
 ```text
+pipeline_lemon8_transformers.py
+lemon8_ml_research_ready (1).py
+Lemon8 Olah Data New (2).xlsx
+lemon 8 logo.png
 outputs/
   balanced_training_data.csv
+  Lemon8_Olah_Data_Cleaned_LLM.xlsx
   model_metrics.json
   best_model_info.json
+  deploy_to_hf.py
   hf_space/
     app.py
+    requirements.txt
 docs/
   screenshots/
     01_home_prediksi.png

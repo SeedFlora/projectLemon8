@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+
+outputs/models/
+outputs/**/__pycache__/
+outputs/~$*.xlsx
+
+docs/journal_candidates.csv
+outputs/hf_space/gradio_stdout.log
+outputs/hf_space/gradio_stderr.log
