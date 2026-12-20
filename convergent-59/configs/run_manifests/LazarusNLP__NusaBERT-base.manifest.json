@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "key": "nusabert_base",
+    "name": "NusaBERT-base",
+    "family": "Indonesian and regional-language continued-pretrained BERT",
+    "model_id": "LazarusNLP/NusaBERT-base",
+    "revision": "e52beecf63a65daeae103c4fe8ad6edbf3e9743b",
+    "release_date": "2024-03-04",
+    "release_evidence": "First paper submission, not an exact checkpoint public-release claim.",
+    "parameters": 110675488,
+    "model_type": "bert",
+    "hidden_size": 768,
+    "indonesian_evidence": "Indonesian and regional Indonesian languages explicitly listed by publisher.",
+    "license": "apache-2.0",
+    "trust_remote_code": false,
+    "native_transformers": true,
+    "native_code_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+    "pooling": "masked_mean",
+    "prefix": "",
+    "lora_target_modules": [
+      "query",
+      "value"
+    ],
+    "load_kwargs": {
+      "use_safetensors": true,
+      "add_pooling_layer": false
+    },
+    "compatibility_notes": "Standard native BERT. This is a 2024 domain/language reference, not a 2026 model. Smallest total parameter count of the five.",
+    "sources": {
+      "model": "https://huggingface.co/LazarusNLP/NusaBERT-base",
+      "api": "https://huggingface.co/api/models/LazarusNLP/NusaBERT-base",
+      "paper": "https://arxiv.org/abs/2403.01817",
+      "code": "https://github.com/huggingface/transformers/blob/e7b5b964e6f64923f2770208178f3ed367978895/src/transformers/models/bert/modeling_bert.py"
+    }
+  },
+  "model_id": "LazarusNLP/NusaBERT-base",
+  "training_settings": {
+    "tuning": "lora",
+    "rank": 4,
+    "epochs": 3,
+    "max_length": 128,
+    "batch_size": 4,
+    "eval_batch_size": 2,
+    "accumulation": 4,
+    "balance": "auto",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "quantization": "none",
+    "gradient_checkpointing": true,
+    "head_dropout": 0.1,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "lora_target_modules": "all-linear",
+    "head_learning_rate": 0.001
+  },
+  "data": {
+    "input": "outputs/research_2026_10_03/clustered_reviews.csv",
+    "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+    "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+    "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+    "old_source_sha256": "6019ff5e642d5077108d1a4852d97fc62231dd683b19652e21da39881d094148",
+    "label_version": "2026-10-02-v1",
+    "coverage": {
+      "total_rows": 17690,
+      "included_rows": 2160,
+      "excluded_rows": 15530,
+      "review_required_rows": 15530,
+      "include_review_required": false,
+      "coverage_fraction": 0.12210288298473713,
+      "input_excluded_split_rows": 14550,
+      "by_split": {
+        "train": {
+          "total": 2201,
+          "included": 1521
+        },
+        "validation": {
+          "total": 460,
+          "included": 315
+        },
+        "test": {
+          "total": 479,
+          "included": 324
+        }
+      }
+    },
+    "label_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "label_order": [
+      "Resep dan memasak",
+      "Lifestyle dan rekomendasi",
+      "Akun dan login TikTok",
+      "Konten dan ide kreatif",
+      "Penggunaan aplikasi dan komunitas",
+      "Edit foto dan video",
+      "Analisis kulit dan wajah",
+      "Iklan dan promosi"
+    ],
+    "training_class_counts": {
+      "0": 314,
+      "1": 340,
+      "2": 209,
+      "3": 235,
+      "4": 266,
+      "5": 49,
+      "6": 65,
+      "7": 43
+    },
+    "split_counts": {
+      "train": 1521,
+      "test": 324,
+      "validation": 315
+    }
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.11.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "accelerate": "1.14.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0"
+  },
+  "loader": {
+    "resolved_revision": "e52beecf63a65daeae103c4fe8ad6edbf3e9743b",
+    "code_revision": null,
+    "device": "cuda",
+    "quantization": "none",
+    "memory_decision": {
+      "free_cuda_bytes": 7458521088,
+      "cuda_cap_bytes": 2147352576,
+      "estimated_required_bytes": 693210176
+    },
+    "pooling": "masked_mean",
+    "prefix": "",
+    "trainable_parameters": 153608,
+    "encoder_trainable_parameters": 147456,
+    "total_parameters": 110204936,
+    "remote_load": {}
+  },
+  "balance_strategy": "weights",
+  "class_weights": {
+    "0": 0.6054936051368713,
+    "1": 0.5591911673545837,
+    "2": 0.9096890091896057,
+    "3": 0.8090425729751587,
+    "4": 0.714755654335022,
+    "5": 3.8801021575927734,
+    "6": 2.924999952316284,
+    "7": 4.421511650085449
+  },
+  "weighted_objective": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+  "selection": "validation_f1_macro",
+  "metric_meaning": "agreement_on_cluster_pseudo_labels_not_human_accuracy",
+  "human_validated": false,
+  "seed": 42,
+  "base_checkpoint_saved": false,
+  "hf_cache_dir": "outputs/research_2026_10_02/cache/huggingface"
+}

@@ -1,0 +1,2779 @@
+{
+  "release_note": "Public copy: the local Python installation prefix was replaced by '<python-3.13-prefix>'; every other field is unchanged.",
+  "schema": "lemon8_reviewer9_efficiency_reproducibility_v1",
+  "created_utc": "2026-11-07T17:01:21.051326+00:00",
+  "script": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/revision_2026_11/efficiency_reproducibility.py",
+  "reviewer_comment": 9,
+  "inputs": {
+    "training_runs": "outputs/training_2026_10_03",
+    "benchmark_report": "outputs/research_2026_10_03/benchmark/benchmark_report.json",
+    "candidates": "docs/training_candidates_2026_10_03.json",
+    "hf_cache": "outputs/research_2026_10_02/cache/huggingface",
+    "data": "outputs/research_2026_10_03/clustered_reviews.csv",
+    "coverage": {
+      "total_rows": 17690,
+      "included_rows": 2160,
+      "excluded_rows": 15530,
+      "review_required_rows": 15530,
+      "include_review_required": false,
+      "coverage_fraction": 0.12210288298473713,
+      "input_excluded_split_rows": 14550,
+      "by_split": {
+        "train": {
+          "total": 2201,
+          "included": 1521
+        },
+        "validation": {
+          "total": 460,
+          "included": 315
+        },
+        "test": {
+          "total": 479,
+          "included": 324
+        }
+      }
+    }
+  },
+  "timing_boundaries": {
+    "code_lines": {
+      "train_lemon8_multiclass.py": {
+        "def_build_model": 187,
+        "revision_resolved": 216,
+        "tokenizer_from_revision": 218,
+        "lora_targets": 258,
+        "class_TokenRows": 135,
+        "tokenize_split": 138,
+        "def_run_epochs": 346,
+        "schedule_steps": 355,
+        "warmup": 357,
+        "epoch_timer_start": 381,
+        "epoch_validation": 409,
+        "epoch_seconds": 416,
+        "checkpoint_best": 420,
+        "checkpoint_last": 421,
+        "history_json": 422,
+        "reload_best": 427,
+        "final_validation": 429,
+        "test_inference": 430,
+        "def_train_candidate": 450,
+        "run_timer_start": 474,
+        "model_loading": 475,
+        "peak_reset": 485,
+        "manifest_write": 496,
+        "tokenizer_save": 497,
+        "tokenization": 498,
+        "training_loop_call": 500,
+        "export_bundle": 501,
+        "predictions_csv": 507,
+        "runtime_seconds": 514,
+        "cuda_peak": 517,
+        "result_json": 519,
+        "def_main": 655,
+        "data_loading_in_main": 716,
+        "per_candidate_call": 738
+      },
+      "benchmark_cluster_labels.py": {
+        "def_benchmark": 300,
+        "strategies": 309,
+        "method_timer_start": 313,
+        "vectorizer_fit_train": 323,
+        "transform_all_rows": 324,
+        "feature_seconds": 328,
+        "strategy_loop": 329,
+        "fit_timer_start": 334,
+        "lr_fit": 335,
+        "classifier_fit_seconds": 336,
+        "validation_predict": 337,
+        "total_seconds": 344,
+        "validation_scoring_after_total": 345,
+        "test_predict_untimed": 354,
+        "def_main": 421,
+        "csv_read_untimed": 470
+      }
+    },
+    "definitions": {
+      "encoder_runtime_seconds": {
+        "starts": "train_candidate line 474 (after seed_all, before build_model)",
+        "stops": "result dict line 514, evaluated after test_predictions.csv is written (line 507) and before result.json is saved (line 519)",
+        "includes_in_order": [
+          "model loading, build_model line 475: config and tokenizer at the pinned revision from the local HF cache, base weights to the GPU in FP16, LoRA injection, gradient checkpointing, new 8-way head",
+          "CUDA peak-memory reset line 485 (after loading, so cuda_peak_allocated_bytes includes the resident FP16 weights)",
+          "manifest.json write line 496 and tokenizer save line 497",
+          "tokenization of all 2,160 texts (train, validation, test) by make_loaders line 498 -> TokenRows line 138",
+          "three epochs, run_epochs line 500: each epoch = 1,521 training examples in microbatches with 96 optimizer steps, then a validation pass over 315 texts (line 409), then best and last checkpoint writes of LoRA state + optimizer + scheduler + scaler + RNG (lines 420, 421) and history.json (line 422)",
+          "reload of the best checkpoint (line 427), a fourth validation pass (line 429) and the test inference over 324 texts (line 430)",
+          "export_bundle line 501: head.pt, adapter safetensors, tokenizer, manifest",
+          "test_predictions.csv write line 507"
+        ],
+        "excludes": [
+          "Python start-up and imports",
+          "CSV reading, prepare_frame and split checks (load_data in main, line 716, before the per-model call at line 738)",
+          "the result.json write itself (line 519)"
+        ]
+      },
+      "encoder_history_seconds": {
+        "starts": "run_epochs line 381, at the start of each epoch",
+        "stops": "history row line 416, after the epoch's validation pass (line 409) and before the checkpoint writes (line 420)",
+        "includes": "forward/backward over 1,521 training examples, 96 optimizer steps with gradient clipping, scaler and scheduler updates, and one validation inference pass over 315 texts (eval batch 2)",
+        "excludes": "model loading, tokenization (done once before epoch 1), checkpoint and history writes, final validation, test inference, export"
+      },
+      "baseline_feature_seconds": {
+        "starts": "benchmark line 313 (per method, before TfidfVectorizer is built)",
+        "stops": "line 328",
+        "includes": "TfidfVectorizer construction, fit on the 1,521 training texts (line 323) and transform of all 2,160 texts including validation and test (line 324)"
+      },
+      "baseline_classifier_fit_seconds": {
+        "starts": "line 334",
+        "stops": "line 336",
+        "includes": "LogisticRegression.fit on the training rows only (line 335), for one class-weight variant"
+      },
+      "baseline_total_seconds": {
+        "starts": "line 313 (the same clock as feature_seconds; it is NOT reset between the two class-weight variants)",
+        "stops": "result dict line 344, evaluated after the validation predict (line 337) and before the validation scoring (line 345)",
+        "includes_unweighted_run": "feature stage + unweighted LR fit + validation predict",
+        "includes_weighted_run": "feature stage + the complete unweighted run (fit, validation predict and scoring) + weighted LR fit + validation predict; it is cumulative over both variants",
+        "excludes": "CSV reading and prepare_frame (main line 470), test prediction of the selected model (line 354, untimed), writing the report and predictions"
+      }
+    },
+    "encoders": {
+      "mmbert": {
+        "runtime_seconds": 1260.977378399999,
+        "epoch_seconds": [
+          385.3632917000068,
+          429.4388249999902,
+          406.78983139999036
+        ],
+        "epoch_seconds_sum": 1221.5919480999873,
+        "outside_epochs_seconds": 39.38543030001165,
+        "outside_epochs_share_of_runtime": 0.031234049852651727,
+        "epoch_seconds_max_over_min": 1.1143739796947105,
+        "microbatch": 1,
+        "accumulation": 16,
+        "microbatches_per_epoch": 1521,
+        "mean_epoch_seconds_per_optimizer_step": 4.241638708680512,
+        "run_dir_created": "2026-10-03T10:06:17+07:00",
+        "result_json_written": "2026-10-03T10:27:20+07:00",
+        "cuda_not_free_at_load_gib_approx": 1.8426284790039062,
+        "cuda_peak_allocated_mib": 295.2333984375,
+        "epoch_seconds_mean": 407.1973160333291,
+        "base_weights_file_mtime": "2026-10-02T22:57:48+07:00",
+        "base_weights_cached_before_run": true
+      },
+      "nomic": {
+        "runtime_seconds": 865.5419148000074,
+        "epoch_seconds": [
+          453.20767940000223,
+          218.73949600000924,
+          160.22337299998617
+        ],
+        "epoch_seconds_sum": 832.1705483999976,
+        "outside_epochs_seconds": 33.37136640000972,
+        "outside_epochs_share_of_runtime": 0.03855545968299008,
+        "epoch_seconds_max_over_min": 2.828599042163726,
+        "microbatch": 2,
+        "accumulation": 8,
+        "microbatches_per_epoch": 761,
+        "mean_epoch_seconds_per_optimizer_step": 2.889481070833325,
+        "run_dir_created": "2026-10-03T10:35:06+07:00",
+        "result_json_written": "2026-10-03T10:49:34+07:00",
+        "cuda_not_free_at_load_gib_approx": 1.05322265625,
+        "cuda_peak_allocated_mib": 955.1767578125,
+        "epoch_seconds_mean": 277.3901827999992,
+        "base_weights_file_mtime": "2026-10-03T09:52:00+07:00",
+        "base_weights_cached_before_run": true
+      },
+      "mgte": {
+        "runtime_seconds": 103.9481528000033,
+        "epoch_seconds": [
+          28.62950350000756,
+          29.103717499994673,
+          29.302209700006642
+        ],
+        "epoch_seconds_sum": 87.03543070000887,
+        "outside_epochs_seconds": 16.912722099994426,
+        "outside_epochs_share_of_runtime": 0.16270344055593347,
+        "epoch_seconds_max_over_min": 1.0234969565573817,
+        "microbatch": 4,
+        "accumulation": 4,
+        "microbatches_per_epoch": 381,
+        "mean_epoch_seconds_per_optimizer_step": 0.30220635659725303,
+        "run_dir_created": "2026-10-03T11:06:08+07:00",
+        "result_json_written": "2026-10-03T11:07:54+07:00",
+        "cuda_not_free_at_load_gib_approx": 1.05322265625,
+        "cuda_peak_allocated_mib": 675.65478515625,
+        "epoch_seconds_mean": 29.01181023333629,
+        "base_weights_file_mtime": "2026-10-03T09:51:16+07:00",
+        "base_weights_cached_before_run": true
+      },
+      "jina": {
+        "runtime_seconds": 124.58970680000493,
+        "epoch_seconds": [
+          37.05637069999648,
+          34.95553910000308,
+          35.8632343000063
+        ],
+        "epoch_seconds_sum": 107.87514410000585,
+        "outside_epochs_seconds": 16.714562699999078,
+        "outside_epochs_share_of_runtime": 0.13415685074875236,
+        "epoch_seconds_max_over_min": 1.0601001058511272,
+        "microbatch": 4,
+        "accumulation": 4,
+        "microbatches_per_epoch": 381,
+        "mean_epoch_seconds_per_optimizer_step": 0.3745664725694648,
+        "run_dir_created": "2026-10-03T10:52:02+07:00",
+        "result_json_written": "2026-10-03T10:54:08+07:00",
+        "cuda_not_free_at_load_gib_approx": 1.05322265625,
+        "cuda_peak_allocated_mib": 468.673828125,
+        "epoch_seconds_mean": 35.95838136666862,
+        "base_weights_file_mtime": "2026-10-03T09:51:00+07:00",
+        "base_weights_cached_before_run": true
+      },
+      "nusabert": {
+        "runtime_seconds": 193.69425269999192,
+        "epoch_seconds": [
+          56.52999529999215,
+          60.53030359999684,
+          57.07277100000647
+        ],
+        "epoch_seconds_sum": 174.13306989999546,
+        "outside_epochs_seconds": 19.56118279999646,
+        "outside_epochs_share_of_runtime": 0.10099000113490345,
+        "epoch_seconds_max_over_min": 1.0707643487103782,
+        "microbatch": 4,
+        "accumulation": 4,
+        "microbatches_per_epoch": 381,
+        "mean_epoch_seconds_per_optimizer_step": 0.6046287149305398,
+        "run_dir_created": "2026-10-03T10:27:23+07:00",
+        "result_json_written": "2026-10-03T10:30:38+07:00",
+        "cuda_not_free_at_load_gib_approx": 1.05322265625,
+        "cuda_peak_allocated_mib": 279.17236328125,
+        "epoch_seconds_mean": 58.04435663333182,
+        "base_weights_file_mtime": "2026-10-02T22:58:20+07:00",
+        "base_weights_cached_before_run": true
+      }
+    },
+    "encoder_runs_overlap_in_time": false,
+    "concurrent_recorded_activity": {
+      "scanned": [
+        "tmp/remote_compat_2026_10_03",
+        "outputs/training_2026_10_03/invalid_attempts"
+      ],
+      "per_run": {
+        "mmbert": {
+          "window": [
+            "2026-10-03T10:06:17+07:00",
+            "2026-10-03T10:27:20+07:00"
+          ],
+          "files_written_by_other_jobs": []
+        },
+        "nomic": {
+          "window": [
+            "2026-10-03T10:35:06+07:00",
+            "2026-10-03T10:49:34+07:00"
+          ],
+          "files_written_by_other_jobs": [
+            {
+              "mtime": "2026-10-03T10:36:20+07:00",
+              "file": "tmp/remote_compat_2026_10_03/mgte_reproducer.json"
+            },
+            {
+              "mtime": "2026-10-03T10:36:20+07:00",
+              "file": "tmp/remote_compat_2026_10_03/mgte_reproducer.log"
+            },
+            {
+              "mtime": "2026-10-03T10:38:52+07:00",
+              "file": "tmp/remote_compat_2026_10_03/reproduce_mgte.py"
+            },
+            {
+              "mtime": "2026-10-03T10:40:14+07:00",
+              "file": "tmp/remote_compat_2026_10_03/mgte_reproducer_fixed.log"
+            }
+          ]
+        },
+        "mgte": {
+          "window": [
+            "2026-10-03T11:06:08+07:00",
+            "2026-10-03T11:07:54+07:00"
+          ],
+          "files_written_by_other_jobs": []
+        },
+        "jina": {
+          "window": [
+            "2026-10-03T10:52:02+07:00",
+            "2026-10-03T10:54:08+07:00"
+          ],
+          "files_written_by_other_jobs": []
+        },
+        "nusabert": {
+          "window": [
+            "2026-10-03T10:27:23+07:00",
+            "2026-10-03T10:30:38+07:00"
+          ],
+          "files_written_by_other_jobs": []
+        }
+      },
+      "note": "Only jobs that left files in these folders are visible; GPU/CPU use by other programs is not recorded."
+    },
+    "encoder_run_windows_note": "run_dir_created = filesystem creation time of the run folder (before the clock starts); result_json_written = mtime of result.json (after the clock stops). The archived invalid mGTE attempt ran between Nomic and Jina and is not part of any reported run.",
+    "baseline_stored": {
+      "source": "outputs/research_2026_10_03/benchmark/benchmark_report.json",
+      "selected_variant": "weights",
+      "device_recorded": null,
+      "hardware_recorded": null,
+      "variants": [
+        {
+          "class_weight": "none",
+          "feature_seconds": 0.09080099999846425,
+          "classifier_fit_seconds": 0.5586158000005526,
+          "total_seconds": 0.651090600003954,
+          "validation_f1_macro": 0.8264943791126953,
+          "vocabulary_size": 19609
+        },
+        {
+          "class_weight": "weights",
+          "feature_seconds": 0.09080099999846425,
+          "classifier_fit_seconds": 0.4225021999955061,
+          "total_seconds": 1.0874694000012823,
+          "validation_f1_macro": 0.974119911575063,
+          "vocabulary_size": 19609
+        }
+      ],
+      "derived": {
+        "weighted_vectorize_plus_fit_seconds": 0.5133031999939703,
+        "unweighted_vectorize_plus_fit_seconds": 0.6494167999990168,
+        "both_variants_selection_seconds": 1.0874694000012823,
+        "weighted_total_minus_feature_and_both_fits": 0.015550400006759446
+      },
+      "report_file_written": "2026-10-03T00:30:26+07:00"
+    },
+    "baseline_matched_boundary_retiming": {
+      "what": "New CPU measurement whose boundaries mirror the encoder clocks: end_to_end mirrors runtime_seconds (model construction -> vectorization of all splits -> fit -> validation -> test inference -> serialization of the fitted model -> predictions CSV); fit_and_validation mirrors the sum of history seconds (fit plus validation inference).",
+      "data_loading_excluded": true,
+      "repeats": 5,
+      "environment": {
+        "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+        "logical_cpus": 20,
+        "versions": {
+          "python": "3.13.5",
+          "torch": "2.11.0+cu128",
+          "transformers": "5.11.0",
+          "peft": "0.19.1",
+          "tokenizers": "0.22.2",
+          "scikit-learn": "1.9.0",
+          "numpy": "2.4.6",
+          "scipy": "1.17.1",
+          "pandas": "2.3.3"
+        },
+        "system_cpu_percent_before": 49.5,
+        "system_cpu_percent_after": 66.6,
+        "background_note": "Measured while another (GPU) training job and other analyses were running on the same machine; treat as an upper bound."
+      },
+      "protocols": {
+        "single_weighted_run": {
+          "repeats": [
+            {
+              "end_to_end_seconds": 1.396225799995591,
+              "vectorize_seconds": 0.29111530000227503,
+              "lr_fit_seconds": [
+                0.9822330000024522
+              ],
+              "fit_and_validation_seconds": 1.2964446999976644,
+              "test_inference_and_export_seconds": 0.0997810999979265,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 1.3066058999975212,
+              "vectorize_seconds": 0.19379920000210404,
+              "lr_fit_seconds": [
+                0.9878380000009201
+              ],
+              "fit_and_validation_seconds": 1.2106394000002183,
+              "test_inference_and_export_seconds": 0.09596649999730289,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 1.182403600003454,
+              "vectorize_seconds": 0.2276413999934448,
+              "lr_fit_seconds": [
+                0.8425588999962201
+              ],
+              "fit_and_validation_seconds": 1.0982307999947807,
+              "test_inference_and_export_seconds": 0.08417280000867322,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 1.3414290999935474,
+              "vectorize_seconds": 0.20614409999689087,
+              "lr_fit_seconds": [
+                0.9932987999927718
+              ],
+              "fit_and_validation_seconds": 1.230169799993746,
+              "test_inference_and_export_seconds": 0.11125929999980144,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 1.2176653999922564,
+              "vectorize_seconds": 0.18380240000260528,
+              "lr_fit_seconds": [
+                0.9287149000010686
+              ],
+              "fit_and_validation_seconds": 1.1352651999914087,
+              "test_inference_and_export_seconds": 0.08240020000084769,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            }
+          ],
+          "summary": {
+            "end_to_end_seconds": {
+              "median": 1.3066058999975212,
+              "min": 1.182403600003454,
+              "max": 1.396225799995591
+            },
+            "vectorize_seconds": {
+              "median": 0.20614409999689087,
+              "min": 0.18380240000260528,
+              "max": 0.29111530000227503
+            },
+            "fit_and_validation_seconds": {
+              "median": 1.2106394000002183,
+              "min": 1.0982307999947807,
+              "max": 1.2964446999976644
+            },
+            "test_inference_and_export_seconds": {
+              "median": 0.09596649999730289,
+              "min": 0.08240020000084769,
+              "max": 0.11125929999980144
+            }
+          }
+        },
+        "full_protocol_unweighted_and_weighted": {
+          "repeats": [
+            {
+              "end_to_end_seconds": 2.234908999991603,
+              "vectorize_seconds": 0.20861790000344627,
+              "lr_fit_seconds": [
+                1.1163959999976214,
+                0.7865800999861676
+              ],
+              "fit_and_validation_seconds": 2.1498142999917036,
+              "test_inference_and_export_seconds": 0.0850946999998996,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 2.6776971999934176,
+              "vectorize_seconds": 0.33830780000425875,
+              "lr_fit_seconds": [
+                1.0031065000075614,
+                1.162088400000357
+              ],
+              "fit_and_validation_seconds": 2.57361989999481,
+              "test_inference_and_export_seconds": 0.10407729999860749,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 2.3059305000060704,
+              "vectorize_seconds": 0.22315360000357032,
+              "lr_fit_seconds": [
+                1.0447997000010218,
+                0.8945530000055442
+              ],
+              "fit_and_validation_seconds": 2.2152826999954414,
+              "test_inference_and_export_seconds": 0.090647800010629,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 2.5100322000071174,
+              "vectorize_seconds": 0.20029170000634622,
+              "lr_fit_seconds": [
+                1.2202556999982335,
+                0.9177696999977343
+              ],
+              "fit_and_validation_seconds": 2.402105000001029,
+              "test_inference_and_export_seconds": 0.10792720000608824,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            },
+            {
+              "end_to_end_seconds": 2.4671086999878753,
+              "vectorize_seconds": 0.3013844999950379,
+              "lr_fit_seconds": [
+                1.145380900008604,
+                0.884008699998958
+              ],
+              "fit_and_validation_seconds": 2.3824194999906467,
+              "test_inference_and_export_seconds": 0.08468919999722857,
+              "selected": "weights",
+              "test_predictions_equal_stored": 324
+            }
+          ],
+          "summary": {
+            "end_to_end_seconds": {
+              "median": 2.4671086999878753,
+              "min": 2.234908999991603,
+              "max": 2.6776971999934176
+            },
+            "vectorize_seconds": {
+              "median": 0.22315360000357032,
+              "min": 0.20029170000634622,
+              "max": 0.33830780000425875
+            },
+            "fit_and_validation_seconds": {
+              "median": 2.3824194999906467,
+              "min": 2.1498142999917036,
+              "max": 2.57361989999481
+            },
+            "test_inference_and_export_seconds": {
+              "median": 0.090647800010629,
+              "min": 0.08468919999722857,
+              "max": 0.10792720000608824
+            }
+          }
+        }
+      }
+    },
+    "like_for_like": {
+      "manuscript_comparison": "Not like-for-like: Section 3.4 compares the baseline fit ('under one second', i.e. LR fit 0.42 s or vectorize+fit 0.51 s) with encoder runtime_seconds (104-1,261 s), which also include model loading, tokenization, three training epochs each followed by a validation pass, six checkpoint writes, best-checkpoint reload, a fourth validation pass, test inference and export.",
+      "valid_pairs": [
+        {
+          "boundary": "end-to-end training run (data already in memory)",
+          "encoder": "result.json runtime_seconds",
+          "baseline": "baseline_matched_boundary_retiming end_to_end_seconds (new CPU measurement)",
+          "values": {
+            "encoders_s": {
+              "mmbert": 1260.977378399999,
+              "nomic": 865.5419148000074,
+              "mgte": 103.9481528000033,
+              "jina": 124.58970680000493,
+              "nusabert": 193.69425269999192
+            },
+            "baseline_single_weighted_median_s": 1.3066058999975212,
+            "baseline_full_protocol_median_s": 2.4671086999878753
+          }
+        },
+        {
+          "boundary": "training plus validation inference",
+          "encoder": "sum of history.json seconds over 3 epochs",
+          "baseline": "fit_and_validation_seconds (re-timed) or stored total_seconds (cumulative over both variants)",
+          "values": {
+            "encoders_s": {
+              "mmbert": 1221.5919480999873,
+              "nomic": 832.1705483999976,
+              "mgte": 87.03543070000887,
+              "jina": 107.87514410000585,
+              "nusabert": 174.13306989999546
+            },
+            "baseline_single_weighted_median_s": 1.2106394000002183,
+            "baseline_full_protocol_median_s": 2.3824194999906467,
+            "baseline_stored_total_seconds_both_variants": 1.0874694000012823
+          }
+        },
+        {
+          "boundary": "deployment inference on the same 324-review workload (latency, throughput, memory)",
+          "encoder": "inference_benchmark.py",
+          "baseline": "inference_benchmark.py",
+          "values": "run inference_benchmark.py --device cuda when the GPU is free; the CPU --limit 8 run is a functional test only"
+        }
+      ],
+      "remaining_differences": [
+        "encoders ran on the GPU, the baseline on the CPU; benchmark_report.json does not record the CPU or the machine",
+        "the encoders take 3 passes over the data, the baseline one convex fit (25 L-BFGS iterations)",
+        "microbatch sizes differ (1, 2 or 4), so encoder training times reflect batching choices as well as model size",
+        "the GPU was shared: 1.05-1.84 GiB was not free when each run loaded, and Nomic epoch times vary 2.8-fold within one run"
+      ]
+    }
+  },
+  "reproducibility_table": {
+    "mmbert": {
+      "name": "mmBERT-small",
+      "model_id": "jhu-clsp/mmBERT-small",
+      "model_revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+      "candidate_revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+      "revision_consistent_manifest_candidate_adapter": true,
+      "candidate_config_unchanged_since_training": true,
+      "code": {
+        "kind": "native transformers class",
+        "transformers_version": "5.11.0",
+        "transformers_source_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+        "load_kwargs": {
+          "attn_implementation": "sdpa",
+          "use_safetensors": false
+        }
+      },
+      "weights": {
+        "file": "outputs/research_2026_10_02/cache/huggingface/models--jhu-clsp--mmBERT-small/snapshots/abc32620dd4f6ab06f5fbe905dc25f310618e09f/pytorch_model.bin",
+        "format": "bin",
+        "bytes": 563633326,
+        "sha256": "be7c9ce2af947fb5bb17a3bc919552f898c5ef4164bf0a7190cf25a0f98f85b6",
+        "sha256_recorded_in_manifest": null,
+        "sha256_matches_manifest": null,
+        "stored_dtype": "pytorch_model.bin (FP32 per config torch_dtype)",
+        "loaded_dtype_training": "not recorded in this manifest (code path: FP16 backbone + FP32 LoRA/head on CUDA)"
+      },
+      "architecture": {
+        "model_type": "modernbert",
+        "num_hidden_layers": 22,
+        "hidden_size": 384,
+        "intermediate_size": 1152,
+        "num_attention_heads": 6,
+        "vocab_size": 256000,
+        "max_position_embeddings": 8192,
+        "global_attn_every_n_layers": 3,
+        "local_attention": 128,
+        "tie_word_embeddings": true,
+        "mixture_of_experts": false,
+        "config_file": "outputs/research_2026_10_02/cache/huggingface/models--jhu-clsp--mmBERT-small/snapshots/abc32620dd4f6ab06f5fbe905dc25f310618e09f/config.json"
+      },
+      "input": {
+        "prefix": "",
+        "prefix_repr": "''",
+        "text_field": "content_clean",
+        "max_length_tokens_incl_special": 128,
+        "truncation": "longest-first, right side (tokenizer default)",
+        "padding": "dynamic per microbatch; pad_to_multiple_of=8 on CUDA (make_loaders collate)"
+      },
+      "tokenizer": {
+        "tokenizer_revision_recorded_separately": false,
+        "tokenizer_loaded_during_training_with_revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+        "saved_copy": "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/tokenizer",
+        "saved_files_sha256": {
+          "tokenizer.json": "b7cc6d8599efc7f57ee2fe874a7e29b82038c5dfd03a442652c2afea13fe41e5",
+          "tokenizer_config.json": "dee409d0eb5d21b8916154db920d557d0d7cc3297af900d704b13e909b4c175e"
+        },
+        "snapshot_files_sha256": {
+          "tokenizer.json": "197d4cc5406ee12cc50c8b5511f2393cc32d9db321545979ce041c1199178356",
+          "tokenizer_config.json": "ea349495764b24570b4560fe2e4a557e5c0a47e6bce782c2409b1d6445cf8633",
+          "special_tokens_map.json": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351"
+        },
+        "saved_vs_snapshot_input_ids_identical_all_2160_texts": true,
+        "snapshot_load_error": null,
+        "tokenizer_class": "TokenizersBackend",
+        "do_lower_case": null,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "pad_token": "<pad>",
+        "pad_token_id": 0,
+        "example_text": "akun saya tidak bisa login",
+        "example_model_input_tokens": [
+          "<bos>",
+          "▁akun",
+          "▁saya",
+          "▁tidak",
+          "▁bisa",
+          "▁login",
+          "<eos>"
+        ],
+        "length_with_prefix_and_special_tokens": {
+          "max_length": 128,
+          "median": 20.0,
+          "p95": 67.0,
+          "max": 153,
+          "texts": 2160,
+          "longer_than_max_length": {
+            "train": 3,
+            "validation": 1,
+            "test": 0
+          },
+          "longer_than_max_length_total": 4,
+          "share_truncated_percent": 0.18518518518518517
+        }
+      },
+      "pooling": {
+        "kind": "masked_mean",
+        "table2_label": "Mean",
+        "l2_normalized": true,
+        "head": "dropout 0.1 then Linear(384, 8)"
+      },
+      "lora": {
+        "r": 4,
+        "lora_alpha": 8,
+        "scaling_alpha_over_r": 2.0,
+        "lora_dropout": 0.05,
+        "bias": "none",
+        "use_dora": false,
+        "use_rslora": false,
+        "target_modules_adapter_config": [
+          "Wqkv"
+        ],
+        "adapted_module_count": 22,
+        "adapted_module_patterns": [
+          {
+            "pattern": "layers.{i}.attn.Wqkv",
+            "i": "0..21",
+            "count": 22
+          }
+        ],
+        "adapted_module_names": [
+          "layers.0.attn.Wqkv",
+          "layers.1.attn.Wqkv",
+          "layers.2.attn.Wqkv",
+          "layers.3.attn.Wqkv",
+          "layers.4.attn.Wqkv",
+          "layers.5.attn.Wqkv",
+          "layers.6.attn.Wqkv",
+          "layers.7.attn.Wqkv",
+          "layers.8.attn.Wqkv",
+          "layers.9.attn.Wqkv",
+          "layers.10.attn.Wqkv",
+          "layers.11.attn.Wqkv",
+          "layers.12.attn.Wqkv",
+          "layers.13.attn.Wqkv",
+          "layers.14.attn.Wqkv",
+          "layers.15.attn.Wqkv",
+          "layers.16.attn.Wqkv",
+          "layers.17.attn.Wqkv",
+          "layers.18.attn.Wqkv",
+          "layers.19.attn.Wqkv",
+          "layers.20.attn.Wqkv",
+          "layers.21.attn.Wqkv"
+        ],
+        "adapted_shapes_in_to_out": [
+          {
+            "d_in": 384,
+            "d_out": 1152,
+            "modules": 22
+          }
+        ],
+        "lora_parameters": 135168,
+        "adapter_config_revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+        "adapter_config_base_model": "jhu-clsp/mmBERT-small",
+        "adapter_config_written": "2026-10-03T10:56:36+07:00",
+        "adapter_weights_written": "2026-10-03T10:27:18+07:00",
+        "adapter_sha256": "bd41dacb8e7f4e6d2b063aa6e3c4711b139914606ed45b4adcd6e923c706f4e3",
+        "sources": [
+          "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/best/adapter/adapter_config.json",
+          "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/best/adapter/adapter_model.safetensors"
+        ],
+        "manifest_training_settings_lora_target_modules": "all-linear",
+        "note": "training_settings.lora_target_modules is the CLI default; build_model uses candidate['lora_target_modules'] when present, so the adapter_config/target tensors are authoritative"
+      },
+      "batching_and_schedule": {
+        "train_microbatch": 1,
+        "accumulation": 16,
+        "eval_batch": 2,
+        "microbatches_per_epoch": 1521,
+        "optimizer_steps_per_epoch": 96,
+        "total_scheduled_steps": 288,
+        "warmup_steps": 28,
+        "full_groups_per_epoch": 95,
+        "examples_in_last_group_each_epoch": 1,
+        "effective_batch_full_group": 16,
+        "lr_end_of_epoch_expected_from_schedule": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "lr_end_of_epoch_logged": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "schedule_matches_log": true
+      },
+      "optimization": {
+        "optimizer": "torch.optim.AdamW, two parameter groups",
+        "encoder_lora_lr": 0.0002,
+        "head_lr": 0.001,
+        "weight_decay_both_groups": 0.01,
+        "adamw_defaults_used": {
+          "source": "<python-3.13-prefix>/Lib/site-packages/torch/optim/adamw.py",
+          "lr": 0.001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01,
+          "amsgrad": false
+        },
+        "max_grad_norm": 1.0,
+        "schedule": "LambdaLR: linear warm-up then linear decay to 0",
+        "warmup_ratio": 0.1,
+        "epochs": 3,
+        "best_epoch": 3,
+        "seed": 42,
+        "class_weights": {
+          "0": 0.6054936051368713,
+          "1": 0.5591911673545837,
+          "2": 0.9096890091896057,
+          "3": 0.8090425729751587,
+          "4": 0.714755654335022,
+          "5": 3.8801021575927734,
+          "6": 2.924999952316284,
+          "7": 4.421511650085449
+        },
+        "loss": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+        "precision": "FP16 backbone weights, torch.autocast FP16, GradScaler (CUDA); LoRA and head FP32",
+        "gradient_checkpointing": true,
+        "quantization": "none",
+        "cuda_memory_fraction": 0.25,
+        "device": "cuda"
+      },
+      "parameters": {
+        "total_with_adapter_and_head": 140631944,
+        "backbone": 140493696,
+        "trainable": 138248,
+        "lora": 135168,
+        "head": 3080,
+        "trainable_share_percent": 0.0983048346398454,
+        "embedding": 98304000,
+        "non_embedding_backbone": 42189696,
+        "dense": true
+      },
+      "software": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.11.0",
+        "peft": "0.19.1",
+        "bitsandbytes": "0.49.2",
+        "accelerate": "1.14.0",
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.0"
+      },
+      "data": {
+        "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+        "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+        "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+        "split_counts": {
+          "train": 1521,
+          "test": 324,
+          "validation": 315
+        }
+      },
+      "sources": [
+        "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/manifest.json",
+        "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/result.json",
+        "docs/training_candidates_2026_10_03.json"
+      ]
+    },
+    "nomic": {
+      "name": "Nomic v2 MoE",
+      "model_id": "nomic-ai/nomic-embed-text-v2-moe",
+      "model_revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+      "candidate_revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+      "revision_consistent_manifest_candidate_adapter": true,
+      "candidate_config_unchanged_since_training": true,
+      "code": {
+        "kind": "pinned remote code, imported locally after SHA-256 check (remote_training_compat.py)",
+        "code_repository": "nomic-ai/nomic-bert-2048",
+        "code_revision": "7710840340a098cfb869c4f65e87cf2b1b70caca",
+        "code_sha256": {
+          "configuration_hf_nomic_bert.py": "f7871694b8de3d3df4ac6640313d5799ce323261a0fb90c5cc567ecc34a0039e",
+          "modeling_hf_nomic_bert.py": "3b24a366c4cc31b869466ccfb7bbb8879e138c97f8de06c83d4fa1e31a21f149"
+        },
+        "config_sha256": "4f076b4798fc2ba916f1900e0d10177714ee1aa94e0ef809102e723078d3efd3",
+        "attention": "torch_sdpa",
+        "moe_backend": "standard_pytorch",
+        "compatibility_correction": null
+      },
+      "weights": {
+        "file": "outputs/research_2026_10_02/cache/huggingface/models--nomic-ai--nomic-embed-text-v2-moe/snapshots/1066b6599d099fbb93dfcb64f9c37a7c9e503e85/model.safetensors",
+        "format": "safetensors",
+        "bytes": 1901187232,
+        "sha256": "097012b27af76d80af74fed4bc2ccc9091245286f776adf03ad1758a24ade9a0",
+        "sha256_recorded_in_manifest": "097012b27af76d80af74fed4bc2ccc9091245286f776adf03ad1758a24ade9a0",
+        "sha256_matches_manifest": true,
+        "stored_dtype": [
+          "F32"
+        ],
+        "loaded_dtype_training": {
+          "torch.float16": 475292928,
+          "torch.float32": 153608
+        }
+      },
+      "architecture": {
+        "model_type": "nomic_bert",
+        "n_layer": 12,
+        "n_embd": 768,
+        "n_inner": 3072,
+        "n_head": 12,
+        "vocab_size": 250048,
+        "num_experts": 8,
+        "moe_top_k": 2,
+        "moe_every_n_layers": 2,
+        "mixture_of_experts": true,
+        "config_file": "outputs/research_2026_10_02/cache/huggingface/models--nomic-ai--nomic-embed-text-v2-moe/snapshots/1066b6599d099fbb93dfcb64f9c37a7c9e503e85/config.json"
+      },
+      "input": {
+        "prefix": "search_document: ",
+        "prefix_repr": "'search_document: '",
+        "text_field": "content_clean",
+        "max_length_tokens_incl_special": 128,
+        "truncation": "longest-first, right side (tokenizer default)",
+        "padding": "dynamic per microbatch; pad_to_multiple_of=8 on CUDA (make_loaders collate)"
+      },
+      "tokenizer": {
+        "tokenizer_revision_recorded_separately": false,
+        "tokenizer_loaded_during_training_with_revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+        "saved_copy": "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/tokenizer",
+        "saved_files_sha256": {
+          "tokenizer.json": "e63c7a5faf7f3257542d756311f64572a52913c2845c4a3849529e1ef87f8eef",
+          "tokenizer_config.json": "24cea6fe45e76106f05791b9f9318deeba286f6f04ae918d20160fb727e068ef"
+        },
+        "snapshot_files_sha256": {
+          "tokenizer.json": "3a56def25aa40facc030ea8b0b87f3688e4b3c39eb8b45d5702b3a1300fe2a20",
+          "tokenizer_config.json": "f90024142df07163e5e6c5b9a6ad7c8c68b22a9112af11e3db4559a9ff90f737",
+          "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+          "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        "saved_vs_snapshot_input_ids_identical_all_2160_texts": true,
+        "snapshot_load_error": null,
+        "tokenizer_class": "XLMRobertaTokenizer",
+        "do_lower_case": null,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "pad_token": "<pad>",
+        "pad_token_id": 1,
+        "example_text": "akun saya tidak bisa login",
+        "example_model_input_tokens": [
+          "<s>",
+          "▁search",
+          "_",
+          "document",
+          ":",
+          "▁akun",
+          "▁saya",
+          "▁tidak",
+          "▁bisa",
+          "▁login",
+          "</s>"
+        ],
+        "length_with_prefix_and_special_tokens": {
+          "max_length": 128,
+          "median": 25.0,
+          "p95": 72.0,
+          "max": 235,
+          "texts": 2160,
+          "longer_than_max_length": {
+            "train": 7,
+            "validation": 1,
+            "test": 1
+          },
+          "longer_than_max_length_total": 9,
+          "share_truncated_percent": 0.4166666666666667
+        }
+      },
+      "pooling": {
+        "kind": "masked_mean",
+        "table2_label": "Mean",
+        "l2_normalized": true,
+        "head": "dropout 0.1 then Linear(768, 8)"
+      },
+      "lora": {
+        "r": 4,
+        "lora_alpha": 8,
+        "scaling_alpha_over_r": 2.0,
+        "lora_dropout": 0.05,
+        "bias": "none",
+        "use_dora": false,
+        "use_rslora": false,
+        "target_modules_adapter_config": [
+          "Wqkv"
+        ],
+        "adapted_module_count": 12,
+        "adapted_module_patterns": [
+          {
+            "pattern": "encoder.layers.{i}.attn.Wqkv",
+            "i": "0..11",
+            "count": 12
+          }
+        ],
+        "adapted_module_names": [
+          "encoder.layers.0.attn.Wqkv",
+          "encoder.layers.1.attn.Wqkv",
+          "encoder.layers.2.attn.Wqkv",
+          "encoder.layers.3.attn.Wqkv",
+          "encoder.layers.4.attn.Wqkv",
+          "encoder.layers.5.attn.Wqkv",
+          "encoder.layers.6.attn.Wqkv",
+          "encoder.layers.7.attn.Wqkv",
+          "encoder.layers.8.attn.Wqkv",
+          "encoder.layers.9.attn.Wqkv",
+          "encoder.layers.10.attn.Wqkv",
+          "encoder.layers.11.attn.Wqkv"
+        ],
+        "adapted_shapes_in_to_out": [
+          {
+            "d_in": 768,
+            "d_out": 2304,
+            "modules": 12
+          }
+        ],
+        "lora_parameters": 147456,
+        "adapter_config_revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+        "adapter_config_base_model": "nomic-ai/nomic-embed-text-v2-moe",
+        "adapter_config_written": "2026-10-03T10:56:36+07:00",
+        "adapter_weights_written": "2026-10-03T10:49:34+07:00",
+        "adapter_sha256": "88717db4b55054c38ca41e0898625493d29b86243482c2774f2c276bbc3eadaa",
+        "sources": [
+          "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/best/adapter/adapter_config.json",
+          "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/best/adapter/adapter_model.safetensors"
+        ],
+        "manifest_training_settings_lora_target_modules": "all-linear",
+        "note": "training_settings.lora_target_modules is the CLI default; build_model uses candidate['lora_target_modules'] when present, so the adapter_config/target tensors are authoritative"
+      },
+      "batching_and_schedule": {
+        "train_microbatch": 2,
+        "accumulation": 8,
+        "eval_batch": 2,
+        "microbatches_per_epoch": 761,
+        "optimizer_steps_per_epoch": 96,
+        "total_scheduled_steps": 288,
+        "warmup_steps": 28,
+        "full_groups_per_epoch": 95,
+        "examples_in_last_group_each_epoch": 1,
+        "effective_batch_full_group": 16,
+        "lr_end_of_epoch_expected_from_schedule": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "lr_end_of_epoch_logged": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "schedule_matches_log": true
+      },
+      "optimization": {
+        "optimizer": "torch.optim.AdamW, two parameter groups",
+        "encoder_lora_lr": 0.0002,
+        "head_lr": 0.001,
+        "weight_decay_both_groups": 0.01,
+        "adamw_defaults_used": {
+          "source": "<python-3.13-prefix>/Lib/site-packages/torch/optim/adamw.py",
+          "lr": 0.001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01,
+          "amsgrad": false
+        },
+        "max_grad_norm": 1.0,
+        "schedule": "LambdaLR: linear warm-up then linear decay to 0",
+        "warmup_ratio": 0.1,
+        "epochs": 3,
+        "best_epoch": 3,
+        "seed": 42,
+        "class_weights": {
+          "0": 0.6054936051368713,
+          "1": 0.5591911673545837,
+          "2": 0.9096890091896057,
+          "3": 0.8090425729751587,
+          "4": 0.714755654335022,
+          "5": 3.8801021575927734,
+          "6": 2.924999952316284,
+          "7": 4.421511650085449
+        },
+        "loss": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+        "precision": "FP16 backbone weights, torch.autocast FP16, GradScaler (CUDA); LoRA and head FP32",
+        "gradient_checkpointing": true,
+        "quantization": "none",
+        "cuda_memory_fraction": 0.25,
+        "device": "cuda"
+      },
+      "parameters": {
+        "total_with_adapter_and_head": 475446536,
+        "backbone": 475292928,
+        "trainable": 153608,
+        "lora": 147456,
+        "head": 6152,
+        "trainable_share_percent": 0.032308154202221384,
+        "embedding": 192037632,
+        "non_embedding_backbone": 283255296,
+        "dense": false
+      },
+      "software": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.11.0",
+        "peft": "0.19.1",
+        "bitsandbytes": "0.49.2",
+        "accelerate": "1.14.0",
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.0"
+      },
+      "data": {
+        "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+        "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+        "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+        "split_counts": {
+          "train": 1521,
+          "test": 324,
+          "validation": 315
+        }
+      },
+      "sources": [
+        "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/manifest.json",
+        "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/result.json",
+        "docs/training_candidates_2026_10_03.json"
+      ]
+    },
+    "mgte": {
+      "name": "mGTE",
+      "model_id": "Alibaba-NLP/gte-multilingual-base",
+      "model_revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+      "candidate_revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+      "revision_consistent_manifest_candidate_adapter": true,
+      "candidate_config_unchanged_since_training": true,
+      "code": {
+        "kind": "pinned remote code, imported locally after SHA-256 check (remote_training_compat.py)",
+        "code_repository": "Alibaba-NLP/new-impl",
+        "code_revision": "40ced75c3017eb27626c9d4ea981bde21a2662f4",
+        "code_sha256": {
+          "configuration.py": "3411088045ffb8a9a0aa9936eae275896b39983a2ee5b08f091b44e6289e4fe4",
+          "modeling.py": "374670b416fcc82f081c9cd28b5fd61c2bd91bbe18eb4798fcc48a81f9c250a0"
+        },
+        "config_sha256": "711bdc81365fc25d30533cf05b9fdf588e5ba01f18540fbbb1307d787597a313",
+        "attention": "torch_sdpa",
+        "moe_backend": null,
+        "compatibility_correction": "mgte_hf5_initialization_and_buffer_correction_v2"
+      },
+      "weights": {
+        "file": "outputs/research_2026_10_02/cache/huggingface/models--Alibaba-NLP--gte-multilingual-base/snapshots/9bbca17d9273fd0d03d5725c7a4b0f6b45142062/model.safetensors",
+        "format": "safetensors",
+        "bytes": 610753338,
+        "sha256": "f5a35a10faa54da7717870af1517c9b41e9bd8e3880bc5a8e9363d4c3c63e9b0",
+        "sha256_recorded_in_manifest": "f5a35a10faa54da7717870af1517c9b41e9bd8e3880bc5a8e9363d4c3c63e9b0",
+        "sha256_matches_manifest": true,
+        "stored_dtype": [
+          "F16"
+        ],
+        "loaded_dtype_training": {
+          "torch.float16": 305368320,
+          "torch.float32": 153608
+        }
+      },
+      "architecture": {
+        "model_type": "new",
+        "num_hidden_layers": 12,
+        "hidden_size": 768,
+        "intermediate_size": 3072,
+        "num_attention_heads": 12,
+        "vocab_size": 250048,
+        "max_position_embeddings": 8192,
+        "position_embedding_type": "rope",
+        "pack_qkv": true,
+        "mixture_of_experts": false,
+        "config_file": "outputs/research_2026_10_02/cache/huggingface/models--Alibaba-NLP--gte-multilingual-base/snapshots/9bbca17d9273fd0d03d5725c7a4b0f6b45142062/config.json"
+      },
+      "input": {
+        "prefix": "",
+        "prefix_repr": "''",
+        "text_field": "content_clean",
+        "max_length_tokens_incl_special": 128,
+        "truncation": "longest-first, right side (tokenizer default)",
+        "padding": "dynamic per microbatch; pad_to_multiple_of=8 on CUDA (make_loaders collate)"
+      },
+      "tokenizer": {
+        "tokenizer_revision_recorded_separately": false,
+        "tokenizer_loaded_during_training_with_revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+        "saved_copy": "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/tokenizer",
+        "saved_files_sha256": {
+          "tokenizer.json": "e63c7a5faf7f3257542d756311f64572a52913c2845c4a3849529e1ef87f8eef",
+          "tokenizer_config.json": "261634e63eece1674d0895f574f77d37472a81097b82e5da46e1eb49fedeaf22"
+        },
+        "snapshot_files_sha256": {
+          "tokenizer.json": "f59925fcb90c92b894cb93e51bb9b4a6105c5c249fe54ce1c704420ac39b81af",
+          "tokenizer_config.json": "24cebbf2ef20fc317256e03e52ac7b2ca326586f946a8427ecac036332bf0933",
+          "special_tokens_map.json": "8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835"
+        },
+        "saved_vs_snapshot_input_ids_identical_all_2160_texts": true,
+        "snapshot_load_error": null,
+        "tokenizer_class": "XLMRobertaTokenizer",
+        "do_lower_case": null,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "pad_token": "<pad>",
+        "pad_token_id": 1,
+        "example_text": "akun saya tidak bisa login",
+        "example_model_input_tokens": [
+          "<s>",
+          "▁akun",
+          "▁saya",
+          "▁tidak",
+          "▁bisa",
+          "▁login",
+          "</s>"
+        ],
+        "length_with_prefix_and_special_tokens": {
+          "max_length": 128,
+          "median": 21.0,
+          "p95": 68.0,
+          "max": 231,
+          "texts": 2160,
+          "longer_than_max_length": {
+            "train": 5,
+            "validation": 1,
+            "test": 1
+          },
+          "longer_than_max_length_total": 7,
+          "share_truncated_percent": 0.32407407407407407
+        }
+      },
+      "pooling": {
+        "kind": "cls",
+        "table2_label": "First",
+        "l2_normalized": true,
+        "head": "dropout 0.1 then Linear(768, 8)"
+      },
+      "lora": {
+        "r": 4,
+        "lora_alpha": 8,
+        "scaling_alpha_over_r": 2.0,
+        "lora_dropout": 0.05,
+        "bias": "none",
+        "use_dora": false,
+        "use_rslora": false,
+        "target_modules_adapter_config": [
+          "qkv_proj"
+        ],
+        "adapted_module_count": 12,
+        "adapted_module_patterns": [
+          {
+            "pattern": "encoder.layer.{i}.attention.qkv_proj",
+            "i": "0..11",
+            "count": 12
+          }
+        ],
+        "adapted_module_names": [
+          "encoder.layer.0.attention.qkv_proj",
+          "encoder.layer.1.attention.qkv_proj",
+          "encoder.layer.2.attention.qkv_proj",
+          "encoder.layer.3.attention.qkv_proj",
+          "encoder.layer.4.attention.qkv_proj",
+          "encoder.layer.5.attention.qkv_proj",
+          "encoder.layer.6.attention.qkv_proj",
+          "encoder.layer.7.attention.qkv_proj",
+          "encoder.layer.8.attention.qkv_proj",
+          "encoder.layer.9.attention.qkv_proj",
+          "encoder.layer.10.attention.qkv_proj",
+          "encoder.layer.11.attention.qkv_proj"
+        ],
+        "adapted_shapes_in_to_out": [
+          {
+            "d_in": 768,
+            "d_out": 2304,
+            "modules": 12
+          }
+        ],
+        "lora_parameters": 147456,
+        "adapter_config_revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+        "adapter_config_base_model": "Alibaba-NLP/gte-multilingual-base",
+        "adapter_config_written": "2026-10-03T11:07:52+07:00",
+        "adapter_weights_written": "2026-10-03T11:07:52+07:00",
+        "adapter_sha256": "e8f85e95f488a16cd77db5b441d745bd0231273415731d593f7d1b44e85d7244",
+        "sources": [
+          "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/best/adapter/adapter_config.json",
+          "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/best/adapter/adapter_model.safetensors"
+        ],
+        "manifest_training_settings_lora_target_modules": "all-linear",
+        "note": "training_settings.lora_target_modules is the CLI default; build_model uses candidate['lora_target_modules'] when present, so the adapter_config/target tensors are authoritative"
+      },
+      "batching_and_schedule": {
+        "train_microbatch": 4,
+        "accumulation": 4,
+        "eval_batch": 2,
+        "microbatches_per_epoch": 381,
+        "optimizer_steps_per_epoch": 96,
+        "total_scheduled_steps": 288,
+        "warmup_steps": 28,
+        "full_groups_per_epoch": 95,
+        "examples_in_last_group_each_epoch": 1,
+        "effective_batch_full_group": 16,
+        "lr_end_of_epoch_expected_from_schedule": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "lr_end_of_epoch_logged": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "schedule_matches_log": true
+      },
+      "optimization": {
+        "optimizer": "torch.optim.AdamW, two parameter groups",
+        "encoder_lora_lr": 0.0002,
+        "head_lr": 0.001,
+        "weight_decay_both_groups": 0.01,
+        "adamw_defaults_used": {
+          "source": "<python-3.13-prefix>/Lib/site-packages/torch/optim/adamw.py",
+          "lr": 0.001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01,
+          "amsgrad": false
+        },
+        "max_grad_norm": 1.0,
+        "schedule": "LambdaLR: linear warm-up then linear decay to 0",
+        "warmup_ratio": 0.1,
+        "epochs": 3,
+        "best_epoch": 3,
+        "seed": 42,
+        "class_weights": {
+          "0": 0.6054936051368713,
+          "1": 0.5591911673545837,
+          "2": 0.9096890091896057,
+          "3": 0.8090425729751587,
+          "4": 0.714755654335022,
+          "5": 3.8801021575927734,
+          "6": 2.924999952316284,
+          "7": 4.421511650085449
+        },
+        "loss": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+        "precision": "FP16 backbone weights, torch.autocast FP16, GradScaler (CUDA); LoRA and head FP32",
+        "gradient_checkpointing": true,
+        "quantization": "none",
+        "cuda_memory_fraction": 0.25,
+        "device": "cuda"
+      },
+      "parameters": {
+        "total_with_adapter_and_head": 305521928,
+        "backbone": 305368320,
+        "trainable": 153608,
+        "lora": 147456,
+        "head": 6152,
+        "trainable_share_percent": 0.05027724229339113,
+        "embedding": 192037632,
+        "non_embedding_backbone": 113330688,
+        "dense": true
+      },
+      "software": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.11.0",
+        "peft": "0.19.1",
+        "bitsandbytes": "0.49.2",
+        "accelerate": "1.14.0",
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.0"
+      },
+      "data": {
+        "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+        "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+        "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+        "split_counts": {
+          "train": 1521,
+          "test": 324,
+          "validation": 315
+        }
+      },
+      "sources": [
+        "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/manifest.json",
+        "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/result.json",
+        "docs/training_candidates_2026_10_03.json"
+      ]
+    },
+    "jina": {
+      "name": "Jina v5 nano",
+      "model_id": "jinaai/jina-embeddings-v5-text-nano-classification",
+      "model_revision": "a0129e9b8ea4c54f3dfd250793380d8d69058da3",
+      "candidate_revision": "a0129e9b8ea4c54f3dfd250793380d8d69058da3",
+      "revision_consistent_manifest_candidate_adapter": true,
+      "candidate_config_unchanged_since_training": true,
+      "code": {
+        "kind": "native transformers class",
+        "transformers_version": "5.11.0",
+        "transformers_source_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+        "load_kwargs": {
+          "attn_implementation": "sdpa",
+          "use_safetensors": true
+        }
+      },
+      "weights": {
+        "file": "outputs/research_2026_10_02/cache/huggingface/models--jinaai--jina-embeddings-v5-text-nano-classification/snapshots/a0129e9b8ea4c54f3dfd250793380d8d69058da3/model.safetensors",
+        "format": "safetensors",
+        "bytes": 423543712,
+        "sha256": "3ca9f8303ac085a39928dc59d0f070460a5d3f713317296e74a56c7d1a6c5a69",
+        "sha256_recorded_in_manifest": null,
+        "sha256_matches_manifest": null,
+        "stored_dtype": [
+          "BF16"
+        ],
+        "loaded_dtype_training": {
+          "torch.float16": 211766016,
+          "torch.float32": 153608
+        }
+      },
+      "architecture": {
+        "model_type": "eurobert",
+        "num_hidden_layers": 12,
+        "hidden_size": 768,
+        "intermediate_size": 3072,
+        "num_attention_heads": 12,
+        "num_key_value_heads": 12,
+        "vocab_size": 128256,
+        "max_position_embeddings": 8192,
+        "tie_word_embeddings": false,
+        "mixture_of_experts": false,
+        "config_file": "outputs/research_2026_10_02/cache/huggingface/models--jinaai--jina-embeddings-v5-text-nano-classification/snapshots/a0129e9b8ea4c54f3dfd250793380d8d69058da3/config.json"
+      },
+      "input": {
+        "prefix": "Document: ",
+        "prefix_repr": "'Document: '",
+        "text_field": "content_clean",
+        "max_length_tokens_incl_special": 128,
+        "truncation": "longest-first, right side (tokenizer default)",
+        "padding": "dynamic per microbatch; pad_to_multiple_of=8 on CUDA (make_loaders collate)"
+      },
+      "tokenizer": {
+        "tokenizer_revision_recorded_separately": false,
+        "tokenizer_loaded_during_training_with_revision": "a0129e9b8ea4c54f3dfd250793380d8d69058da3",
+        "saved_copy": "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/tokenizer",
+        "saved_files_sha256": {
+          "tokenizer.json": "89c065e98686f5b8722ec3abcb14f0c088cc07af425d12c96bc676c069be8ddd",
+          "tokenizer_config.json": "18b27651a006a17a22519c15f7b8b4bb61bfdf0f978fefe58eaeebf71a78c2f8"
+        },
+        "snapshot_files_sha256": {
+          "tokenizer.json": "98d4a1d32152d6cedf85b5e88f3b205106dca1fe72aaab34e0ac13c238421069",
+          "tokenizer_config.json": "6c4640d432db970b2436a4386d3ee992b99e756b62c37446c3f581c8d09cbb05"
+        },
+        "saved_vs_snapshot_input_ids_identical_all_2160_texts": true,
+        "snapshot_load_error": null,
+        "tokenizer_class": "TokenizersBackend",
+        "do_lower_case": null,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "pad_token": "<|pad|>",
+        "pad_token_id": 128004,
+        "example_text": "akun saya tidak bisa login",
+        "example_model_input_tokens": [
+          "Document",
+          ":",
+          "Ġak",
+          "un",
+          "Ġsaya",
+          "Ġtidak",
+          "Ġbisa",
+          "Ġlogin",
+          "<|end_of_text|>"
+        ],
+        "length_with_prefix_and_special_tokens": {
+          "max_length": 128,
+          "median": 29.0,
+          "p95": 92.0,
+          "max": 323,
+          "texts": 2160,
+          "longer_than_max_length": {
+            "train": 26,
+            "validation": 7,
+            "test": 3
+          },
+          "longer_than_max_length_total": 36,
+          "share_truncated_percent": 1.6666666666666667
+        }
+      },
+      "pooling": {
+        "kind": "last_nonpadding_token",
+        "table2_label": "Last",
+        "l2_normalized": true,
+        "head": "dropout 0.1 then Linear(768, 8)"
+      },
+      "lora": {
+        "r": 4,
+        "lora_alpha": 8,
+        "scaling_alpha_over_r": 2.0,
+        "lora_dropout": 0.05,
+        "bias": "none",
+        "use_dora": false,
+        "use_rslora": false,
+        "target_modules_adapter_config": [
+          "q_proj",
+          "v_proj"
+        ],
+        "adapted_module_count": 24,
+        "adapted_module_patterns": [
+          {
+            "pattern": "layers.{i}.self_attn.q_proj",
+            "i": "0..11",
+            "count": 12
+          },
+          {
+            "pattern": "layers.{i}.self_attn.v_proj",
+            "i": "0..11",
+            "count": 12
+          }
+        ],
+        "adapted_module_names": [
+          "layers.0.self_attn.q_proj",
+          "layers.0.self_attn.v_proj",
+          "layers.1.self_attn.q_proj",
+          "layers.1.self_attn.v_proj",
+          "layers.2.self_attn.q_proj",
+          "layers.2.self_attn.v_proj",
+          "layers.3.self_attn.q_proj",
+          "layers.3.self_attn.v_proj",
+          "layers.4.self_attn.q_proj",
+          "layers.4.self_attn.v_proj",
+          "layers.5.self_attn.q_proj",
+          "layers.5.self_attn.v_proj",
+          "layers.6.self_attn.q_proj",
+          "layers.6.self_attn.v_proj",
+          "layers.7.self_attn.q_proj",
+          "layers.7.self_attn.v_proj",
+          "layers.8.self_attn.q_proj",
+          "layers.8.self_attn.v_proj",
+          "layers.9.self_attn.q_proj",
+          "layers.9.self_attn.v_proj",
+          "layers.10.self_attn.q_proj",
+          "layers.10.self_attn.v_proj",
+          "layers.11.self_attn.q_proj",
+          "layers.11.self_attn.v_proj"
+        ],
+        "adapted_shapes_in_to_out": [
+          {
+            "d_in": 768,
+            "d_out": 768,
+            "modules": 24
+          }
+        ],
+        "lora_parameters": 147456,
+        "adapter_config_revision": "a0129e9b8ea4c54f3dfd250793380d8d69058da3",
+        "adapter_config_base_model": "jinaai/jina-embeddings-v5-text-nano-classification",
+        "adapter_config_written": "2026-10-03T10:56:36+07:00",
+        "adapter_weights_written": "2026-10-03T10:54:08+07:00",
+        "adapter_sha256": "4cd79ea22bf4156359df7857425e4ac59c5ac7289cac549c620f950efc8b845a",
+        "sources": [
+          "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/best/adapter/adapter_config.json",
+          "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/best/adapter/adapter_model.safetensors"
+        ],
+        "manifest_training_settings_lora_target_modules": "all-linear",
+        "note": "training_settings.lora_target_modules is the CLI default; build_model uses candidate['lora_target_modules'] when present, so the adapter_config/target tensors are authoritative"
+      },
+      "batching_and_schedule": {
+        "train_microbatch": 4,
+        "accumulation": 4,
+        "eval_batch": 2,
+        "microbatches_per_epoch": 381,
+        "optimizer_steps_per_epoch": 96,
+        "total_scheduled_steps": 288,
+        "warmup_steps": 28,
+        "full_groups_per_epoch": 95,
+        "examples_in_last_group_each_epoch": 1,
+        "effective_batch_full_group": 16,
+        "lr_end_of_epoch_expected_from_schedule": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "lr_end_of_epoch_logged": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "schedule_matches_log": true
+      },
+      "optimization": {
+        "optimizer": "torch.optim.AdamW, two parameter groups",
+        "encoder_lora_lr": 0.0002,
+        "head_lr": 0.001,
+        "weight_decay_both_groups": 0.01,
+        "adamw_defaults_used": {
+          "source": "<python-3.13-prefix>/Lib/site-packages/torch/optim/adamw.py",
+          "lr": 0.001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01,
+          "amsgrad": false
+        },
+        "max_grad_norm": 1.0,
+        "schedule": "LambdaLR: linear warm-up then linear decay to 0",
+        "warmup_ratio": 0.1,
+        "epochs": 3,
+        "best_epoch": 3,
+        "seed": 42,
+        "class_weights": {
+          "0": 0.6054936051368713,
+          "1": 0.5591911673545837,
+          "2": 0.9096890091896057,
+          "3": 0.8090425729751587,
+          "4": 0.714755654335022,
+          "5": 3.8801021575927734,
+          "6": 2.924999952316284,
+          "7": 4.421511650085449
+        },
+        "loss": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+        "precision": "FP16 backbone weights, torch.autocast FP16, GradScaler (CUDA); LoRA and head FP32",
+        "gradient_checkpointing": true,
+        "quantization": "none",
+        "cuda_memory_fraction": 0.25,
+        "device": "cuda"
+      },
+      "parameters": {
+        "total_with_adapter_and_head": 211919624,
+        "backbone": 211766016,
+        "trainable": 153608,
+        "lora": 147456,
+        "head": 6152,
+        "trainable_share_percent": 0.07248408481509952,
+        "embedding": 98500608,
+        "non_embedding_backbone": 113265408,
+        "dense": true
+      },
+      "software": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.11.0",
+        "peft": "0.19.1",
+        "bitsandbytes": "0.49.2",
+        "accelerate": "1.14.0",
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.0"
+      },
+      "data": {
+        "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+        "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+        "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+        "split_counts": {
+          "train": 1521,
+          "test": 324,
+          "validation": 315
+        }
+      },
+      "sources": [
+        "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/manifest.json",
+        "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/result.json",
+        "docs/training_candidates_2026_10_03.json"
+      ]
+    },
+    "nusabert": {
+      "name": "NusaBERT-base",
+      "model_id": "LazarusNLP/NusaBERT-base",
+      "model_revision": "e52beecf63a65daeae103c4fe8ad6edbf3e9743b",
+      "candidate_revision": "e52beecf63a65daeae103c4fe8ad6edbf3e9743b",
+      "revision_consistent_manifest_candidate_adapter": true,
+      "candidate_config_unchanged_since_training": true,
+      "code": {
+        "kind": "native transformers class",
+        "transformers_version": "5.11.0",
+        "transformers_source_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+        "load_kwargs": {
+          "use_safetensors": true,
+          "add_pooling_layer": false
+        }
+      },
+      "weights": {
+        "file": "outputs/research_2026_10_02/cache/huggingface/models--LazarusNLP--NusaBERT-base/snapshots/e52beecf63a65daeae103c4fe8ad6edbf3e9743b/model.safetensors",
+        "format": "safetensors",
+        "bytes": 442725656,
+        "sha256": "e52493312319a28c0eaaab4da44d0b6281f6403fa6ef4a2b640d893a5541a2e5",
+        "sha256_recorded_in_manifest": null,
+        "sha256_matches_manifest": null,
+        "stored_dtype": [
+          "F32"
+        ],
+        "loaded_dtype_training": "not recorded in this manifest (code path: FP16 backbone + FP32 LoRA/head on CUDA)"
+      },
+      "architecture": {
+        "model_type": "bert",
+        "num_hidden_layers": 12,
+        "hidden_size": 768,
+        "intermediate_size": 3072,
+        "num_attention_heads": 12,
+        "vocab_size": 32032,
+        "max_position_embeddings": 512,
+        "_name_or_path": "indobenchmark/indobert-base-p1",
+        "mixture_of_experts": false,
+        "config_file": "outputs/research_2026_10_02/cache/huggingface/models--LazarusNLP--NusaBERT-base/snapshots/e52beecf63a65daeae103c4fe8ad6edbf3e9743b/config.json"
+      },
+      "input": {
+        "prefix": "",
+        "prefix_repr": "''",
+        "text_field": "content_clean",
+        "max_length_tokens_incl_special": 128,
+        "truncation": "longest-first, right side (tokenizer default)",
+        "padding": "dynamic per microbatch; pad_to_multiple_of=8 on CUDA (make_loaders collate)"
+      },
+      "tokenizer": {
+        "tokenizer_revision_recorded_separately": false,
+        "tokenizer_loaded_during_training_with_revision": "e52beecf63a65daeae103c4fe8ad6edbf3e9743b",
+        "saved_copy": "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/tokenizer",
+        "saved_files_sha256": {
+          "tokenizer.json": "9fb600c1616f934ebc1ee579e451551ddd14052485de0f3860afbb18531a1b25",
+          "tokenizer_config.json": "6dc83a03f8cb847f307f028480cf1028ea4dd206b6ea029ed1cb3dd57f526471"
+        },
+        "snapshot_files_sha256": {
+          "tokenizer.json": "1176d4fac6407d71a454dd41e99691d35a4dd8f58e61cece81c15a52406be844",
+          "tokenizer_config.json": "f08902587425495ac94181d95415a3ecf90bfd8aae26e73ec23c22b6dfcbd3a5",
+          "vocab.txt": "35cfc7be6dc3ec71102248722f352830a8fd89b5a5dadb83d70c2f7794ddbc11",
+          "special_tokens_map.json": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a",
+          "added_tokens.json": "ce39fb33fa3507ed296291dbf542740fd20ebaa13bcbf94f2f2bcec3a07d8bc0"
+        },
+        "saved_vs_snapshot_input_ids_identical_all_2160_texts": true,
+        "snapshot_load_error": null,
+        "tokenizer_class": "BertTokenizer",
+        "do_lower_case": true,
+        "padding_side": "right",
+        "truncation_side": "right",
+        "pad_token": "[PAD]",
+        "pad_token_id": 0,
+        "example_text": "akun saya tidak bisa login",
+        "example_model_input_tokens": [
+          "[CLS]",
+          "akun",
+          "saya",
+          "tidak",
+          "bisa",
+          "login",
+          "[SEP]"
+        ],
+        "length_with_prefix_and_special_tokens": {
+          "max_length": 128,
+          "median": 20.0,
+          "p95": 63.0,
+          "max": 135,
+          "texts": 2160,
+          "longer_than_max_length": {
+            "train": 1,
+            "validation": 0,
+            "test": 0
+          },
+          "longer_than_max_length_total": 1,
+          "share_truncated_percent": 0.046296296296296294
+        }
+      },
+      "pooling": {
+        "kind": "masked_mean",
+        "table2_label": "Mean",
+        "l2_normalized": true,
+        "head": "dropout 0.1 then Linear(768, 8)"
+      },
+      "lora": {
+        "r": 4,
+        "lora_alpha": 8,
+        "scaling_alpha_over_r": 2.0,
+        "lora_dropout": 0.05,
+        "bias": "none",
+        "use_dora": false,
+        "use_rslora": false,
+        "target_modules_adapter_config": [
+          "query",
+          "value"
+        ],
+        "adapted_module_count": 24,
+        "adapted_module_patterns": [
+          {
+            "pattern": "encoder.layer.{i}.attention.self.query",
+            "i": "0..11",
+            "count": 12
+          },
+          {
+            "pattern": "encoder.layer.{i}.attention.self.value",
+            "i": "0..11",
+            "count": 12
+          }
+        ],
+        "adapted_module_names": [
+          "encoder.layer.0.attention.self.query",
+          "encoder.layer.0.attention.self.value",
+          "encoder.layer.1.attention.self.query",
+          "encoder.layer.1.attention.self.value",
+          "encoder.layer.2.attention.self.query",
+          "encoder.layer.2.attention.self.value",
+          "encoder.layer.3.attention.self.query",
+          "encoder.layer.3.attention.self.value",
+          "encoder.layer.4.attention.self.query",
+          "encoder.layer.4.attention.self.value",
+          "encoder.layer.5.attention.self.query",
+          "encoder.layer.5.attention.self.value",
+          "encoder.layer.6.attention.self.query",
+          "encoder.layer.6.attention.self.value",
+          "encoder.layer.7.attention.self.query",
+          "encoder.layer.7.attention.self.value",
+          "encoder.layer.8.attention.self.query",
+          "encoder.layer.8.attention.self.value",
+          "encoder.layer.9.attention.self.query",
+          "encoder.layer.9.attention.self.value",
+          "encoder.layer.10.attention.self.query",
+          "encoder.layer.10.attention.self.value",
+          "encoder.layer.11.attention.self.query",
+          "encoder.layer.11.attention.self.value"
+        ],
+        "adapted_shapes_in_to_out": [
+          {
+            "d_in": 768,
+            "d_out": 768,
+            "modules": 24
+          }
+        ],
+        "lora_parameters": 147456,
+        "adapter_config_revision": "e52beecf63a65daeae103c4fe8ad6edbf3e9743b",
+        "adapter_config_base_model": "LazarusNLP/NusaBERT-base",
+        "adapter_config_written": "2026-10-03T10:56:36+07:00",
+        "adapter_weights_written": "2026-10-03T10:30:38+07:00",
+        "adapter_sha256": "80e1f65bd18675876d29e7586c12935561a1bf1765c41e2a8dfbe27cf37b989e",
+        "sources": [
+          "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/best/adapter/adapter_config.json",
+          "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/best/adapter/adapter_model.safetensors"
+        ],
+        "manifest_training_settings_lora_target_modules": "all-linear",
+        "note": "training_settings.lora_target_modules is the CLI default; build_model uses candidate['lora_target_modules'] when present, so the adapter_config/target tensors are authoritative"
+      },
+      "batching_and_schedule": {
+        "train_microbatch": 4,
+        "accumulation": 4,
+        "eval_batch": 2,
+        "microbatches_per_epoch": 381,
+        "optimizer_steps_per_epoch": 96,
+        "total_scheduled_steps": 288,
+        "warmup_steps": 28,
+        "full_groups_per_epoch": 95,
+        "examples_in_last_group_each_epoch": 1,
+        "effective_batch_full_group": 16,
+        "lr_end_of_epoch_expected_from_schedule": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "lr_end_of_epoch_logged": [
+          0.00014769230769230772,
+          7.384615384615386e-05,
+          0.0
+        ],
+        "schedule_matches_log": true
+      },
+      "optimization": {
+        "optimizer": "torch.optim.AdamW, two parameter groups",
+        "encoder_lora_lr": 0.0002,
+        "head_lr": 0.001,
+        "weight_decay_both_groups": 0.01,
+        "adamw_defaults_used": {
+          "source": "<python-3.13-prefix>/Lib/site-packages/torch/optim/adamw.py",
+          "lr": 0.001,
+          "betas": [
+            0.9,
+            0.999
+          ],
+          "eps": 1e-08,
+          "weight_decay": 0.01,
+          "amsgrad": false
+        },
+        "max_grad_norm": 1.0,
+        "schedule": "LambdaLR: linear warm-up then linear decay to 0",
+        "warmup_ratio": 0.1,
+        "epochs": 3,
+        "best_epoch": 3,
+        "seed": 42,
+        "class_weights": {
+          "0": 0.6054936051368713,
+          "1": 0.5591911673545837,
+          "2": 0.9096890091896057,
+          "3": 0.8090425729751587,
+          "4": 0.714755654335022,
+          "5": 3.8801021575927734,
+          "6": 2.924999952316284,
+          "7": 4.421511650085449
+        },
+        "loss": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+        "precision": "FP16 backbone weights, torch.autocast FP16, GradScaler (CUDA); LoRA and head FP32",
+        "gradient_checkpointing": true,
+        "quantization": "none",
+        "cuda_memory_fraction": 0.25,
+        "device": "cuda"
+      },
+      "parameters": {
+        "total_with_adapter_and_head": 110204936,
+        "backbone": 110051328,
+        "trainable": 153608,
+        "lora": 147456,
+        "head": 6152,
+        "trainable_share_percent": 0.13938395645000873,
+        "embedding": 24995328,
+        "non_embedding_backbone": 85056000,
+        "dense": true
+      },
+      "software": {
+        "torch": "2.11.0+cu128",
+        "transformers": "5.11.0",
+        "peft": "0.19.1",
+        "bitsandbytes": "0.49.2",
+        "accelerate": "1.14.0",
+        "numpy": "2.4.6",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.9.0"
+      },
+      "data": {
+        "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+        "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+        "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+        "split_counts": {
+          "train": 1521,
+          "test": 324,
+          "validation": 315
+        }
+      },
+      "sources": [
+        "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/manifest.json",
+        "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/result.json",
+        "docs/training_candidates_2026_10_03.json"
+      ]
+    }
+  },
+  "parameter_accounting": {
+    "mmbert": {
+      "checkpoint_file": "outputs/research_2026_10_02/cache/huggingface/models--jhu-clsp--mmBERT-small/snapshots/abc32620dd4f6ab06f5fbe905dc25f310618e09f/pytorch_model.bin",
+      "checkpoint_tensors": 138,
+      "checkpoint_parameters": 239201536,
+      "checkpoint_tensors_not_instantiated": {
+        "decoder.bias": 256000,
+        "decoder.weight": 98304000,
+        "head.dense.weight": 147456,
+        "head.norm.weight": 384
+      },
+      "checkpoint_parameters_instantiated": 140493696,
+      "backbone_parameters_loaded": 140493696,
+      "backbone_matches_checkpoint": true,
+      "lora_parameters": 135168,
+      "head_parameters": 3080,
+      "head_formula": "384 x 8 + 8",
+      "trainable_parameters": 138248,
+      "trainable_equals_lora_plus_head": true,
+      "total_parameters_with_adapter_and_head": 140631944,
+      "trainable_share_percent": 0.0983048346398454,
+      "embedding_matrices": {
+        "model.embeddings.tok_embeddings.weight": 98304000
+      },
+      "embedding_parameters": 98304000,
+      "non_embedding_backbone_parameters": 42189696,
+      "sources": [
+        "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/result.json",
+        "outputs/research_2026_10_02/cache/huggingface/models--jhu-clsp--mmBERT-small/snapshots/abc32620dd4f6ab06f5fbe905dc25f310618e09f/pytorch_model.bin"
+      ]
+    },
+    "nomic": {
+      "checkpoint_file": "outputs/research_2026_10_02/cache/huggingface/models--nomic-ai--nomic-embed-text-v2-moe/snapshots/1066b6599d099fbb93dfcb64f9c37a7c9e503e85/model.safetensors",
+      "checkpoint_tensors": 148,
+      "checkpoint_parameters": 475292928,
+      "checkpoint_tensors_not_instantiated": {},
+      "checkpoint_parameters_instantiated": 475292928,
+      "backbone_parameters_loaded": 475292928,
+      "backbone_matches_checkpoint": true,
+      "lora_parameters": 147456,
+      "head_parameters": 6152,
+      "head_formula": "768 x 8 + 8",
+      "trainable_parameters": 153608,
+      "trainable_equals_lora_plus_head": true,
+      "total_parameters_with_adapter_and_head": 475446536,
+      "trainable_share_percent": 0.032308154202221384,
+      "embedding_matrices": {
+        "embeddings.token_type_embeddings.weight": 768,
+        "embeddings.word_embeddings.weight": 192036864
+      },
+      "embedding_parameters": 192037632,
+      "non_embedding_backbone_parameters": 283255296,
+      "sources": [
+        "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/result.json",
+        "outputs/research_2026_10_02/cache/huggingface/models--nomic-ai--nomic-embed-text-v2-moe/snapshots/1066b6599d099fbb93dfcb64f9c37a7c9e503e85/model.safetensors"
+      ]
+    },
+    "mgte": {
+      "checkpoint_file": "outputs/research_2026_10_02/cache/huggingface/models--Alibaba-NLP--gte-multilingual-base/snapshots/9bbca17d9273fd0d03d5725c7a4b0f6b45142062/model.safetensors",
+      "checkpoint_tensors": 138,
+      "checkpoint_parameters": 305369089,
+      "checkpoint_tensors_not_instantiated": {
+        "classifier.bias": 1,
+        "classifier.weight": 768
+      },
+      "checkpoint_parameters_instantiated": 305368320,
+      "backbone_parameters_loaded": 305368320,
+      "backbone_matches_checkpoint": true,
+      "lora_parameters": 147456,
+      "head_parameters": 6152,
+      "head_formula": "768 x 8 + 8",
+      "trainable_parameters": 153608,
+      "trainable_equals_lora_plus_head": true,
+      "total_parameters_with_adapter_and_head": 305521928,
+      "trainable_share_percent": 0.05027724229339113,
+      "embedding_matrices": {
+        "new.embeddings.token_type_embeddings.weight": 768,
+        "new.embeddings.word_embeddings.weight": 192036864
+      },
+      "embedding_parameters": 192037632,
+      "non_embedding_backbone_parameters": 113330688,
+      "sources": [
+        "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/result.json",
+        "outputs/research_2026_10_02/cache/huggingface/models--Alibaba-NLP--gte-multilingual-base/snapshots/9bbca17d9273fd0d03d5725c7a4b0f6b45142062/model.safetensors"
+      ]
+    },
+    "jina": {
+      "checkpoint_file": "outputs/research_2026_10_02/cache/huggingface/models--jinaai--jina-embeddings-v5-text-nano-classification/snapshots/a0129e9b8ea4c54f3dfd250793380d8d69058da3/model.safetensors",
+      "checkpoint_tensors": 110,
+      "checkpoint_parameters": 211766016,
+      "checkpoint_tensors_not_instantiated": {},
+      "checkpoint_parameters_instantiated": 211766016,
+      "backbone_parameters_loaded": 211766016,
+      "backbone_matches_checkpoint": true,
+      "lora_parameters": 147456,
+      "head_parameters": 6152,
+      "head_formula": "768 x 8 + 8",
+      "trainable_parameters": 153608,
+      "trainable_equals_lora_plus_head": true,
+      "total_parameters_with_adapter_and_head": 211919624,
+      "trainable_share_percent": 0.07248408481509952,
+      "embedding_matrices": {
+        "embed_tokens.weight": 98500608
+      },
+      "embedding_parameters": 98500608,
+      "non_embedding_backbone_parameters": 113265408,
+      "sources": [
+        "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/result.json",
+        "outputs/research_2026_10_02/cache/huggingface/models--jinaai--jina-embeddings-v5-text-nano-classification/snapshots/a0129e9b8ea4c54f3dfd250793380d8d69058da3/model.safetensors"
+      ]
+    },
+    "nusabert": {
+      "checkpoint_file": "outputs/research_2026_10_02/cache/huggingface/models--LazarusNLP--NusaBERT-base/snapshots/e52beecf63a65daeae103c4fe8ad6edbf3e9743b/model.safetensors",
+      "checkpoint_tensors": 202,
+      "checkpoint_parameters": 110675488,
+      "checkpoint_tensors_not_instantiated": {
+        "cls.predictions.bias": 32032,
+        "cls.predictions.transform.LayerNorm.bias": 768,
+        "cls.predictions.transform.LayerNorm.weight": 768,
+        "cls.predictions.transform.dense.bias": 768,
+        "cls.predictions.transform.dense.weight": 589824
+      },
+      "checkpoint_parameters_instantiated": 110051328,
+      "backbone_parameters_loaded": 110051328,
+      "backbone_matches_checkpoint": true,
+      "lora_parameters": 147456,
+      "head_parameters": 6152,
+      "head_formula": "768 x 8 + 8",
+      "trainable_parameters": 153608,
+      "trainable_equals_lora_plus_head": true,
+      "total_parameters_with_adapter_and_head": 110204936,
+      "trainable_share_percent": 0.13938395645000873,
+      "embedding_matrices": {
+        "bert.embeddings.position_embeddings.weight": 393216,
+        "bert.embeddings.token_type_embeddings.weight": 1536,
+        "bert.embeddings.word_embeddings.weight": 24600576
+      },
+      "embedding_parameters": 24995328,
+      "non_embedding_backbone_parameters": 85056000,
+      "sources": [
+        "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/result.json",
+        "outputs/research_2026_10_02/cache/huggingface/models--LazarusNLP--NusaBERT-base/snapshots/e52beecf63a65daeae103c4fe8ad6edbf3e9743b/model.safetensors"
+      ]
+    }
+  },
+  "active_parameters": {
+    "nomic_embed_v2_moe": {
+      "config": {
+        "n_layer": 12,
+        "n_embd": 768,
+        "n_inner": 3072,
+        "num_experts": 8,
+        "moe_top_k": 2,
+        "moe_every_n_layers": 2,
+        "num_shared_experts": 0,
+        "expert_choice_router": false,
+        "moe_normalize_expert_weights": false,
+        "mlp_fc1_bias": true,
+        "mlp_fc2_bias": true,
+        "vocab_size": 250048
+      },
+      "moe_layer_rule": "NomicBertEncoder builds NomicBertBlock(config, moe=i % moe_every_n_layers == 1)",
+      "moe_layer_rule_found_in_pinned_code": true,
+      "pinned_code": "outputs/research_2026_10_02/cache/huggingface/models--nomic-ai--nomic-bert-2048/snapshots/7710840340a098cfb869c4f65e87cf2b1b70caca/modeling_hf_nomic_bert.py",
+      "moe_layers_zero_based": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "moe_layers_one_based": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12
+      ],
+      "dense_mlp_layers_zero_based": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "routing": "token-choice top-2 softmax router over 8 experts, no shared expert; each token's MLP output in a MoE layer uses 2 of 8 expert MLPs (w1: 768->3072, GELU, w2: 3072->768, no per-expert biases) plus one shared output bias",
+      "per_moe_layer_tensors": {
+        "1": {
+          "w1": [
+            24576,
+            768
+          ],
+          "w2": [
+            24576,
+            768
+          ],
+          "router": [
+            8,
+            768
+          ],
+          "shared_expert_output_bias": [
+            768
+          ],
+          "per_expert_parameters": 4718592
+        },
+        "3": {
+          "w1": [
+            24576,
+            768
+          ],
+          "w2": [
+            24576,
+            768
+          ],
+          "router": [
+            8,
+            768
+          ],
+          "shared_expert_output_bias": [
+            768
+          ],
+          "per_expert_parameters": 4718592
+        },
+        "5": {
+          "w1": [
+            24576,
+            768
+          ],
+          "w2": [
+            24576,
+            768
+          ],
+          "router": [
+            8,
+            768
+          ],
+          "shared_expert_output_bias": [
+            768
+          ],
+          "per_expert_parameters": 4718592
+        },
+        "7": {
+          "w1": [
+            24576,
+            768
+          ],
+          "w2": [
+            24576,
+            768
+          ],
+          "router": [
+            8,
+            768
+          ],
+          "shared_expert_output_bias": [
+            768
+          ],
+          "per_expert_parameters": 4718592
+        },
+        "9": {
+          "w1": [
+            24576,
+            768
+          ],
+          "w2": [
+            24576,
+            768
+          ],
+          "router": [
+            8,
+            768
+          ],
+          "shared_expert_output_bias": [
+            768
+          ],
+          "per_expert_parameters": 4718592
+        },
+        "11": {
+          "w1": [
+            24576,
+            768
+          ],
+          "w2": [
+            24576,
+            768
+          ],
+          "router": [
+            8,
+            768
+          ],
+          "shared_expert_output_bias": [
+            768
+          ],
+          "per_expert_parameters": 4718592
+        }
+      },
+      "per_expert_parameters": 4718592,
+      "per_expert_arithmetic": "2 x 3072 x 768 = 4,718,592",
+      "backbone_parameters_checkpoint": 475292928,
+      "backbone_parameters_loaded": 475292928,
+      "all_expert_parameters": 226492416,
+      "all_expert_arithmetic": "6 MoE layers x 8 experts x 4,718,592 = 226,492,416",
+      "always_active_non_expert_parameters": 248800512,
+      "inactive_per_token": 169869312,
+      "inactive_arithmetic": "6 x (8 - 2) x 4,718,592 = 169,869,312",
+      "active_backbone_per_token": 305423616,
+      "active_arithmetic": "475,292,928 - 169,869,312 = 305,423,616",
+      "active_check_dense_plus_topk": 305423616,
+      "total_with_lora_and_head": 475446536,
+      "active_with_lora_and_head": 305577224,
+      "active_share_of_total_percent": 64.26008004899244,
+      "embedding_parameters": 192037632,
+      "active_non_embedding_per_token": 113385984,
+      "total_non_embedding": 283255296,
+      "candidate_config_active_parameters_approx": 305000000,
+      "memory_note": "All 8 experts of every MoE layer stay resident (memory scales with the total); per-token compute scales with the active count. The pure-PyTorch fallback used here (dmoe=None) loops over the 8 experts in Python, so wall-clock time is not proportional to active parameters."
+    },
+    "per_encoder": {
+      "mmbert": {
+        "name": "mmBERT-small",
+        "total_backbone": 140493696,
+        "active_backbone_per_token": 140493696,
+        "dense": true,
+        "total_with_lora_head": 140631944,
+        "active_with_lora_head": 140631944,
+        "embedding": 98304000,
+        "active_non_embedding": 42189696
+      },
+      "nomic": {
+        "name": "Nomic v2 MoE",
+        "total_backbone": 475292928,
+        "active_backbone_per_token": 305423616,
+        "dense": false,
+        "total_with_lora_head": 475446536,
+        "active_with_lora_head": 305577224,
+        "embedding": 192037632,
+        "active_non_embedding": 113385984
+      },
+      "mgte": {
+        "name": "mGTE",
+        "total_backbone": 305368320,
+        "active_backbone_per_token": 305368320,
+        "dense": true,
+        "total_with_lora_head": 305521928,
+        "active_with_lora_head": 305521928,
+        "embedding": 192037632,
+        "active_non_embedding": 113330688
+      },
+      "jina": {
+        "name": "Jina v5 nano",
+        "total_backbone": 211766016,
+        "active_backbone_per_token": 211766016,
+        "dense": true,
+        "total_with_lora_head": 211919624,
+        "active_with_lora_head": 211919624,
+        "embedding": 98500608,
+        "active_non_embedding": 113265408
+      },
+      "nusabert": {
+        "name": "NusaBERT-base",
+        "total_backbone": 110051328,
+        "active_backbone_per_token": 110051328,
+        "dense": true,
+        "total_with_lora_head": 110204936,
+        "active_with_lora_head": 110204936,
+        "embedding": 24995328,
+        "active_non_embedding": 85056000
+      }
+    }
+  },
+  "baseline_settings": {
+    "source_code": "benchmark_cluster_labels.py benchmark() with main() defaults --max-features 20000 --max-iter 2000 --seed 42 --imbalance-threshold 1.5",
+    "input_text": "content_clean, no prefix",
+    "fit_rows": 1521,
+    "tfidf_get_params": {
+      "analyzer": "word",
+      "binary": false,
+      "decode_error": "strict",
+      "dtype": "<class 'numpy.float64'>",
+      "encoding": "utf-8",
+      "input": "content",
+      "lowercase": true,
+      "max_df": 1.0,
+      "max_features": 20000,
+      "min_df": 1,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "norm": "l2",
+      "preprocessor": null,
+      "smooth_idf": true,
+      "stop_words": null,
+      "strip_accents": null,
+      "sublinear_tf": true,
+      "token_pattern": "(?u)\\b\\w\\w+\\b",
+      "tokenizer": null,
+      "use_idf": true,
+      "vocabulary": null
+    },
+    "vocabulary_size": 19609,
+    "vocabulary_size_report": 19609,
+    "feature_cap_binding": false,
+    "unigrams": 3590,
+    "bigrams": 16019,
+    "logistic_regression_get_params": {
+      "C": 1.0,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 2000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "class_weight": {
+      "Akun dan login TikTok": 0.909688995215311,
+      "Analisis kulit dan wajah": 2.925,
+      "Edit foto dan video": 3.8801020408163267,
+      "Iklan dan promosi": 4.421511627906977,
+      "Konten dan ide kreatif": 0.8090425531914893,
+      "Lifestyle dan rekomendasi": 0.5591911764705882,
+      "Penggunaan aplikasi dan komunitas": 0.7147556390977443,
+      "Resep dan memasak": 0.6054936305732485
+    },
+    "classes_order": [
+      "Akun dan login TikTok",
+      "Analisis kulit dan wajah",
+      "Edit foto dan video",
+      "Iklan dan promosi",
+      "Konten dan ide kreatif",
+      "Lifestyle dan rekomendasi",
+      "Penggunaan aplikasi dan komunitas",
+      "Resep dan memasak"
+    ],
+    "coef_shape": [
+      8,
+      19609
+    ],
+    "lbfgs_iterations": [
+      25
+    ],
+    "converged_before_max_iter": true,
+    "multinomial_check_max_abs_predict_proba_minus_softmax": 0.0,
+    "selection": "validation macro-F1 chose class-weighted (0.9741) over unweighted (0.8265)"
+  },
+  "inference_benchmark": {
+    "script": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/revision_2026_11/inference_benchmark.py",
+    "functional_test_file": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/revision_2026_11/inference_benchmark_cpu_limit8.json",
+    "functional_test_summary": [
+      {
+        "system": "nusabert",
+        "name": "NusaBERT-base",
+        "device": "cpu",
+        "n_texts": 8,
+        "batch1_median_ms": 50.88264999358216,
+        "batch1_p95_ms": 59.24817000050097,
+        "throughput_reviews_per_s": 18.37437748162572,
+        "throughput_batch_size": 32,
+        "peak_gpu_mib_batch1": null,
+        "peak_gpu_mib_batch32": null,
+        "predictions_equal_stored_batch1": "8/8",
+        "predictions_equal_stored_batch32": "8/8",
+        "load_seconds_excluded": 20.87649049999891
+      },
+      {
+        "system": "tfidf",
+        "name": "TF-IDF + LR",
+        "device": "cpu",
+        "n_texts": 8,
+        "batch1_median_ms": 1.0337499916204251,
+        "batch1_p95_ms": 1.3717150046431923,
+        "throughput_reviews_per_s": 5037.783377935534,
+        "throughput_batch_size": 32,
+        "peak_gpu_mib_batch1": null,
+        "peak_gpu_mib_batch32": null,
+        "predictions_equal_stored_batch1": "8/8",
+        "predictions_equal_stored_batch32": "8/8",
+        "load_seconds_excluded": null
+      }
+    ],
+    "functional_test_settings": {
+      "limit": 8,
+      "warmup_batch1_calls": 8,
+      "warmup_batch_calls": 1,
+      "throughput_batch_size": 32,
+      "throughput_repeats": 3,
+      "threads": null,
+      "isolation": "one subprocess per system"
+    },
+    "gpu_command_for_paper_numbers": "python paper/lemon8_ieee_rewrite_2026_10_03/analysis/revision_2026_11/inference_benchmark.py --device cuda",
+    "cpu_command_full": "python paper/lemon8_ieee_rewrite_2026_10_03/analysis/revision_2026_11/inference_benchmark.py --device cpu"
+  },
+  "manuscript_checks": [
+    {
+      "item": "Table 2 row mmBERT-small",
+      "manuscript": {
+        "total_m": 140.6,
+        "trainable": 138248,
+        "pooling": "Mean",
+        "micro_acc": "1/16",
+        "time_s": 1261,
+        "peak_mib": 295.2
+      },
+      "data": {
+        "total_m": 140.6,
+        "trainable": 138248,
+        "pooling": "Mean",
+        "micro_acc": "1/16",
+        "time_s": 1261,
+        "peak_mib": 295.2
+      },
+      "agrees": true
+    },
+    {
+      "item": "Table 2 row Nomic v2 MoE",
+      "manuscript": {
+        "total_m": 475.4,
+        "trainable": 153608,
+        "pooling": "Mean",
+        "micro_acc": "2/8",
+        "time_s": 866,
+        "peak_mib": 955.2
+      },
+      "data": {
+        "total_m": 475.4,
+        "trainable": 153608,
+        "pooling": "Mean",
+        "micro_acc": "2/8",
+        "time_s": 866,
+        "peak_mib": 955.2
+      },
+      "agrees": true
+    },
+    {
+      "item": "Table 2 row mGTE",
+      "manuscript": {
+        "total_m": 305.5,
+        "trainable": 153608,
+        "pooling": "First",
+        "micro_acc": "4/4",
+        "time_s": 104,
+        "peak_mib": 675.7
+      },
+      "data": {
+        "total_m": 305.5,
+        "trainable": 153608,
+        "pooling": "First",
+        "micro_acc": "4/4",
+        "time_s": 104,
+        "peak_mib": 675.7
+      },
+      "agrees": true
+    },
+    {
+      "item": "Table 2 row Jina v5 nano",
+      "manuscript": {
+        "total_m": 211.9,
+        "trainable": 153608,
+        "pooling": "Last",
+        "micro_acc": "4/4",
+        "time_s": 125,
+        "peak_mib": 468.7
+      },
+      "data": {
+        "total_m": 211.9,
+        "trainable": 153608,
+        "pooling": "Last",
+        "micro_acc": "4/4",
+        "time_s": 125,
+        "peak_mib": 468.7
+      },
+      "agrees": true
+    },
+    {
+      "item": "Table 2 row NusaBERT-base",
+      "manuscript": {
+        "total_m": 110.2,
+        "trainable": 153608,
+        "pooling": "Mean",
+        "micro_acc": "4/4",
+        "time_s": 194,
+        "peak_mib": 279.2
+      },
+      "data": {
+        "total_m": 110.2,
+        "trainable": 153608,
+        "pooling": "Mean",
+        "micro_acc": "4/4",
+        "time_s": 194,
+        "peak_mib": 279.2
+      },
+      "agrees": true
+    },
+    {
+      "item": "truncation at 128 tokens shortens at most 1.67% of texts",
+      "data": {
+        "mmbert": 0.185,
+        "nomic": 0.417,
+        "mgte": 0.324,
+        "jina": 1.667,
+        "nusabert": 0.046
+      },
+      "max_percent": 1.6666666666666667,
+      "max_model": "jina",
+      "agrees": true
+    },
+    {
+      "item": "warm-up over 28 of 288 scheduled steps",
+      "data": {
+        "mmbert": [
+          28,
+          288
+        ],
+        "nomic": [
+          28,
+          288
+        ],
+        "mgte": [
+          28,
+          288
+        ],
+        "jina": [
+          28,
+          288
+        ],
+        "nusabert": [
+          28,
+          288
+        ]
+      },
+      "agrees": true
+    },
+    {
+      "item": "effective batch of 16 / accumulation group of up to 16 examples",
+      "data": {
+        "full_groups_per_epoch": {
+          "mmbert": 95,
+          "nomic": 95,
+          "mgte": 95,
+          "jina": 95,
+          "nusabert": 95
+        },
+        "examples_in_last_group_each_epoch": {
+          "mmbert": 1,
+          "nomic": 1,
+          "mgte": 1,
+          "jina": 1,
+          "nusabert": 1
+        }
+      },
+      "agrees": true,
+      "note": "95 full groups of 16 plus a final group of 1 example per epoch for every encoder; Eq. (4) says 'up to 16', which is consistent"
+    },
+    {
+      "item": "LoRA on fused QKV for mmBERT-small, Nomic, mGTE; separate query and value for Jina, NusaBERT",
+      "data": {
+        "mmbert": [
+          "Wqkv"
+        ],
+        "nomic": [
+          "Wqkv"
+        ],
+        "mgte": [
+          "qkv_proj"
+        ],
+        "jina": [
+          "q_proj",
+          "v_proj"
+        ],
+        "nusabert": [
+          "query",
+          "value"
+        ]
+      },
+      "agrees": true
+    },
+    {
+      "item": "Nomic and Jina inputs start with their document prefixes",
+      "data": {
+        "mmbert": "''",
+        "nomic": "'search_document: '",
+        "mgte": "''",
+        "jina": "'Document: '",
+        "nusabert": "''"
+      },
+      "agrees": true
+    },
+    {
+      "item": "TF-IDF + LR fits in under one second without a GPU",
+      "data": {
+        "weighted_classifier_fit_seconds": 0.4225021999955061,
+        "weighted_vectorize_plus_fit_seconds": 0.5133031999939703,
+        "both_variant_selection_total_seconds": 1.0874694000012823,
+        "retimed_end_to_end_single_weighted_median_seconds": 1.3066058999975212,
+        "retimed_end_to_end_full_protocol_median_seconds": 2.4671086999878753
+      },
+      "agrees": "partly",
+      "note": "True for one class-weight variant (vectorize + fit), but the recorded baseline procedure that fitted and validated both variants took more than 1 s (total_seconds of the weighted run). Hardware was not recorded in benchmark_report.json."
+    },
+    {
+      "item": "each encoder run took 104 to 1,261 s on the GPU",
+      "data": {
+        "min": 103.9481528000033,
+        "max": 1260.977378399999
+      },
+      "agrees": true,
+      "note": "Numbers agree, but they are end-to-end training-run clocks (loading, tokenization, 3 epochs with validation, checkpoint I/O, final validation and test inference, export), not a fit time comparable with the baseline's LR fit."
+    },
+    {
+      "item": "Table 2 caption 'End-to-End Run Time'",
+      "agrees": "partly",
+      "note": "runtime_seconds excludes CSV reading/prepare_frame/split checks (load_data in main), interpreter start-up and imports; it includes model loading, tokenization, training, per-epoch validation, checkpoint writes, final validation, test inference and export."
+    },
+    {
+      "item": "Nomic v2 MoE parameter count",
+      "manuscript": "475.4 M total (Table 2); active parameters not reported",
+      "data": {
+        "total_backbone": 475292928,
+        "active_backbone_per_token": 305423616,
+        "total_with_lora_and_head": 475446536,
+        "active_with_lora_and_head": 305577224
+      },
+      "agrees": "incomplete",
+      "note": "Add active parameters per token (305.4 M backbone) next to the 475.4 M total; the other four encoders are dense (active = total)."
+    },
+    {
+      "item": "Software: Python 3.13.5, PyTorch 2.11.0, Transformers 5.11.0, PEFT 0.19.1, scikit-learn 1.9.0",
+      "data": {
+        "manifests": {
+          "torch": "2.11.0+cu128",
+          "transformers": "5.11.0",
+          "peft": "0.19.1",
+          "bitsandbytes": "0.49.2",
+          "accelerate": "1.14.0",
+          "numpy": "2.4.6",
+          "pandas": "2.3.3",
+          "scikit-learn": "1.9.0"
+        },
+        "python_recorded_in_manifests": false,
+        "python_of_this_interpreter": "3.13.5"
+      },
+      "agrees": true,
+      "note": "PyTorch build string is 2.11.0+cu128; Python version is not stored in any manifest (only the current interpreter shows 3.13.5)."
+    },
+    {
+      "item": "Table 2 lists Hugging Face IDs only",
+      "agrees": "incomplete",
+      "note": "Add commit revisions: mmBERT-small abc32620dd4f, Nomic v2 MoE 1066b6599d09, mGTE 9bbca17d9273, Jina v5 nano a0129e9b8ea4, NusaBERT-base e52beecf63a6"
+    },
+    {
+      "item": "code used for the runs",
+      "agrees": "caveat",
+      "data": {
+        "train_lemon8_multiclass.py_mtime": "2026-10-03T10:56:36+07:00",
+        "remote_training_compat.py_mtime": "2026-10-03T11:04:14+07:00",
+        "runs_finished_before_script_mtime": [
+          "mmBERT-small",
+          "Nomic v2 MoE",
+          "Jina v5 nano",
+          "NusaBERT-base"
+        ],
+        "manifests_without_parameter_dtype_counts": [
+          "mmBERT-small",
+          "NusaBERT-base"
+        ],
+        "adapter_config_written_after_adapter_weights": {
+          "mmBERT-small": [
+            "2026-10-03T10:27:18+07:00",
+            "2026-10-03T10:56:36+07:00"
+          ],
+          "Nomic v2 MoE": [
+            "2026-10-03T10:49:34+07:00",
+            "2026-10-03T10:56:36+07:00"
+          ],
+          "Jina v5 nano": [
+            "2026-10-03T10:54:08+07:00",
+            "2026-10-03T10:56:36+07:00"
+          ],
+          "NusaBERT-base": [
+            "2026-10-03T10:30:38+07:00",
+            "2026-10-03T10:56:36+07:00"
+          ]
+        }
+      },
+      "note": "The training script is untracked in git and was last modified after four of the five runs; two manifests lack a field the current build_model writes, so those runs came from an earlier revision of the script. Four adapter_config.json files were rewritten after training. Publish the current script with this caveat or restore the exact versions."
+    },
+    {
+      "item": "inference benchmark functional test (CPU, --limit 8)",
+      "agrees": true,
+      "data": [
+        {
+          "system": "nusabert",
+          "name": "NusaBERT-base",
+          "device": "cpu",
+          "n_texts": 8,
+          "batch1_median_ms": 50.88264999358216,
+          "batch1_p95_ms": 59.24817000050097,
+          "throughput_reviews_per_s": 18.37437748162572,
+          "throughput_batch_size": 32,
+          "peak_gpu_mib_batch1": null,
+          "peak_gpu_mib_batch32": null,
+          "predictions_equal_stored_batch1": "8/8",
+          "predictions_equal_stored_batch32": "8/8",
+          "load_seconds_excluded": 20.87649049999891
+        },
+        {
+          "system": "tfidf",
+          "name": "TF-IDF + LR",
+          "device": "cpu",
+          "n_texts": 8,
+          "batch1_median_ms": 1.0337499916204251,
+          "batch1_p95_ms": 1.3717150046431923,
+          "throughput_reviews_per_s": 5037.783377935534,
+          "throughput_batch_size": 32,
+          "peak_gpu_mib_batch1": null,
+          "peak_gpu_mib_batch32": null,
+          "predictions_equal_stored_batch1": "8/8",
+          "predictions_equal_stored_batch32": "8/8",
+          "load_seconds_excluded": null
+        }
+      ],
+      "note": "Functional check only; not a result for the paper."
+    }
+  ],
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logical_cpus": 20,
+    "versions": {
+      "python": "3.13.5",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.11.0",
+      "peft": "0.19.1",
+      "tokenizers": "0.22.2",
+      "scikit-learn": "1.9.0",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "pandas": "2.3.3"
+    },
+    "CUDA_VISIBLE_DEVICES": "-1",
+    "gpu_hiding_note": "CUDA_VISIBLE_DEVICES='' left torch.cuda.is_available() True on this Windows host; '-1' hides the GPU (torch.cuda.device_count() == 0)."
+  },
+  "runtime_seconds_of_this_script": 107.78886850000708
+}

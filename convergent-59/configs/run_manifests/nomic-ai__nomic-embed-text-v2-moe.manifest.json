@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "key": "nomic_v2_moe",
+    "name": "Nomic Embed text v2 MoE",
+    "family": "Sparse multilingual BERT MoE embedding encoder",
+    "model_id": "nomic-ai/nomic-embed-text-v2-moe",
+    "revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+    "release_date": "2025-02-11",
+    "release_evidence": "First paper submission; model repository created February2025.",
+    "parameters": 475292928,
+    "active_parameters_approx": 305000000,
+    "model_type": "nomic_bert",
+    "hidden_size": 768,
+    "indonesian_evidence": "Publisher checkpoint metadata includes id among 101 language tags.",
+    "license": "apache-2.0",
+    "trust_remote_code": true,
+    "native_transformers": false,
+    "code_repository": "nomic-ai/nomic-bert-2048",
+    "code_revision": "7710840340a098cfb869c4f65e87cf2b1b70caca",
+    "pooling": "masked_mean",
+    "prefix": "search_document: ",
+    "lora_target_modules": [
+      "Wqkv"
+    ],
+    "config_overrides": {
+      "use_flash_attn": false,
+      "fused_bias_fc": false,
+      "fused_dropout_add_ln": false,
+      "use_xentropy": false,
+      "use_cache": false,
+      "add_pooling_layer": false
+    },
+    "compatibility_notes": "Native dense NomicBERT cannot safely load v2 MoE. Pinned remote implementation has pure PyTorch MoE fallback and non-reentrant checkpointing. Its custom from_pretrained and bare expert Parameters require actual dtype/quantization verification. Legacy masking API requires a validated compatibility adapter or isolated4.x environment. Train attention LoRA while router and expert tensors remain frozen; this still adapts the encoder through supervised gradients.",
+    "sources": {
+      "model": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe",
+      "api": "https://huggingface.co/api/models/nomic-ai/nomic-embed-text-v2-moe",
+      "paper": "https://arxiv.org/abs/2502.07972",
+      "remote_code": "https://huggingface.co/nomic-ai/nomic-bert-2048/blob/7710840340a098cfb869c4f65e87cf2b1b70caca/modeling_hf_nomic_bert.py",
+      "training_repo": "https://github.com/nomic-ai/contrastors",
+      "dense_native_docs": "https://huggingface.co/docs/transformers/model_doc/nomic_bert"
+    }
+  },
+  "model_id": "nomic-ai/nomic-embed-text-v2-moe",
+  "training_settings": {
+    "tuning": "lora",
+    "rank": 4,
+    "epochs": 3,
+    "max_length": 128,
+    "batch_size": 2,
+    "eval_batch_size": 2,
+    "accumulation": 8,
+    "balance": "auto",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "quantization": "none",
+    "gradient_checkpointing": true,
+    "head_dropout": 0.1,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "lora_target_modules": "all-linear",
+    "head_learning_rate": 0.001
+  },
+  "data": {
+    "input": "outputs/research_2026_10_03/clustered_reviews.csv",
+    "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+    "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+    "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+    "old_source_sha256": "6019ff5e642d5077108d1a4852d97fc62231dd683b19652e21da39881d094148",
+    "label_version": "2026-10-02-v1",
+    "coverage": {
+      "total_rows": 17690,
+      "included_rows": 2160,
+      "excluded_rows": 15530,
+      "review_required_rows": 15530,
+      "include_review_required": false,
+      "coverage_fraction": 0.12210288298473713,
+      "input_excluded_split_rows": 14550,
+      "by_split": {
+        "train": {
+          "total": 2201,
+          "included": 1521
+        },
+        "validation": {
+          "total": 460,
+          "included": 315
+        },
+        "test": {
+          "total": 479,
+          "included": 324
+        }
+      }
+    },
+    "label_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "label_order": [
+      "Resep dan memasak",
+      "Lifestyle dan rekomendasi",
+      "Akun dan login TikTok",
+      "Konten dan ide kreatif",
+      "Penggunaan aplikasi dan komunitas",
+      "Edit foto dan video",
+      "Analisis kulit dan wajah",
+      "Iklan dan promosi"
+    ],
+    "training_class_counts": {
+      "0": 314,
+      "1": 340,
+      "2": 209,
+      "3": 235,
+      "4": 266,
+      "5": 49,
+      "6": 65,
+      "7": 43
+    },
+    "split_counts": {
+      "train": 1521,
+      "test": 324,
+      "validation": 315
+    }
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.11.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "accelerate": "1.14.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0"
+  },
+  "loader": {
+    "resolved_revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+    "code_revision": "7710840340a098cfb869c4f65e87cf2b1b70caca",
+    "device": "cuda",
+    "quantization": "none",
+    "memory_decision": {
+      "free_cuda_bytes": 7458521088,
+      "cuda_cap_bytes": 2147352576,
+      "estimated_required_bytes": 1422445056
+    },
+    "pooling": "masked_mean",
+    "prefix": "search_document: ",
+    "trainable_parameters": 153608,
+    "encoder_trainable_parameters": 147456,
+    "parameter_dtype_counts": {
+      "torch.float16": 475292928,
+      "torch.float32": 153608
+    },
+    "total_parameters": 475446536,
+    "remote_load": {
+      "model_id": "nomic-ai/nomic-embed-text-v2-moe",
+      "revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+      "code_repository": "nomic-ai/nomic-bert-2048",
+      "code_revision": "7710840340a098cfb869c4f65e87cf2b1b70caca",
+      "config_file": "configuration_hf_nomic_bert.py",
+      "config_class": "NomicBertConfig",
+      "model_file": "modeling_hf_nomic_bert.py",
+      "model_class": "NomicBertModel",
+      "config_sha256": "4f076b4798fc2ba916f1900e0d10177714ee1aa94e0ef809102e723078d3efd3",
+      "code_sha256": {
+        "configuration_hf_nomic_bert.py": "f7871694b8de3d3df4ac6640313d5799ce323261a0fb90c5cc567ecc34a0039e",
+        "modeling_hf_nomic_bert.py": "3b24a366c4cc31b869466ccfb7bbb8879e138c97f8de06c83d4fa1e31a21f149"
+      },
+      "loader": "checksum_verified_local_code",
+      "quantization": "none",
+      "dtype_requested": "torch.float16",
+      "device": "cuda",
+      "peft_task_type": null,
+      "config_path": "outputs/research_2026_10_02/cache/huggingface/models--nomic-ai--nomic-embed-text-v2-moe/snapshots/1066b6599d099fbb93dfcb64f9c37a7c9e503e85/config.json",
+      "weights_path": "outputs/research_2026_10_02/cache/huggingface/models--nomic-ai--nomic-embed-text-v2-moe/snapshots/1066b6599d099fbb93dfcb64f9c37a7c9e503e85/model.safetensors",
+      "weights_sha256": "097012b27af76d80af74fed4bc2ccc9091245286f776adf03ad1758a24ade9a0",
+      "attention": "torch_sdpa",
+      "moe_backend": "standard_pytorch",
+      "weight_load_strict": true
+    }
+  },
+  "balance_strategy": "weights",
+  "class_weights": {
+    "0": 0.6054936051368713,
+    "1": 0.5591911673545837,
+    "2": 0.9096890091896057,
+    "3": 0.8090425729751587,
+    "4": 0.714755654335022,
+    "5": 3.8801021575927734,
+    "6": 2.924999952316284,
+    "7": 4.421511650085449
+  },
+  "weighted_objective": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+  "selection": "validation_f1_macro",
+  "metric_meaning": "agreement_on_cluster_pseudo_labels_not_human_accuracy",
+  "human_validated": false,
+  "seed": 42,
+  "base_checkpoint_saved": false,
+  "hf_cache_dir": "outputs/research_2026_10_02/cache/huggingface"
+}

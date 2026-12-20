@@ -1,0 +1,2458 @@
+{
+  "schema_version": 1,
+  "metric_meaning": "agreement with cluster-derived pseudo-labels on the held-out test split; not human-validated accuracy",
+  "settings": {
+    "n_resamples": 10000,
+    "rng": "numpy.random.default_rng(2026)",
+    "index_draw": "rng.integers(0, 324, size=(10000, 324)) drawn once, rows sorted by row_id",
+    "resampling_unit": "test review, with replacement; the same index matrix is used for every model (paired)",
+    "ci_level": 0.95,
+    "ci_method": "percentile (numpy.percentile, linear interpolation) at 2.5 and 97.5",
+    "macro_f1_convention": "per-class F1 = 2TP/(support+predicted); classes absent from both the resampled truth and the predictions are excluded from the macro average (scikit-learn default label inference); equals sklearn f1_score(average='macro', zero_division=0) whenever all 8 classes occur",
+    "mcnemar": "exact two-sided binomial test on discordant pairs: p = min(1, 2*P[X <= min(b, c)]), X ~ Binomial(b + c, 0.5)"
+  },
+  "software": {
+    "python": "3.13.5",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3"
+  },
+  "inputs": {
+    "label_map": {
+      "path": "docs/lemon8_label_map.json",
+      "sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a"
+    },
+    "models": {
+      "mmbert_small": {
+        "name": "mmBERT-small",
+        "model_id": "jhu-clsp/mmBERT-small",
+        "predictions_path": "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/test_predictions.csv",
+        "predictions_sha256": "5b5266b26024377de86d8b0b49e9d6fcbe988b6825990ef8fa2d091a72214a17",
+        "metrics_artifact": "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/result.json"
+      },
+      "nomic_v2_moe": {
+        "name": "Nomic Embed text v2 MoE",
+        "model_id": "nomic-ai/nomic-embed-text-v2-moe",
+        "predictions_path": "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/test_predictions.csv",
+        "predictions_sha256": "68be6bf0e21fd6dbc4a1af73d7ddf89b717f8f7f316443aaf90fdec7e1c12937",
+        "metrics_artifact": "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/result.json"
+      },
+      "mgte_base": {
+        "name": "mGTE multilingual base",
+        "model_id": "Alibaba-NLP/gte-multilingual-base",
+        "predictions_path": "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/test_predictions.csv",
+        "predictions_sha256": "00b2043089ed1003bab23d98f377462d73be7047ca3ff47c29b73e5d1c628c12",
+        "metrics_artifact": "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/result.json"
+      },
+      "jina_v5_nano": {
+        "name": "Jina embeddings v5 text nano classification",
+        "model_id": "jinaai/jina-embeddings-v5-text-nano-classification",
+        "predictions_path": "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/test_predictions.csv",
+        "predictions_sha256": "c31b8a57fd5f532df47ff1c05d6afdf5a6e64b35491238dadae4717a8321ac4c",
+        "metrics_artifact": "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/result.json"
+      },
+      "nusabert_base": {
+        "name": "NusaBERT-base",
+        "model_id": "LazarusNLP/NusaBERT-base",
+        "predictions_path": "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/test_predictions.csv",
+        "predictions_sha256": "627bd37e8aa4e1bf6cccaf2f662ef48cf9b427064bd8d205dd6c37baf45b4278",
+        "metrics_artifact": "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/result.json"
+      },
+      "tfidf_lr": {
+        "name": "TF-IDF + logistic regression (class-weighted)",
+        "model_id": "tfidf_logistic_regression",
+        "predictions_path": "outputs/research_2026_10_03/benchmark/selected_test_predictions.csv",
+        "predictions_sha256": "b2fd19e21c36fe651f8bf2e41ae52a3247cbaf0c6c5a00274f4bb1f7b38003c4",
+        "metrics_artifact": "outputs/research_2026_10_03/benchmark/benchmark_report.json"
+      }
+    }
+  },
+  "test_set": {
+    "n_reviews": 324,
+    "alignment_method": "row_id join; content_clean compared through SHA-256 of UTF-8 text; pseudo-label ids compared; reference = mmBERT-small file",
+    "alignment_checks": {
+      "mmbert_small": {
+        "rows": 324,
+        "row_id_set_identical": true,
+        "same_row_order_as_reference_file": true,
+        "text_sha256_identical": true,
+        "pseudo_label_ids_identical": true
+      },
+      "nomic_v2_moe": {
+        "rows": 324,
+        "row_id_set_identical": true,
+        "same_row_order_as_reference_file": true,
+        "text_sha256_identical": true,
+        "pseudo_label_ids_identical": true
+      },
+      "mgte_base": {
+        "rows": 324,
+        "row_id_set_identical": true,
+        "same_row_order_as_reference_file": true,
+        "text_sha256_identical": true,
+        "pseudo_label_ids_identical": true
+      },
+      "jina_v5_nano": {
+        "rows": 324,
+        "row_id_set_identical": true,
+        "same_row_order_as_reference_file": true,
+        "text_sha256_identical": true,
+        "pseudo_label_ids_identical": true
+      },
+      "nusabert_base": {
+        "rows": 324,
+        "row_id_set_identical": true,
+        "same_row_order_as_reference_file": true,
+        "text_sha256_identical": true,
+        "pseudo_label_ids_identical": true
+      },
+      "tfidf_lr": {
+        "rows": 324,
+        "row_id_set_identical": true,
+        "same_row_order_as_reference_file": true,
+        "text_sha256_identical": true,
+        "pseudo_label_ids_identical": true
+      }
+    },
+    "fingerprint_sha256": "45ad5d2a832a58c2e871350f3d6e2e48184dc2990cc7aa275fe515927bcf25ae",
+    "fingerprint_definition": "sha256 over 'row_id<TAB>sha256(content_clean)<TAB>true_id<LF>' lines sorted by row_id",
+    "class_support": {
+      "0": 61,
+      "1": 65,
+      "2": 42,
+      "3": 73,
+      "4": 49,
+      "5": 14,
+      "6": 12,
+      "7": 8
+    },
+    "label_origin_counts": {
+      "baseline_2026_10_02": 251,
+      "frozen_2026_10_02_transfer": 73
+    },
+    "resamples_with_a_class_absent_from_resampled_truth": 3
+  },
+  "labels": [
+    {
+      "id": 0,
+      "label": "Resep dan memasak",
+      "label_english_short": "Recipes & cooking"
+    },
+    {
+      "id": 1,
+      "label": "Lifestyle dan rekomendasi",
+      "label_english_short": "Lifestyle & recommendations"
+    },
+    {
+      "id": 2,
+      "label": "Akun dan login TikTok",
+      "label_english_short": "Account & TikTok login"
+    },
+    {
+      "id": 3,
+      "label": "Konten dan ide kreatif",
+      "label_english_short": "Content & creative ideas"
+    },
+    {
+      "id": 4,
+      "label": "Penggunaan aplikasi dan komunitas",
+      "label_english_short": "App use & community"
+    },
+    {
+      "id": 5,
+      "label": "Edit foto dan video",
+      "label_english_short": "Photo & video editing"
+    },
+    {
+      "id": 6,
+      "label": "Analisis kulit dan wajah",
+      "label_english_short": "Skin & face analysis"
+    },
+    {
+      "id": 7,
+      "label": "Iklan dan promosi",
+      "label_english_short": "Ads & promotion"
+    }
+  ],
+  "point_estimates": {
+    "mmbert_small": {
+      "accuracy": 0.9012345679012346,
+      "balanced_accuracy": 0.8939546466507624,
+      "macro_f1": 0.8893647613509961,
+      "weighted_f1": 0.9015426896992833,
+      "n_reviews": 324,
+      "n_correct": 292,
+      "n_errors": 32,
+      "n_predicted_per_class": {
+        "0": 63,
+        "1": 59,
+        "2": 45,
+        "3": 72,
+        "4": 50,
+        "5": 15,
+        "6": 12,
+        "7": 8
+      },
+      "crosscheck_vs_artifact": {
+        "artifact_values": {
+          "accuracy": 0.9012345679012346,
+          "balanced_accuracy": 0.8939546466507624,
+          "macro_f1": 0.8893647613509961,
+          "weighted_f1": 0.9015426896992833
+        },
+        "matches": {
+          "accuracy": true,
+          "balanced_accuracy": true,
+          "macro_f1": true,
+          "weighted_f1": true
+        },
+        "all_match": true
+      },
+      "crosscheck_vs_sklearn": true
+    },
+    "nomic_v2_moe": {
+      "accuracy": 0.9320987654320988,
+      "balanced_accuracy": 0.9377819214887323,
+      "macro_f1": 0.9256825370487366,
+      "weighted_f1": 0.931468688072822,
+      "n_reviews": 324,
+      "n_correct": 302,
+      "n_errors": 22,
+      "n_predicted_per_class": {
+        "0": 60,
+        "1": 61,
+        "2": 47,
+        "3": 75,
+        "4": 45,
+        "5": 14,
+        "6": 13,
+        "7": 9
+      },
+      "crosscheck_vs_artifact": {
+        "artifact_values": {
+          "accuracy": 0.9320987654320988,
+          "balanced_accuracy": 0.9377819214887323,
+          "macro_f1": 0.9256825370487366,
+          "weighted_f1": 0.931468688072822
+        },
+        "matches": {
+          "accuracy": true,
+          "balanced_accuracy": true,
+          "macro_f1": true,
+          "weighted_f1": true
+        },
+        "all_match": true
+      },
+      "crosscheck_vs_sklearn": true
+    },
+    "mgte_base": {
+      "accuracy": 0.9012345679012346,
+      "balanced_accuracy": 0.9110143688666195,
+      "macro_f1": 0.8967701480019608,
+      "weighted_f1": 0.8966210427297604,
+      "n_reviews": 324,
+      "n_correct": 292,
+      "n_errors": 32,
+      "n_predicted_per_class": {
+        "0": 67,
+        "1": 62,
+        "2": 48,
+        "3": 77,
+        "4": 33,
+        "5": 17,
+        "6": 11,
+        "7": 9
+      },
+      "crosscheck_vs_artifact": {
+        "artifact_values": {
+          "accuracy": 0.9012345679012346,
+          "balanced_accuracy": 0.9110143688666195,
+          "macro_f1": 0.8967701480019608,
+          "weighted_f1": 0.8966210427297604
+        },
+        "matches": {
+          "accuracy": true,
+          "balanced_accuracy": true,
+          "macro_f1": true,
+          "weighted_f1": true
+        },
+        "all_match": true
+      },
+      "crosscheck_vs_sklearn": true
+    },
+    "jina_v5_nano": {
+      "accuracy": 0.8950617283950617,
+      "balanced_accuracy": 0.8249699742781252,
+      "macro_f1": 0.8521668059047145,
+      "weighted_f1": 0.8884684292046864,
+      "n_reviews": 324,
+      "n_correct": 290,
+      "n_errors": 34,
+      "n_predicted_per_class": {
+        "0": 63,
+        "1": 69,
+        "2": 55,
+        "3": 79,
+        "4": 34,
+        "5": 8,
+        "6": 11,
+        "7": 5
+      },
+      "crosscheck_vs_artifact": {
+        "artifact_values": {
+          "accuracy": 0.8950617283950617,
+          "balanced_accuracy": 0.8249699742781252,
+          "macro_f1": 0.8521668059047145,
+          "weighted_f1": 0.8884684292046864
+        },
+        "matches": {
+          "accuracy": true,
+          "balanced_accuracy": true,
+          "macro_f1": true,
+          "weighted_f1": true
+        },
+        "all_match": true
+      },
+      "crosscheck_vs_sklearn": true
+    },
+    "nusabert_base": {
+      "accuracy": 0.7808641975308642,
+      "balanced_accuracy": 0.7244796174399211,
+      "macro_f1": 0.715149716451436,
+      "weighted_f1": 0.745690777454857,
+      "n_reviews": 324,
+      "n_correct": 253,
+      "n_errors": 71,
+      "n_predicted_per_class": {
+        "0": 71,
+        "1": 65,
+        "2": 64,
+        "3": 85,
+        "4": 10,
+        "5": 15,
+        "6": 10,
+        "7": 4
+      },
+      "crosscheck_vs_artifact": {
+        "artifact_values": {
+          "accuracy": 0.7808641975308642,
+          "balanced_accuracy": 0.7244796174399211,
+          "macro_f1": 0.715149716451436,
+          "weighted_f1": 0.745690777454857
+        },
+        "matches": {
+          "accuracy": true,
+          "balanced_accuracy": true,
+          "macro_f1": true,
+          "weighted_f1": true
+        },
+        "all_match": true
+      },
+      "crosscheck_vs_sklearn": true
+    },
+    "tfidf_lr": {
+      "accuracy": 0.9783950617283951,
+      "balanced_accuracy": 0.9633644806451662,
+      "macro_f1": 0.9725653757494589,
+      "weighted_f1": 0.9782044134883703,
+      "n_reviews": 324,
+      "n_correct": 317,
+      "n_errors": 7,
+      "n_predicted_per_class": {
+        "0": 59,
+        "1": 67,
+        "2": 44,
+        "3": 73,
+        "4": 50,
+        "5": 12,
+        "6": 11,
+        "7": 8
+      },
+      "crosscheck_vs_artifact": {
+        "artifact_values": {
+          "accuracy": 0.9783950617283951,
+          "balanced_accuracy": 0.9633644806451662,
+          "macro_f1": 0.9725653757494589,
+          "weighted_f1": 0.9782044134883703
+        },
+        "matches": {
+          "accuracy": true,
+          "balanced_accuracy": true,
+          "macro_f1": true,
+          "weighted_f1": true
+        },
+        "all_match": true
+      },
+      "crosscheck_vs_sklearn": true
+    }
+  },
+  "bootstrap_macro_f1": {
+    "mmbert_small": {
+      "name": "mmBERT-small",
+      "macro_f1_point": 0.8893647613509961,
+      "ci95_low": 0.8383479186595291,
+      "ci95_high": 0.9280869156405175,
+      "bootstrap_mean": 0.8866414000086221,
+      "bootstrap_sd": 0.023001928561831506,
+      "resamples_with_a_class_excluded_from_macro_average": 1,
+      "sensitivity_all_8_classes_absent_counts_as_zero": {
+        "ci95_low": 0.8382451837859514,
+        "ci95_high": 0.9280869156405175
+      }
+    },
+    "nomic_v2_moe": {
+      "name": "Nomic Embed text v2 MoE",
+      "macro_f1_point": 0.9256825370487366,
+      "ci95_low": 0.8850252919277457,
+      "ci95_high": 0.9567564794118724,
+      "bootstrap_mean": 0.9242240312201593,
+      "bootstrap_sd": 0.018283396028159496,
+      "resamples_with_a_class_excluded_from_macro_average": 1,
+      "sensitivity_all_8_classes_absent_counts_as_zero": {
+        "ci95_low": 0.884940094926995,
+        "ci95_high": 0.9567564794118724
+      }
+    },
+    "mgte_base": {
+      "name": "mGTE multilingual base",
+      "macro_f1_point": 0.8967701480019608,
+      "ci95_low": 0.8506900525719686,
+      "ci95_high": 0.931960693560228,
+      "bootstrap_mean": 0.8946097492384588,
+      "bootstrap_sd": 0.02088197419604375,
+      "resamples_with_a_class_excluded_from_macro_average": 1,
+      "sensitivity_all_8_classes_absent_counts_as_zero": {
+        "ci95_low": 0.8506848453063905,
+        "ci95_high": 0.931960693560228
+      }
+    },
+    "jina_v5_nano": {
+      "name": "Jina embeddings v5 text nano classification",
+      "macro_f1_point": 0.8521668059047145,
+      "ci95_low": 0.7802715488172458,
+      "ci95_high": 0.9011236940610167,
+      "bootstrap_mean": 0.8470999324530687,
+      "bootstrap_sd": 0.03077580859394319,
+      "resamples_with_a_class_excluded_from_macro_average": 3,
+      "sensitivity_all_8_classes_absent_counts_as_zero": {
+        "ci95_low": 0.7800618931528827,
+        "ci95_high": 0.9011236940610167
+      }
+    },
+    "nusabert_base": {
+      "name": "NusaBERT-base",
+      "macro_f1_point": 0.715149716451436,
+      "ci95_low": 0.6387038693751271,
+      "ci95_high": 0.7744750091342744,
+      "bootstrap_mean": 0.7090889174029771,
+      "bootstrap_sd": 0.03449950610592434,
+      "resamples_with_a_class_excluded_from_macro_average": 2,
+      "sensitivity_all_8_classes_absent_counts_as_zero": {
+        "ci95_low": 0.6386401819597324,
+        "ci95_high": 0.7744750091342744
+      }
+    },
+    "tfidf_lr": {
+      "name": "TF-IDF + logistic regression (class-weighted)",
+      "macro_f1_point": 0.9725653757494589,
+      "ci95_low": 0.9451417706662315,
+      "ci95_high": 0.9920734761382923,
+      "bootstrap_mean": 0.9718797510047638,
+      "bootstrap_sd": 0.012163319400135096,
+      "resamples_with_a_class_excluded_from_macro_average": 3,
+      "sensitivity_all_8_classes_absent_counts_as_zero": {
+        "ci95_low": 0.9450041438590202,
+        "ci95_high": 0.9920734761382923
+      }
+    }
+  },
+  "paired_bootstrap_macro_f1_difference": [
+    {
+      "comparison": "TF-IDF + logistic regression (class-weighted) minus mmBERT-small",
+      "first": "tfidf_lr",
+      "second": "mmbert_small",
+      "point_difference": 0.08320061439846282,
+      "ci95_low": 0.03642436696522609,
+      "ci95_high": 0.13944544253658175,
+      "bootstrap_mean_difference": 0.08523835099614158,
+      "fraction_of_resamples_difference_le_0": 0.0002,
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "TF-IDF + logistic regression (class-weighted) minus Nomic Embed text v2 MoE",
+      "first": "tfidf_lr",
+      "second": "nomic_v2_moe",
+      "point_difference": 0.046882838700722296,
+      "ci95_low": 0.0106673876185001,
+      "ci95_high": 0.08899760836653402,
+      "bootstrap_mean_difference": 0.04765571978460459,
+      "fraction_of_resamples_difference_le_0": 0.006,
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "TF-IDF + logistic regression (class-weighted) minus mGTE multilingual base",
+      "first": "tfidf_lr",
+      "second": "mgte_base",
+      "point_difference": 0.07579522774749814,
+      "ci95_low": 0.03628176788314369,
+      "ci95_high": 0.12164559076385728,
+      "bootstrap_mean_difference": 0.07727000176630511,
+      "fraction_of_resamples_difference_le_0": 0.0,
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "TF-IDF + logistic regression (class-weighted) minus Jina embeddings v5 text nano classification",
+      "first": "tfidf_lr",
+      "second": "jina_v5_nano",
+      "point_difference": 0.1203985698447444,
+      "ci95_low": 0.06903676834527646,
+      "ci95_high": 0.1919439950692776,
+      "bootstrap_mean_difference": 0.1247798185516951,
+      "fraction_of_resamples_difference_le_0": 0.0,
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "TF-IDF + logistic regression (class-weighted) minus NusaBERT-base",
+      "first": "tfidf_lr",
+      "second": "nusabert_base",
+      "point_difference": 0.2574156592980229,
+      "ci95_low": 0.1969363534382804,
+      "ci95_high": 0.3332262599794489,
+      "bootstrap_mean_difference": 0.26279083360178673,
+      "fraction_of_resamples_difference_le_0": 0.0,
+      "ci_excludes_zero": true
+    },
+    {
+      "comparison": "Nomic Embed text v2 MoE minus mmBERT-small",
+      "first": "nomic_v2_moe",
+      "second": "mmbert_small",
+      "point_difference": 0.03631777569774053,
+      "ci95_low": -0.0037277528039932426,
+      "ci95_high": 0.0824383991636306,
+      "bootstrap_mean_difference": 0.037582631211536974,
+      "fraction_of_resamples_difference_le_0": 0.0378,
+      "ci_excludes_zero": false
+    }
+  ],
+  "mcnemar_exact": [
+    {
+      "comparison": "TF-IDF + logistic regression (class-weighted) vs mmBERT-small",
+      "first": "tfidf_lr",
+      "second": "mmbert_small",
+      "status": "requested",
+      "both_correct": 287,
+      "only_first_correct": 30,
+      "only_second_correct": 5,
+      "both_wrong": 2,
+      "discordant_pairs": 35,
+      "p_value_exact_two_sided": 2.2361520677804947e-05,
+      "scipy_binomtest_p_value": 2.2361520677804947e-05,
+      "scipy_crosscheck_passed": true
+    },
+    {
+      "comparison": "TF-IDF + logistic regression (class-weighted) vs Nomic Embed text v2 MoE",
+      "first": "tfidf_lr",
+      "second": "nomic_v2_moe",
+      "status": "requested",
+      "both_correct": 298,
+      "only_first_correct": 19,
+      "only_second_correct": 4,
+      "both_wrong": 3,
+      "discordant_pairs": 23,
+      "p_value_exact_two_sided": 0.002599477767944336,
+      "scipy_binomtest_p_value": 0.002599477767944336,
+      "scipy_crosscheck_passed": true
+    },
+    {
+      "comparison": "Nomic Embed text v2 MoE vs mmBERT-small",
+      "first": "nomic_v2_moe",
+      "second": "mmbert_small",
+      "status": "additional",
+      "both_correct": 282,
+      "only_first_correct": 20,
+      "only_second_correct": 10,
+      "both_wrong": 12,
+      "discordant_pairs": 30,
+      "p_value_exact_two_sided": 0.09873714670538902,
+      "scipy_binomtest_p_value": 0.09873714670538905,
+      "scipy_crosscheck_passed": true
+    }
+  ],
+  "per_class_test_metrics": {
+    "mmbert_small": [
+      {
+        "id": 0,
+        "label": "Resep dan memasak",
+        "label_english_short": "Recipes & cooking",
+        "precision": 0.9523809523809523,
+        "recall": 0.9836065573770492,
+        "f1": 0.967741935483871,
+        "support": 61,
+        "predicted": 63,
+        "true_positives": 60
+      },
+      {
+        "id": 1,
+        "label": "Lifestyle dan rekomendasi",
+        "label_english_short": "Lifestyle & recommendations",
+        "precision": 0.9661016949152542,
+        "recall": 0.8769230769230769,
+        "f1": 0.9193548387096774,
+        "support": 65,
+        "predicted": 59,
+        "true_positives": 57
+      },
+      {
+        "id": 2,
+        "label": "Akun dan login TikTok",
+        "label_english_short": "Account & TikTok login",
+        "precision": 0.8666666666666667,
+        "recall": 0.9285714285714286,
+        "f1": 0.896551724137931,
+        "support": 42,
+        "predicted": 45,
+        "true_positives": 39
+      },
+      {
+        "id": 3,
+        "label": "Konten dan ide kreatif",
+        "label_english_short": "Content & creative ideas",
+        "precision": 0.9305555555555556,
+        "recall": 0.9178082191780822,
+        "f1": 0.9241379310344827,
+        "support": 73,
+        "predicted": 72,
+        "true_positives": 67
+      },
+      {
+        "id": 4,
+        "label": "Penggunaan aplikasi dan komunitas",
+        "label_english_short": "App use & community",
+        "precision": 0.78,
+        "recall": 0.7959183673469388,
+        "f1": 0.7878787878787878,
+        "support": 49,
+        "predicted": 50,
+        "true_positives": 39
+      },
+      {
+        "id": 5,
+        "label": "Edit foto dan video",
+        "label_english_short": "Photo & video editing",
+        "precision": 0.8,
+        "recall": 0.8571428571428571,
+        "f1": 0.8275862068965517,
+        "support": 14,
+        "predicted": 15,
+        "true_positives": 12
+      },
+      {
+        "id": 6,
+        "label": "Analisis kulit dan wajah",
+        "label_english_short": "Skin & face analysis",
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666,
+        "support": 12,
+        "predicted": 12,
+        "true_positives": 11
+      },
+      {
+        "id": 7,
+        "label": "Iklan dan promosi",
+        "label_english_short": "Ads & promotion",
+        "precision": 0.875,
+        "recall": 0.875,
+        "f1": 0.875,
+        "support": 8,
+        "predicted": 8,
+        "true_positives": 7
+      }
+    ],
+    "nomic_v2_moe": [
+      {
+        "id": 0,
+        "label": "Resep dan memasak",
+        "label_english_short": "Recipes & cooking",
+        "precision": 0.9833333333333333,
+        "recall": 0.9672131147540983,
+        "f1": 0.9752066115702479,
+        "support": 61,
+        "predicted": 60,
+        "true_positives": 59
+      },
+      {
+        "id": 1,
+        "label": "Lifestyle dan rekomendasi",
+        "label_english_short": "Lifestyle & recommendations",
+        "precision": 0.9836065573770492,
+        "recall": 0.9230769230769231,
+        "f1": 0.9523809523809523,
+        "support": 65,
+        "predicted": 61,
+        "true_positives": 60
+      },
+      {
+        "id": 2,
+        "label": "Akun dan login TikTok",
+        "label_english_short": "Account & TikTok login",
+        "precision": 0.8936170212765957,
+        "recall": 1.0,
+        "f1": 0.9438202247191011,
+        "support": 42,
+        "predicted": 47,
+        "true_positives": 42
+      },
+      {
+        "id": 3,
+        "label": "Konten dan ide kreatif",
+        "label_english_short": "Content & creative ideas",
+        "precision": 0.9333333333333333,
+        "recall": 0.958904109589041,
+        "f1": 0.9459459459459459,
+        "support": 73,
+        "predicted": 75,
+        "true_positives": 70
+      },
+      {
+        "id": 4,
+        "label": "Penggunaan aplikasi dan komunitas",
+        "label_english_short": "App use & community",
+        "precision": 0.8666666666666667,
+        "recall": 0.7959183673469388,
+        "f1": 0.8297872340425532,
+        "support": 49,
+        "predicted": 45,
+        "true_positives": 39
+      },
+      {
+        "id": 5,
+        "label": "Edit foto dan video",
+        "label_english_short": "Photo & video editing",
+        "precision": 0.8571428571428571,
+        "recall": 0.8571428571428571,
+        "f1": 0.8571428571428571,
+        "support": 14,
+        "predicted": 14,
+        "true_positives": 12
+      },
+      {
+        "id": 6,
+        "label": "Analisis kulit dan wajah",
+        "label_english_short": "Skin & face analysis",
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "support": 12,
+        "predicted": 13,
+        "true_positives": 12
+      },
+      {
+        "id": 7,
+        "label": "Iklan dan promosi",
+        "label_english_short": "Ads & promotion",
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1": 0.9411764705882353,
+        "support": 8,
+        "predicted": 9,
+        "true_positives": 8
+      }
+    ],
+    "mgte_base": [
+      {
+        "id": 0,
+        "label": "Resep dan memasak",
+        "label_english_short": "Recipes & cooking",
+        "precision": 0.9104477611940298,
+        "recall": 1.0,
+        "f1": 0.953125,
+        "support": 61,
+        "predicted": 67,
+        "true_positives": 61
+      },
+      {
+        "id": 1,
+        "label": "Lifestyle dan rekomendasi",
+        "label_english_short": "Lifestyle & recommendations",
+        "precision": 0.9193548387096774,
+        "recall": 0.8769230769230769,
+        "f1": 0.8976377952755905,
+        "support": 65,
+        "predicted": 62,
+        "true_positives": 57
+      },
+      {
+        "id": 2,
+        "label": "Akun dan login TikTok",
+        "label_english_short": "Account & TikTok login",
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1": 0.9333333333333333,
+        "support": 42,
+        "predicted": 48,
+        "true_positives": 42
+      },
+      {
+        "id": 3,
+        "label": "Konten dan ide kreatif",
+        "label_english_short": "Content & creative ideas",
+        "precision": 0.8961038961038961,
+        "recall": 0.9452054794520548,
+        "f1": 0.92,
+        "support": 73,
+        "predicted": 77,
+        "true_positives": 69
+      },
+      {
+        "id": 4,
+        "label": "Penggunaan aplikasi dan komunitas",
+        "label_english_short": "App use & community",
+        "precision": 0.9393939393939394,
+        "recall": 0.6326530612244898,
+        "f1": 0.7560975609756098,
+        "support": 49,
+        "predicted": 33,
+        "true_positives": 31
+      },
+      {
+        "id": 5,
+        "label": "Edit foto dan video",
+        "label_english_short": "Photo & video editing",
+        "precision": 0.8235294117647058,
+        "recall": 1.0,
+        "f1": 0.9032258064516129,
+        "support": 14,
+        "predicted": 17,
+        "true_positives": 14
+      },
+      {
+        "id": 6,
+        "label": "Analisis kulit dan wajah",
+        "label_english_short": "Skin & face analysis",
+        "precision": 0.9090909090909091,
+        "recall": 0.8333333333333334,
+        "f1": 0.8695652173913043,
+        "support": 12,
+        "predicted": 11,
+        "true_positives": 10
+      },
+      {
+        "id": 7,
+        "label": "Iklan dan promosi",
+        "label_english_short": "Ads & promotion",
+        "precision": 0.8888888888888888,
+        "recall": 1.0,
+        "f1": 0.9411764705882353,
+        "support": 8,
+        "predicted": 9,
+        "true_positives": 8
+      }
+    ],
+    "jina_v5_nano": [
+      {
+        "id": 0,
+        "label": "Resep dan memasak",
+        "label_english_short": "Recipes & cooking",
+        "precision": 0.9523809523809523,
+        "recall": 0.9836065573770492,
+        "f1": 0.967741935483871,
+        "support": 61,
+        "predicted": 63,
+        "true_positives": 60
+      },
+      {
+        "id": 1,
+        "label": "Lifestyle dan rekomendasi",
+        "label_english_short": "Lifestyle & recommendations",
+        "precision": 0.9130434782608695,
+        "recall": 0.9692307692307692,
+        "f1": 0.9402985074626866,
+        "support": 65,
+        "predicted": 69,
+        "true_positives": 63
+      },
+      {
+        "id": 2,
+        "label": "Akun dan login TikTok",
+        "label_english_short": "Account & TikTok login",
+        "precision": 0.7636363636363637,
+        "recall": 1.0,
+        "f1": 0.865979381443299,
+        "support": 42,
+        "predicted": 55,
+        "true_positives": 42
+      },
+      {
+        "id": 3,
+        "label": "Konten dan ide kreatif",
+        "label_english_short": "Content & creative ideas",
+        "precision": 0.8987341772151899,
+        "recall": 0.9726027397260274,
+        "f1": 0.9342105263157895,
+        "support": 73,
+        "predicted": 79,
+        "true_positives": 71
+      },
+      {
+        "id": 4,
+        "label": "Penggunaan aplikasi dan komunitas",
+        "label_english_short": "App use & community",
+        "precision": 0.9117647058823529,
+        "recall": 0.6326530612244898,
+        "f1": 0.7469879518072289,
+        "support": 49,
+        "predicted": 34,
+        "true_positives": 31
+      },
+      {
+        "id": 5,
+        "label": "Edit foto dan video",
+        "label_english_short": "Photo & video editing",
+        "precision": 0.875,
+        "recall": 0.5,
+        "f1": 0.6363636363636364,
+        "support": 14,
+        "predicted": 8,
+        "true_positives": 7
+      },
+      {
+        "id": 6,
+        "label": "Analisis kulit dan wajah",
+        "label_english_short": "Skin & face analysis",
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "support": 12,
+        "predicted": 11,
+        "true_positives": 11
+      },
+      {
+        "id": 7,
+        "label": "Iklan dan promosi",
+        "label_english_short": "Ads & promotion",
+        "precision": 1.0,
+        "recall": 0.625,
+        "f1": 0.7692307692307693,
+        "support": 8,
+        "predicted": 5,
+        "true_positives": 5
+      }
+    ],
+    "nusabert_base": [
+      {
+        "id": 0,
+        "label": "Resep dan memasak",
+        "label_english_short": "Recipes & cooking",
+        "precision": 0.8450704225352113,
+        "recall": 0.9836065573770492,
+        "f1": 0.9090909090909091,
+        "support": 61,
+        "predicted": 71,
+        "true_positives": 60
+      },
+      {
+        "id": 1,
+        "label": "Lifestyle dan rekomendasi",
+        "label_english_short": "Lifestyle & recommendations",
+        "precision": 0.8615384615384616,
+        "recall": 0.8615384615384616,
+        "f1": 0.8615384615384616,
+        "support": 65,
+        "predicted": 65,
+        "true_positives": 56
+      },
+      {
+        "id": 2,
+        "label": "Akun dan login TikTok",
+        "label_english_short": "Account & TikTok login",
+        "precision": 0.65625,
+        "recall": 1.0,
+        "f1": 0.7924528301886793,
+        "support": 42,
+        "predicted": 64,
+        "true_positives": 42
+      },
+      {
+        "id": 3,
+        "label": "Konten dan ide kreatif",
+        "label_english_short": "Content & creative ideas",
+        "precision": 0.7529411764705882,
+        "recall": 0.8767123287671232,
+        "f1": 0.810126582278481,
+        "support": 73,
+        "predicted": 85,
+        "true_positives": 64
+      },
+      {
+        "id": 4,
+        "label": "Penggunaan aplikasi dan komunitas",
+        "label_english_short": "App use & community",
+        "precision": 0.8,
+        "recall": 0.16326530612244897,
+        "f1": 0.2711864406779661,
+        "support": 49,
+        "predicted": 10,
+        "true_positives": 8
+      },
+      {
+        "id": 5,
+        "label": "Edit foto dan video",
+        "label_english_short": "Photo & video editing",
+        "precision": 0.7333333333333333,
+        "recall": 0.7857142857142857,
+        "f1": 0.7586206896551724,
+        "support": 14,
+        "predicted": 15,
+        "true_positives": 11
+      },
+      {
+        "id": 6,
+        "label": "Analisis kulit dan wajah",
+        "label_english_short": "Skin & face analysis",
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1": 0.8181818181818182,
+        "support": 12,
+        "predicted": 10,
+        "true_positives": 9
+      },
+      {
+        "id": 7,
+        "label": "Iklan dan promosi",
+        "label_english_short": "Ads & promotion",
+        "precision": 0.75,
+        "recall": 0.375,
+        "f1": 0.5,
+        "support": 8,
+        "predicted": 4,
+        "true_positives": 3
+      }
+    ],
+    "tfidf_lr": [
+      {
+        "id": 0,
+        "label": "Resep dan memasak",
+        "label_english_short": "Recipes & cooking",
+        "precision": 1.0,
+        "recall": 0.9672131147540983,
+        "f1": 0.9833333333333333,
+        "support": 61,
+        "predicted": 59,
+        "true_positives": 59
+      },
+      {
+        "id": 1,
+        "label": "Lifestyle dan rekomendasi",
+        "label_english_short": "Lifestyle & recommendations",
+        "precision": 0.9701492537313433,
+        "recall": 1.0,
+        "f1": 0.9848484848484849,
+        "support": 65,
+        "predicted": 67,
+        "true_positives": 65
+      },
+      {
+        "id": 2,
+        "label": "Akun dan login TikTok",
+        "label_english_short": "Account & TikTok login",
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "f1": 0.9767441860465116,
+        "support": 42,
+        "predicted": 44,
+        "true_positives": 42
+      },
+      {
+        "id": 3,
+        "label": "Konten dan ide kreatif",
+        "label_english_short": "Content & creative ideas",
+        "precision": 0.9863013698630136,
+        "recall": 0.9863013698630136,
+        "f1": 0.9863013698630136,
+        "support": 73,
+        "predicted": 73,
+        "true_positives": 72
+      },
+      {
+        "id": 4,
+        "label": "Penggunaan aplikasi dan komunitas",
+        "label_english_short": "App use & community",
+        "precision": 0.96,
+        "recall": 0.9795918367346939,
+        "f1": 0.9696969696969697,
+        "support": 49,
+        "predicted": 50,
+        "true_positives": 48
+      },
+      {
+        "id": 5,
+        "label": "Edit foto dan video",
+        "label_english_short": "Photo & video editing",
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231,
+        "support": 14,
+        "predicted": 12,
+        "true_positives": 12
+      },
+      {
+        "id": 6,
+        "label": "Analisis kulit dan wajah",
+        "label_english_short": "Skin & face analysis",
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "support": 12,
+        "predicted": 11,
+        "true_positives": 11
+      },
+      {
+        "id": 7,
+        "label": "Iklan dan promosi",
+        "label_english_short": "Ads & promotion",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8,
+        "predicted": 8,
+        "true_positives": 8
+      }
+    ]
+  },
+  "confusion_matrices": {
+    "rows": "pseudo-label id 0-7",
+    "columns": "predicted id 0-7",
+    "matrices": {
+      "mmbert_small": [
+        [
+          60,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          57,
+          0,
+          0,
+          5,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          39,
+          0,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          67,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          4,
+          39,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          0,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          7
+        ]
+      ],
+      "nomic_v2_moe": [
+        [
+          59,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          60,
+          0,
+          0,
+          3,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          70,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          4,
+          3,
+          39,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ]
+      ],
+      "mgte_base": [
+        [
+          61,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          57,
+          0,
+          1,
+          2,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          1,
+          69,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          5,
+          7,
+          31,
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          14,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          10,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ]
+      ],
+      "jina_v5_nano": [
+        [
+          60,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          63,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          71,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          6,
+          8,
+          31,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          2,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          0,
+          5
+        ]
+      ],
+      "nusabert_base": [
+        [
+          60,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          56,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          1,
+          3,
+          64,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          14,
+          19,
+          8,
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2,
+          1,
+          0,
+          11,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          0,
+          0,
+          0,
+          0,
+          9,
+          0
+        ],
+        [
+          0,
+          0,
+          3,
+          0,
+          2,
+          0,
+          0,
+          3
+        ]
+      ],
+      "tfidf_lr": [
+        [
+          59,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          65,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          42,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          72,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          12,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          11,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8
+        ]
+      ]
+    }
+  },
+  "largest_off_diagonal_confusions": {
+    "mmbert_small": [
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 5
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 4
+      },
+      {
+        "true_id": 2,
+        "true_label": "Akun dan login TikTok",
+        "true_label_english_short": "Account & TikTok login",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 3
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 3
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 5,
+        "predicted_label": "Edit foto dan video",
+        "predicted_label_english_short": "Photo & video editing",
+        "count": 3
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 2
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 2
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 2
+      },
+      {
+        "true_id": 0,
+        "true_label": "Resep dan memasak",
+        "true_label_english_short": "Recipes & cooking",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 6,
+        "predicted_label": "Analisis kulit dan wajah",
+        "predicted_label_english_short": "Skin & face analysis",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 1
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 7,
+        "predicted_label": "Iklan dan promosi",
+        "predicted_label_english_short": "Ads & promotion",
+        "count": 1
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 1
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 1
+      },
+      {
+        "true_id": 6,
+        "true_label": "Analisis kulit dan wajah",
+        "true_label_english_short": "Skin & face analysis",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 7,
+        "true_label": "Iklan dan promosi",
+        "true_label_english_short": "Ads & promotion",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 1
+      }
+    ],
+    "nomic_v2_moe": [
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 4
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 3
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 3
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 2
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 5,
+        "predicted_label": "Edit foto dan video",
+        "predicted_label_english_short": "Photo & video editing",
+        "count": 2
+      },
+      {
+        "true_id": 0,
+        "true_label": "Resep dan memasak",
+        "true_label_english_short": "Recipes & cooking",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 0,
+        "true_label": "Resep dan memasak",
+        "true_label_english_short": "Recipes & cooking",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 1
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 1
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 6,
+        "predicted_label": "Analisis kulit dan wajah",
+        "predicted_label_english_short": "Skin & face analysis",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 1
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 7,
+        "predicted_label": "Iklan dan promosi",
+        "predicted_label_english_short": "Ads & promotion",
+        "count": 1
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 1
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 1
+      }
+    ],
+    "mgte_base": [
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 7
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 5
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 4
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 3
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 2
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 2
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 5,
+        "predicted_label": "Edit foto dan video",
+        "predicted_label_english_short": "Photo & video editing",
+        "count": 2
+      },
+      {
+        "true_id": 6,
+        "true_label": "Analisis kulit dan wajah",
+        "true_label_english_short": "Skin & face analysis",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 2
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 1
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 6,
+        "predicted_label": "Analisis kulit dan wajah",
+        "predicted_label_english_short": "Skin & face analysis",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 5,
+        "predicted_label": "Edit foto dan video",
+        "predicted_label_english_short": "Photo & video editing",
+        "count": 1
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 7,
+        "predicted_label": "Iklan dan promosi",
+        "predicted_label_english_short": "Ads & promotion",
+        "count": 1
+      }
+    ],
+    "jina_v5_nano": [
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 8
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 6
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 5
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 3
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 2
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 2
+      },
+      {
+        "true_id": 7,
+        "true_label": "Iklan dan promosi",
+        "true_label_english_short": "Ads & promotion",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 2
+      },
+      {
+        "true_id": 0,
+        "true_label": "Resep dan memasak",
+        "true_label_english_short": "Recipes & cooking",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 1
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 5,
+        "predicted_label": "Edit foto dan video",
+        "predicted_label_english_short": "Photo & video editing",
+        "count": 1
+      },
+      {
+        "true_id": 6,
+        "true_label": "Analisis kulit dan wajah",
+        "true_label_english_short": "Skin & face analysis",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 7,
+        "true_label": "Iklan dan promosi",
+        "true_label_english_short": "Ads & promotion",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      }
+    ],
+    "nusabert_base": [
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 19
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 14
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 7
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 0,
+        "predicted_label": "Resep dan memasak",
+        "predicted_label_english_short": "Recipes & cooking",
+        "count": 4
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 4
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 3
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 5,
+        "predicted_label": "Edit foto dan video",
+        "predicted_label_english_short": "Photo & video editing",
+        "count": 3
+      },
+      {
+        "true_id": 6,
+        "true_label": "Analisis kulit dan wajah",
+        "true_label_english_short": "Skin & face analysis",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 3
+      },
+      {
+        "true_id": 7,
+        "true_label": "Iklan dan promosi",
+        "true_label_english_short": "Ads & promotion",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 3
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 2
+      },
+      {
+        "true_id": 7,
+        "true_label": "Iklan dan promosi",
+        "true_label_english_short": "Ads & promotion",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 2
+      },
+      {
+        "true_id": 0,
+        "true_label": "Resep dan memasak",
+        "true_label_english_short": "Recipes & cooking",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 1
+      },
+      {
+        "true_id": 1,
+        "true_label": "Lifestyle dan rekomendasi",
+        "true_label_english_short": "Lifestyle & recommendations",
+        "predicted_id": 6,
+        "predicted_label": "Analisis kulit dan wajah",
+        "predicted_label_english_short": "Skin & face analysis",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 5,
+        "predicted_label": "Edit foto dan video",
+        "predicted_label_english_short": "Photo & video editing",
+        "count": 1
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 7,
+        "predicted_label": "Iklan dan promosi",
+        "predicted_label_english_short": "Ads & promotion",
+        "count": 1
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 1
+      }
+    ],
+    "tfidf_lr": [
+      {
+        "true_id": 0,
+        "true_label": "Resep dan memasak",
+        "true_label_english_short": "Recipes & cooking",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      },
+      {
+        "true_id": 0,
+        "true_label": "Resep dan memasak",
+        "true_label_english_short": "Recipes & cooking",
+        "predicted_id": 3,
+        "predicted_label": "Konten dan ide kreatif",
+        "predicted_label_english_short": "Content & creative ideas",
+        "count": 1
+      },
+      {
+        "true_id": 3,
+        "true_label": "Konten dan ide kreatif",
+        "true_label_english_short": "Content & creative ideas",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 1
+      },
+      {
+        "true_id": 4,
+        "true_label": "Penggunaan aplikasi dan komunitas",
+        "true_label_english_short": "App use & community",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 1
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 2,
+        "predicted_label": "Akun dan login TikTok",
+        "predicted_label_english_short": "Account & TikTok login",
+        "count": 1
+      },
+      {
+        "true_id": 5,
+        "true_label": "Edit foto dan video",
+        "true_label_english_short": "Photo & video editing",
+        "predicted_id": 4,
+        "predicted_label": "Penggunaan aplikasi dan komunitas",
+        "predicted_label_english_short": "App use & community",
+        "count": 1
+      },
+      {
+        "true_id": 6,
+        "true_label": "Analisis kulit dan wajah",
+        "true_label_english_short": "Skin & face analysis",
+        "predicted_id": 1,
+        "predicted_label": "Lifestyle dan rekomendasi",
+        "predicted_label_english_short": "Lifestyle & recommendations",
+        "count": 1
+      }
+    ]
+  },
+  "label_origin_subsets": {
+    "baseline_2026_10_02": {
+      "n_reviews": 251,
+      "class_support": {
+        "0": 41,
+        "1": 61,
+        "2": 38,
+        "3": 48,
+        "4": 36,
+        "5": 13,
+        "6": 8,
+        "7": 6
+      },
+      "models": {
+        "mmbert_small": {
+          "accuracy": 0.9043824701195219,
+          "macro_f1": 0.8921311016603324,
+          "n_correct": 227,
+          "n_errors": 24
+        },
+        "nomic_v2_moe": {
+          "accuracy": 0.9362549800796812,
+          "macro_f1": 0.9235923238604583,
+          "n_correct": 235,
+          "n_errors": 16
+        },
+        "mgte_base": {
+          "accuracy": 0.900398406374502,
+          "macro_f1": 0.886049940685767,
+          "n_correct": 226,
+          "n_errors": 25
+        },
+        "jina_v5_nano": {
+          "accuracy": 0.9043824701195219,
+          "macro_f1": 0.8668492063492064,
+          "n_correct": 227,
+          "n_errors": 24
+        },
+        "nusabert_base": {
+          "accuracy": 0.7848605577689243,
+          "macro_f1": 0.727367158340889,
+          "n_correct": 197,
+          "n_errors": 54
+        },
+        "tfidf_lr": {
+          "accuracy": 0.9800796812749004,
+          "macro_f1": 0.9705758358572161,
+          "n_correct": 246,
+          "n_errors": 5
+        }
+      }
+    },
+    "frozen_2026_10_02_transfer": {
+      "n_reviews": 73,
+      "class_support": {
+        "0": 20,
+        "1": 4,
+        "2": 4,
+        "3": 25,
+        "4": 13,
+        "5": 1,
+        "6": 4,
+        "7": 2
+      },
+      "models": {
+        "mmbert_small": {
+          "accuracy": 0.8904109589041096,
+          "macro_f1": 0.8518825200956697,
+          "n_correct": 65,
+          "n_errors": 8
+        },
+        "nomic_v2_moe": {
+          "accuracy": 0.9178082191780822,
+          "macro_f1": 0.9247069597069597,
+          "n_correct": 67,
+          "n_errors": 6
+        },
+        "mgte_base": {
+          "accuracy": 0.9041095890410958,
+          "macro_f1": 0.896783336153318,
+          "n_correct": 66,
+          "n_errors": 7
+        },
+        "jina_v5_nano": {
+          "accuracy": 0.863013698630137,
+          "macro_f1": 0.7117521367521368,
+          "n_correct": 63,
+          "n_errors": 10
+        },
+        "nusabert_base": {
+          "accuracy": 0.7671232876712328,
+          "macro_f1": 0.5746297909407665,
+          "n_correct": 56,
+          "n_errors": 17
+        },
+        "tfidf_lr": {
+          "accuracy": 0.9726027397260274,
+          "macro_f1": 0.9770811833505332,
+          "n_correct": 71,
+          "n_errors": 2
+        }
+      }
+    }
+  }
+}

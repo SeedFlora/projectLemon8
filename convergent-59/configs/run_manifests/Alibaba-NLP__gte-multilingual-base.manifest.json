@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "candidate": {
+    "key": "mgte_multilingual_base",
+    "name": "mGTE multilingual base",
+    "family": "Multilingual RoPE and GLU BERT encoder with contrastive retrieval training",
+    "model_id": "Alibaba-NLP/gte-multilingual-base",
+    "revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+    "release_date": "2024-07-29",
+    "release_evidence": "First mGTE paper submission. Native integration on 2026-09-30 is a software update, not new pretraining.",
+    "parameters": 305369089,
+    "model_type": "new",
+    "hidden_size": 768,
+    "indonesian_evidence": "Publisher checkpoint metadata includes id among 75 language tags.",
+    "license": "apache-2.0",
+    "trust_remote_code": true,
+    "native_transformers": false,
+    "code_repository": "Alibaba-NLP/new-impl",
+    "code_revision": "40ced75c3017eb27626c9d4ea981bde21a2662f4",
+    "pooling": "cls",
+    "prefix": "",
+    "lora_target_modules": [
+      "qkv_proj"
+    ],
+    "load_kwargs": {
+      "unpad_inputs": false,
+      "use_memory_efficient_attention": false
+    },
+    "compatibility_notes": "pack_qkv=True uses qkv_proj. Remote source calls legacy get_extended_attention_mask; installed Transformers5.11 needs a validated compatibility adapter or isolated4.x environment. Do not silently skip a required fifth-family comparison.",
+    "native_alternative": {
+      "model_id": "alibaba-nlp-community/gte-multilingual-base",
+      "revision": "fdaec56c6a50d6ebcf691f616ee83a166346b76c",
+      "model_type": "gte",
+      "transformers_version": "5.18.0",
+      "native_code_revision": "a906d3c4b65095f2308b6a6a193e934d03b8eb5d",
+      "trust_remote_code": false,
+      "integration_date": "2026-09-30",
+      "status": "Model metadata and official tagged source verified; pretrained native loading has not been run. Use isolated environment rather than global upgrade."
+    },
+    "sources": {
+      "model": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
+      "api": "https://huggingface.co/api/models/Alibaba-NLP/gte-multilingual-base",
+      "paper": "https://arxiv.org/abs/2407.19669",
+      "remote_code": "https://huggingface.co/Alibaba-NLP/new-impl/blob/40ced75c3017eb27626c9d4ea981bde21a2662f4/modeling.py",
+      "native_model": "https://huggingface.co/alibaba-nlp-community/gte-multilingual-base",
+      "native_docs": "https://huggingface.co/docs/transformers/main/model_doc/gte",
+      "native_tagged_code": "https://github.com/huggingface/transformers/blob/a906d3c4b65095f2308b6a6a193e934d03b8eb5d/src/transformers/models/gte/modeling_gte.py"
+    }
+  },
+  "model_id": "Alibaba-NLP/gte-multilingual-base",
+  "training_settings": {
+    "tuning": "lora",
+    "rank": 4,
+    "epochs": 3,
+    "max_length": 128,
+    "batch_size": 4,
+    "eval_batch_size": 2,
+    "accumulation": 4,
+    "balance": "auto",
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "seed": 42,
+    "quantization": "none",
+    "gradient_checkpointing": true,
+    "head_dropout": 0.1,
+    "warmup_ratio": 0.1,
+    "max_grad_norm": 1.0,
+    "lora_target_modules": "all-linear",
+    "head_learning_rate": 0.001
+  },
+  "data": {
+    "input": "outputs/research_2026_10_03/clustered_reviews.csv",
+    "input_sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+    "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+    "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+    "old_source_sha256": "6019ff5e642d5077108d1a4852d97fc62231dd683b19652e21da39881d094148",
+    "label_version": "2026-10-02-v1",
+    "coverage": {
+      "total_rows": 17690,
+      "included_rows": 2160,
+      "excluded_rows": 15530,
+      "review_required_rows": 15530,
+      "include_review_required": false,
+      "coverage_fraction": 0.12210288298473713,
+      "input_excluded_split_rows": 14550,
+      "by_split": {
+        "train": {
+          "total": 2201,
+          "included": 1521
+        },
+        "validation": {
+          "total": 460,
+          "included": 315
+        },
+        "test": {
+          "total": 479,
+          "included": 324
+        }
+      }
+    },
+    "label_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "label_order": [
+      "Resep dan memasak",
+      "Lifestyle dan rekomendasi",
+      "Akun dan login TikTok",
+      "Konten dan ide kreatif",
+      "Penggunaan aplikasi dan komunitas",
+      "Edit foto dan video",
+      "Analisis kulit dan wajah",
+      "Iklan dan promosi"
+    ],
+    "training_class_counts": {
+      "0": 314,
+      "1": 340,
+      "2": 209,
+      "3": 235,
+      "4": 266,
+      "5": 49,
+      "6": 65,
+      "7": 43
+    },
+    "split_counts": {
+      "train": 1521,
+      "test": 324,
+      "validation": 315
+    }
+  },
+  "software": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.11.0",
+    "peft": "0.19.1",
+    "bitsandbytes": "0.49.2",
+    "accelerate": "1.14.0",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0"
+  },
+  "loader": {
+    "resolved_revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+    "code_revision": "40ced75c3017eb27626c9d4ea981bde21a2662f4",
+    "device": "cuda",
+    "quantization": "none",
+    "memory_decision": {
+      "free_cuda_bytes": 7458521088,
+      "cuda_cap_bytes": 2147352576,
+      "estimated_required_bytes": 1082597378
+    },
+    "pooling": "cls",
+    "prefix": "",
+    "trainable_parameters": 153608,
+    "encoder_trainable_parameters": 147456,
+    "parameter_dtype_counts": {
+      "torch.float16": 305368320,
+      "torch.float32": 153608
+    },
+    "total_parameters": 305521928,
+    "remote_load": {
+      "model_id": "Alibaba-NLP/gte-multilingual-base",
+      "revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+      "code_repository": "Alibaba-NLP/new-impl",
+      "code_revision": "40ced75c3017eb27626c9d4ea981bde21a2662f4",
+      "config_file": "configuration.py",
+      "config_class": "NewConfig",
+      "model_file": "modeling.py",
+      "model_class": "NewModel",
+      "config_sha256": "711bdc81365fc25d30533cf05b9fdf588e5ba01f18540fbbb1307d787597a313",
+      "code_sha256": {
+        "configuration.py": "3411088045ffb8a9a0aa9936eae275896b39983a2ee5b08f091b44e6289e4fe4",
+        "modeling.py": "374670b416fcc82f081c9cd28b5fd61c2bd91bbe18eb4798fcc48a81f9c250a0"
+      },
+      "loader": "checksum_verified_local_code",
+      "quantization": "none",
+      "dtype_requested": "torch.float16",
+      "device": "cuda",
+      "peft_task_type": null,
+      "config_path": "outputs/research_2026_10_02/cache/huggingface/models--Alibaba-NLP--gte-multilingual-base/snapshots/9bbca17d9273fd0d03d5725c7a4b0f6b45142062/config.json",
+      "attention": "torch_sdpa",
+      "loading_info": {
+        "missing_keys": [],
+        "unexpected_keys": [
+          "classifier.bias",
+          "classifier.weight"
+        ],
+        "mismatched_keys": [],
+        "error_msgs": []
+      },
+      "weights_path": "outputs/research_2026_10_02/cache/huggingface/models--Alibaba-NLP--gte-multilingual-base/snapshots/9bbca17d9273fd0d03d5725c7a4b0f6b45142062/model.safetensors",
+      "weights_sha256": "f5a35a10faa54da7717870af1517c9b41e9bd8e3880bc5a8e9363d4c3c63e9b0",
+      "weight_load_strict": true,
+      "compatibility_correction": {
+        "name": "mgte_hf5_initialization_and_buffer_correction_v2",
+        "learned_weights_modified": false,
+        "position_ids": "arange(config.max_position_embeddings)",
+        "rotary": "publisher NewEmbeddings._init_rope(config), original buffer dtypes/device",
+        "remote_initialization_guard": "class.register_for_auto_class(AutoModel) before loading"
+      },
+      "pretrained_value_identity": {
+        "every_parameter_equal_after_dtype_cast": true,
+        "tensors_verified": 136,
+        "values_verified": 305368320,
+        "checkpoint_prefix_removed": "new."
+      },
+      "weight_identity_evidence": {
+        "every_parameter_equal_after_dtype_cast": true,
+        "tensors_verified": 136,
+        "values_verified": 305368320,
+        "checkpoint_prefix_removed": "new."
+      }
+    }
+  },
+  "balance_strategy": "weights",
+  "class_weights": {
+    "0": 0.6054936051368713,
+    "1": 0.5591911673545837,
+    "2": 0.9096890091896057,
+    "3": 0.8090425729751587,
+    "4": 0.714755654335022,
+    "5": 3.8801021575927734,
+    "6": 2.924999952316284,
+    "7": 4.421511650085449
+  },
+  "weighted_objective": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+  "selection": "validation_f1_macro",
+  "metric_meaning": "agreement_on_cluster_pseudo_labels_not_human_accuracy",
+  "human_validated": false,
+  "seed": 42,
+  "base_checkpoint_saved": false,
+  "hf_cache_dir": "outputs/research_2026_10_02/cache/huggingface"
+}

@@ -1,0 +1,20 @@
+{
+  "version": "2026-10-02-v1",
+  "source_sha256": "6019ff5e642d5077108d1a4852d97fc62231dd683b19652e21da39881d094148",
+  "label_source": "cluster_pseudo",
+  "review_basis": "Training top terms, nearest examples and random training examples from 12 E5-topical/SVD clusters; no validation/test contents used to name or merge labels.",
+  "status": "provisional; no human ground-truth validation",
+  "labels": [
+    {"cluster_id": 0, "cluster_label": "Resep dan memasak", "topic_cluster_ids": [0, 5], "definition": "Mencari resep, menu, ide makanan, atau belajar memasak."},
+    {"cluster_id": 1, "cluster_label": "Lifestyle dan rekomendasi", "topic_cluster_ids": [1, 7, 10], "definition": "Referensi skincare, makeup, fashion, kesehatan, dan rekomendasi produk; ulasan sering membahas beberapa tema sekaligus."},
+    {"cluster_id": 2, "cluster_label": "Akun dan login TikTok", "topic_cluster_ids": [2], "definition": "Login, penautan TikTok, pemulihan, atau kehilangan akun."},
+    {"cluster_id": 3, "cluster_label": "Konten dan ide kreatif", "topic_cluster_ids": [3, 4], "definition": "Isi konten, inspirasi, kreativitas, kualitas konten, dan kegiatan kreator."},
+    {"cluster_id": 4, "cluster_label": "Penggunaan aplikasi dan komunitas", "topic_cluster_ids": [6], "definition": "Antarmuka, akses, posting, interaksi, pengalaman memakai aplikasi, dan komunitas. Cluster ini luas dan perlu ditelaah."},
+    {"cluster_id": 5, "cluster_label": "Edit foto dan video", "topic_cluster_ids": [8], "definition": "Fitur penyuntingan foto/video dan alur mengunggah hasil edit."},
+    {"cluster_id": 6, "cluster_label": "Analisis kulit dan wajah", "topic_cluster_ids": [9], "definition": "Pemeriksaan, scan, kondisi kulit, atau bentuk wajah; anggota tanpa istilah relevan masuk antrean review."},
+    {"cluster_id": 7, "cluster_label": "Iklan dan promosi", "topic_cluster_ids": [11], "definition": "Kehadiran iklan atau kesesuaian aplikasi dengan promosi."}
+  ],
+  "merging_reason": "Memasak/resep, konten/ide kreatif, serta referensi lifestyle/rekomendasi saling tumpang tindih pada contoh training. Penggabungan berdasarkan makna; tidak dilakukan untuk memaksa ukuran kelas sama.",
+  "ambiguity_policy": "Distance margin below 0.08 at merged-label level requires review; skin/face cluster without explicit topical skin/face/analysis terms also requires review. Margin is not a calibrated probability.",
+  "generic_reviews": "Preserved, without service label: broad service-vocabulary gate did not find enough explicit service context. Gate can miss slang or indirect mentions; review sample exported."
+}

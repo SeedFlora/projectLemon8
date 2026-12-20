@@ -1,0 +1,4723 @@
+{
+  "release_note": "Public copy: review texts and review fragments were replaced by '[review text removed; row_id ...]' (row_id joins data/split_manifest.csv). All counts and statistics are unchanged.",
+  "meta": {
+    "script": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/revision_2026_11/corpus_funnel.py",
+    "generated_at": "2026-11-07T23:52:57+07:00",
+    "python": "3.13.5",
+    "pandas": "2.3.3",
+    "numpy": "2.4.6",
+    "cuda_visible_devices": "",
+    "inputs": {
+      "original_occurrences": {
+        "path": "outputs/research_2026_10_02/cleaned_all_rows.csv",
+        "sha256": "91d9293f73106ac05e122aa52e81dfd000474665416ce268ae21e9d7273006c0",
+        "mtime_bangkok": "2026-10-02T22:41:48+07:00"
+      },
+      "original_unique_clean_stage": {
+        "path": "outputs/research_2026_10_02/unique_reviews.csv",
+        "sha256": "04b5477d6125262a457e09986da79c975720fc82a51f413d68d7e94ae9b82320",
+        "mtime_bangkok": "2026-10-02T22:41:52+07:00"
+      },
+      "original_clustered": {
+        "path": "outputs/research_2026_10_02/clustered_reviews.csv",
+        "sha256": "6d4fa358d2c92af9350025af1ab30355c2c37aa3c5c9385c54891d2d04900275",
+        "mtime_bangkok": "2026-10-02T22:47:12+07:00"
+      },
+      "original_data_audit": {
+        "path": "outputs/research_2026_10_02/data_audit.json",
+        "sha256": "269f44ab71001b69bd752caefe5dd9ace71a86852d173baae0e5452f4e22411a",
+        "mtime_bangkok": "2026-10-02T22:41:54+07:00"
+      },
+      "refresh_raw": {
+        "path": "outputs/research_2026_10_03/scraped_reviews_raw.csv",
+        "sha256": "d6694581f02002d9d3944f045eada38119be1be0e346c5addb22e8f5c72f4991",
+        "mtime_bangkok": "2026-10-03T00:26:44+07:00"
+      },
+      "refresh_page_observations": {
+        "path": "outputs/research_2026_10_03/scrape_page_observations.jsonl",
+        "sha256": "299da542d23c2c6caa164430216bea8e84c33b7493a94a3184547fe4c24e2877",
+        "mtime_bangkok": "2026-10-03T00:26:44+07:00"
+      },
+      "refresh_manifest": {
+        "path": "outputs/research_2026_10_03/scrape_manifest.json",
+        "sha256": "a64cfd5475976646d0cd97d5b8a5be74959d3a518d253829ceee0dc7c0cc00f2",
+        "mtime_bangkok": "2026-10-03T00:26:44+07:00"
+      },
+      "refresh_occurrences": {
+        "path": "outputs/research_2026_10_03/new_occurrences.csv",
+        "sha256": "2f72b3d61f224bbbf7bfadf3c9da0a34dd2bb03a860a52553e19e54e48f6bbe1",
+        "mtime_bangkok": "2026-10-03T00:29:20+07:00"
+      },
+      "merged_clustered": {
+        "path": "outputs/research_2026_10_03/clustered_reviews.csv",
+        "sha256": "d1f2fa5cf2aba337117c79b4b2344e5cc66a5b58db71352fb63e7607e09ce5d4",
+        "mtime_bangkok": "2026-10-03T00:29:20+07:00"
+      },
+      "merged_modeling": {
+        "path": "outputs/research_2026_10_03/modeling_reviews.csv",
+        "sha256": "728a2fa59e1fef40db2bd9c158ea9ec9a38ef4a3dbd6077427715433841e1758",
+        "mtime_bangkok": "2026-10-03T00:29:20+07:00"
+      },
+      "merged_data_audit": {
+        "path": "outputs/research_2026_10_03/data_audit.json",
+        "sha256": "051abcf68a028db5cabff5747fe269658a0d00214522f0815f70b0ec4f2b848e",
+        "mtime_bangkok": "2026-10-03T00:29:20+07:00"
+      },
+      "merged_label_summary": {
+        "path": "outputs/research_2026_10_03/label_summary.json",
+        "sha256": "98d27ce516621da9b88a5b6b9c52cda49c0472a61e582eb8efa4f5230586e687",
+        "mtime_bangkok": "2026-10-03T00:29:20+07:00"
+      },
+      "label_map": {
+        "path": "docs/lemon8_label_map.json",
+        "sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+        "mtime_bangkok": "2026-10-02T22:48:34+07:00"
+      },
+      "topic_clusters_12": {
+        "path": "outputs/research_2026_10_02/topic_clusters_12.json",
+        "sha256": "a15db8a9a0f111c0ce30005e00091b0f14b00277f86eafeab4fd68b24a5f92f2",
+        "mtime_bangkok": "2026-10-02T22:47:12+07:00"
+      },
+      "cluster_topics_8": {
+        "path": "outputs/research_2026_10_02/cluster_topics.json",
+        "sha256": "2df42396ce5bfe481d80408c55d5d090007d54a591c59c023138fc01d8fec7ce",
+        "mtime_bangkok": "2026-10-02T22:47:12+07:00"
+      },
+      "candidate_topic_profiles": {
+        "path": "outputs/research_2026_10_02/candidate_topic_profiles.json",
+        "sha256": "037cc060bb2ff0e42cbc2680ac5b49e30c0c186a4db41a2cca008f36f2ae122f",
+        "mtime_bangkok": "2026-10-02T22:42:22+07:00"
+      },
+      "cluster_selection": {
+        "path": "outputs/research_2026_10_02/cluster_selection.csv",
+        "sha256": "06446c50993e5297929c99149b925d93439c46f716d5942cd20e7f97703ca2e5",
+        "mtime_bangkok": "2026-10-02T22:42:22+07:00"
+      },
+      "clustering_info": {
+        "path": "outputs/research_2026_10_02/clustering_info.json",
+        "sha256": "cc134caa47c4b884b386f95a46c314c7dd343d7bf21260f80936f1ac2bfc302d",
+        "mtime_bangkok": "2026-10-02T22:42:22+07:00"
+      },
+      "original_label_summary": {
+        "path": "outputs/research_2026_10_02/label_summary.json",
+        "sha256": "a79f23a251f2483490a19b28df576b856ee08747ba453d4caff79e7b14ac7d6e",
+        "mtime_bangkok": "2026-10-02T22:47:14+07:00"
+      },
+      "teacher_vectorizer": {
+        "path": "outputs/research_2026_10_02/topic_terms_vectorizer.joblib",
+        "sha256": "6f52d5bcc78f12589668219a41301a09995be9f4d04b7b5aa905f7908ce436c7",
+        "mtime_bangkok": "2026-10-02T22:42:22+07:00"
+      },
+      "teacher_svd": {
+        "path": "outputs/research_2026_10_02/topic_svd.joblib",
+        "sha256": "5c4dfb7295a887b30dc5d8677d9c702e041cc1a7e84f218832d1c23167da014c",
+        "mtime_bangkok": "2026-10-02T22:42:22+07:00"
+      },
+      "teacher_kmeans": {
+        "path": "outputs/research_2026_10_02/cluster_model.joblib",
+        "sha256": "63d75673605dfc0244851a9da17014f5a05746b2dff0e90d197e5c656596938a",
+        "mtime_bangkok": "2026-10-02T22:42:22+07:00"
+      },
+      "human_final_B": {
+        "path": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelB_terisi.xlsx",
+        "sha256": "d46fdedf71efc8a08770d8a8d4ede053ba773ba3bda0fc256466cb9bd7ea83b6",
+        "mtime_bangkok": "2026-10-03T19:46:58+07:00"
+      },
+      "human_initial_A": {
+        "path": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelA_terisi.xlsx",
+        "sha256": "085ee630fa222f378efe4e06d7cb247420564385d432fdad9af3632cc61b729c",
+        "mtime_bangkok": "2026-10-03T19:47:14+07:00"
+      }
+    },
+    "conventions": {
+      "timestamps": "File mtimes in Asia/Bangkok (+07:00). The G: volume stores mtimes at 2-second resolution.",
+      "review_identity": "sha256(source|app_id|review_id) for store reviews; the original export has no review IDs.",
+      "occurrence": "One stored row: an export row (original) or one stored snapshot per store review ID (refresh).",
+      "unique_text": "Distinct casefolded cleaned text (text_key = clean_text(content_clean).casefold(); row_id = sha256(text_key)[:20]).",
+      "group": "split_group = sha256 of text_key after runs of 3+ identical characters -> 2, punctuation/emoji/underscore -> space, whitespace collapsed.",
+      "source_of_new_text": "Store of the occurrences of a new text (all new texts came from exactly one store, checked below)."
+    }
+  },
+  "original_export": {
+    "rows_by_sheet": {
+      "Sheet1": 18520,
+      "3 Fitur": 374
+    },
+    "rows_total": 18894,
+    "review_ids": "none (export has no review, reviewer or platform fields)",
+    "empty_after_cleaning": 0,
+    "encoding_repaired_rows": 3924,
+    "text_changed_by_cleaning_rows": 3924,
+    "unique_text_keys": 14326,
+    "repeat_occurrences_collapsed": 4568,
+    "unique_texts_with_more_than_one_row": 919,
+    "max_rows_per_text": 524,
+    "sheet_3fitur_rows_whose_text_is_in_sheet1": 374,
+    "sheet_3fitur_rows_whose_text_date_score_record_is_in_sheet1": 373,
+    "sheet1_unique_text_keys": 14326,
+    "sheet1_rows_repeating_an_identical_text_date_score_record": 0
+  },
+  "refresh_scrape": {
+    "collected_at_utc": "2026-10-02T17:24:52.673173+00:00",
+    "date_window_after_exclusive_utc": "2025-09-30T16:59:59.999999+00:00",
+    "page_observations_total": 5200,
+    "manifest_observations_scanned": 5200,
+    "manifest_within_window": 4899,
+    "manifest_outside_window": 301,
+    "manifest_unique_review_ids": 4849,
+    "by_source": {
+      "google_play": {
+        "page_observations_scanned": 5000,
+        "distinct_review_ids_observed": 5000,
+        "repeat_id_observations": 0,
+        "stored_in_date_window = review identities = occurrences": 4783,
+        "distinct_review_identities": 4783,
+        "empty_after_cleaning": 0,
+        "text_changed_by_cleaning": 2,
+        "distinct_text_keys_in_this_store": 3648,
+        "occurrences_repeating_an_original_text": 1450,
+        "original_texts_repeated": 339,
+        "occurrences_not_in_original": 3333,
+        "occurrences_repeating_a_new_refresh_text": 24,
+        "new_unique_texts_first_seen_here": 3309
+      },
+      "apple_app_store": {
+        "page_observations_scanned": 200,
+        "distinct_review_ids_observed": 150,
+        "repeat_id_observations": 50,
+        "stored_in_date_window = review identities = occurrences": 66,
+        "distinct_review_identities": 66,
+        "empty_after_cleaning": 0,
+        "text_changed_by_cleaning": 3,
+        "distinct_text_keys_in_this_store": 65,
+        "occurrences_repeating_an_original_text": 11,
+        "original_texts_repeated": 10,
+        "occurrences_not_in_original": 55,
+        "occurrences_repeating_a_new_refresh_text": 0,
+        "new_unique_texts_first_seen_here": 55
+      }
+    },
+    "occurrences_total": 4849,
+    "occurrences_repeating_original_texts": 1461,
+    "original_texts_repeated": 342,
+    "occurrences_after_removing_original_repeats": 3388,
+    "occurrences_repeating_a_new_text_within_refresh": 24,
+    "new_unique_texts": 3364,
+    "distinct_text_keys_in_refresh": 3706,
+    "new_texts_seen_in_both_stores": 0,
+    "original_texts_seen_in_both_stores": 7,
+    "within_refresh_repeat_groups": [
+      {
+        "text": "[review text removed; row_id 81cac9113ccfa74673a3]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2026-04-14",
+          "2026-09-22"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id d2083240c6eb3d2b517f]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2026-06-08",
+          "2026-09-05"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id e1823cffbd84f42956ca]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2026-06-18",
+          "2026-08-20"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id dd787116bc3987b133c5]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-12-04",
+          "2026-07-07"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id bcf00016dfa69472c3f2]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2026-04-05",
+          "2026-06-22"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id ed3299bdc908ddd6b02b]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-11-16",
+          "2026-05-24"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 956bf85e1e8065899fe4]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2026-01-05",
+          "2026-05-04"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id ef9fdfe3bba13644760b]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2026-01-24",
+          "2026-03-26"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 63b55ee17191c5c80fde]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2026-03-05",
+          "2026-03-25"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 9ed801124d97884863a6]",
+        "occurrences": 3,
+        "distinct_review_ids": 3,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-11-25",
+          "2025-12-14",
+          "2026-03-20"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 0c6fb77f7a2cbb7a834f]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-12-25",
+          "2026-03-15"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 265fddadc78e8285ac6f]",
+        "occurrences": 3,
+        "distinct_review_ids": 3,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-10-24",
+          "2026-02-15",
+          "2026-03-02"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 47382ed1c9b72882c0fa]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-12-08",
+          "2026-02-04"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 141330c242ada03bc4bb]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-12-24",
+          "2026-01-03"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id e6e8aa7bd20707ad19c2]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-11-01",
+          "2025-12-31"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 2f78507fa80f5a90722a]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-11-04",
+          "2025-12-15"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id eb2b4ed9ba9b6792d8a4]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-10-03",
+          "2025-12-09"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id ab4f87b6d46a373ffda0]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-10-29",
+          "2025-12-09"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id fb6a2b89db82dea7b2f3]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-10-26",
+          "2025-12-02"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id f5674d2bcedeaf2a3912]",
+        "occurrences": 3,
+        "distinct_review_ids": 3,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-10-20",
+          "2025-11-15",
+          "2025-12-01"
+        ],
+        "service_gate": false
+      },
+      {
+        "text": "[review text removed; row_id 59d0e7c8141c9886f8a4]",
+        "occurrences": 2,
+        "distinct_review_ids": 2,
+        "stores": [
+          "google_play"
+        ],
+        "dates_utc": [
+          "2025-10-16",
+          "2025-10-25"
+        ],
+        "service_gate": false
+      }
+    ],
+    "arithmetic": "4,849 - 1,461 = 3,388 occurrences; 3,388 - 24 repeats of new texts = 3,364 new unique texts"
+  },
+  "identity_levels": {
+    "review_identities": {
+      "original": 0,
+      "google_play": 4783,
+      "apple_app_store": 66
+    },
+    "occurrences": {
+      "original": 18894,
+      "google_play": 4783,
+      "apple_app_store": 66,
+      "total": 23743
+    },
+    "unique_texts_merged": {
+      "original": 14326,
+      "google_play": 3309,
+      "apple_app_store": 55,
+      "total": 17690,
+      "original_texts_reobserved_in_refresh": 342,
+      "original_texts_reobserved_in_refresh_eligible": 4,
+      "original_texts_reobserved_in_refresh_eligible_by_split": {
+        "train": 3,
+        "validation": 1
+      }
+    },
+    "group_keys": {
+      "all_texts": 16721,
+      "eligible": 3139,
+      "modeling": 2159
+    }
+  },
+  "original_split": {
+    "eligible_groups": 2530,
+    "groups": {
+      "train": 1771,
+      "validation": 379,
+      "test": 380
+    },
+    "texts": {
+      "train": 1771,
+      "validation": 380,
+      "test": 380
+    },
+    "method": "sklearn train_test_split on distinct eligible split_group values in file order: test_size 0.30 then 0.50, random_state 42"
+  },
+  "partition_procedure": {
+    "order_in_code": [
+      "1 clean every occurrence; build text_key (casefold) and split_group (group key)",
+      "2 original export: drop repeated text_keys (keep first), apply the service gate, split the eligible group keys 70/15/15 (seed 42); general texts stay 'excluded' (prepare_lemon8_research.clean_source)",
+      "3 refresh: drop occurrences whose text_key exists in the original corpus (1,461), then keep the first occurrence of each remaining text_key (3,364 texts; 24 repeats dropped) (merge_frames)",
+      "4 union-find over group keys, also joining the texts of one store review ID (no ID had two texts) (inherited_splits)",
+      "5 per group root: ID conflict across held-out splits -> excluded (0); inherit an original train/val/test split; else inherit 'excluded' if the original group has only general texts (157 texts); else hash 70/15/15 on the smallest review identity (3,207 texts)",
+      "6 service gate on each refresh text: any text failing the gate is set to 'excluded' regardless of step 5 (fresh.loc[~topic_eligible,'split']='excluded')",
+      "7 frozen teacher labels only refresh texts with a train/val/test split and a passing gate (609); uncertainty rules then decide the confident set"
+    ],
+    "consequence": "Group inheritance is evaluated before the gate in code, but a text ends in a partition only if it passes the gate and its group did not inherit 'excluded'. None of the 157 inheriting texts passed the gate, so the inheritance step removed no eligible text; all 609 eligible refresh texts were hash-assigned."
+  },
+  "funnel_by_source": [
+    {
+      "step": "Store page observations scanned",
+      "original": null,
+      "google_play": 5000,
+      "apple_app_store": 200,
+      "total": 5200
+    },
+    {
+      "step": "Distinct store review IDs observed",
+      "original": null,
+      "google_play": 5000,
+      "apple_app_store": 150,
+      "total": 5150
+    },
+    {
+      "step": "Raw occurrences kept (export rows / review IDs in date window)",
+      "original": 18894,
+      "google_play": 4783,
+      "apple_app_store": 66,
+      "total": 23743
+    },
+    {
+      "step": "Cleaned non-empty occurrences",
+      "original": 18894,
+      "google_play": 4783,
+      "apple_app_store": 66,
+      "total": 23743
+    },
+    {
+      "step": "Distinct casefolded texts within the source",
+      "original": 14326,
+      "google_play": 3648,
+      "apple_app_store": 65,
+      "total": 17690
+    },
+    {
+      "step": "Occurrences repeating an original text (dropped)",
+      "original": null,
+      "google_play": 1450,
+      "apple_app_store": 11,
+      "total": 1461
+    },
+    {
+      "step": "Occurrences repeating a text already kept from the same corpus (dropped)",
+      "original": 4568,
+      "google_play": 24,
+      "apple_app_store": 0,
+      "total": 4592
+    },
+    {
+      "step": "Unique texts added to the merged corpus",
+      "original": 14326,
+      "google_play": 3309,
+      "apple_app_store": 55,
+      "total": 17690
+    },
+    {
+      "step": "Passed service gate",
+      "original": 2531,
+      "google_play": 592,
+      "apple_app_store": 17,
+      "total": 3140
+    },
+    {
+      "step": "General reviews (failed gate)",
+      "original": 11795,
+      "google_play": 2717,
+      "apple_app_store": 38,
+      "total": 14550
+    },
+    {
+      "step": "Eligible group keys",
+      "original": 2530,
+      "google_play": 592,
+      "apple_app_store": 17,
+      "total": 3139
+    },
+    {
+      "step": "Eligible texts sharing a group with another source",
+      "original": 0,
+      "google_play": 0,
+      "apple_app_store": 0,
+      "total": 0
+    },
+    {
+      "step": "Partition: train",
+      "original": 1771,
+      "google_play": 419,
+      "apple_app_store": 11,
+      "total": 2201
+    },
+    {
+      "step": "Partition: validation",
+      "original": 380,
+      "google_play": 77,
+      "apple_app_store": 3,
+      "total": 460
+    },
+    {
+      "step": "Partition: test",
+      "original": 380,
+      "google_play": 96,
+      "apple_app_store": 3,
+      "total": 479
+    },
+    {
+      "step": "Flagged: margin < 0.08",
+      "original": 766,
+      "google_play": 163,
+      "apple_app_store": 8,
+      "total": 937
+    },
+    {
+      "step": "Flagged: skin-and-face guard",
+      "original": 70,
+      "google_play": 16,
+      "apple_app_store": 1,
+      "total": 87
+    },
+    {
+      "step": "Flagged: q99 distance (refresh only)",
+      "original": 0,
+      "google_play": 12,
+      "apple_app_store": 1,
+      "total": 13
+    },
+    {
+      "step": "Flagged: empty lexical projection (refresh only)",
+      "original": 0,
+      "google_play": 0,
+      "apple_app_store": 0,
+      "total": 0
+    },
+    {
+      "step": "Flagged: any rule (excluded)",
+      "original": 800,
+      "google_play": 172,
+      "apple_app_store": 8,
+      "total": 980
+    },
+    {
+      "step": "Confident modeling set",
+      "original": 1731,
+      "google_play": 420,
+      "apple_app_store": 9,
+      "total": 2160
+    },
+    {
+      "step": "Confident: train",
+      "original": 1222,
+      "google_play": 294,
+      "apple_app_store": 5,
+      "total": 1521
+    },
+    {
+      "step": "Confident: validation",
+      "original": 258,
+      "google_play": 55,
+      "apple_app_store": 2,
+      "total": 315
+    },
+    {
+      "step": "Confident: test",
+      "original": 251,
+      "google_play": 71,
+      "apple_app_store": 2,
+      "total": 324
+    },
+    {
+      "step": "Human-checked test texts scored (non-X)",
+      "original": 248,
+      "google_play": 70,
+      "apple_app_store": 2,
+      "total": 320
+    }
+  ],
+  "funnel_by_split": [
+    {
+      "step": "Eligible texts",
+      "train": 2201,
+      "train_by_source": {
+        "original": 1771,
+        "google_play": 419,
+        "apple_app_store": 11
+      },
+      "validation": 460,
+      "validation_by_source": {
+        "original": 380,
+        "google_play": 77,
+        "apple_app_store": 3
+      },
+      "test": 479,
+      "test_by_source": {
+        "original": 380,
+        "google_play": 96,
+        "apple_app_store": 3
+      },
+      "total": 3140
+    },
+    {
+      "step": "Eligible groups",
+      "train": 2201,
+      "validation": 459,
+      "test": 479,
+      "train_by_source": {
+        "original": 1771,
+        "google_play": 419,
+        "apple_app_store": 11
+      },
+      "validation_by_source": {
+        "original": 379,
+        "google_play": 77,
+        "apple_app_store": 3
+      },
+      "test_by_source": {
+        "original": 380,
+        "google_play": 96,
+        "apple_app_store": 3
+      },
+      "total": 3139
+    },
+    {
+      "step": "Flagged: margin < 0.08",
+      "train": 648,
+      "train_by_source": {
+        "original": 526,
+        "google_play": 116,
+        "apple_app_store": 6
+      },
+      "validation": 137,
+      "validation_by_source": {
+        "original": 114,
+        "google_play": 22,
+        "apple_app_store": 1
+      },
+      "test": 152,
+      "test_by_source": {
+        "original": 126,
+        "google_play": 25,
+        "apple_app_store": 1
+      },
+      "total": 937
+    },
+    {
+      "step": "Flagged: skin guard",
+      "train": 68,
+      "train_by_source": {
+        "original": 53,
+        "google_play": 14,
+        "apple_app_store": 1
+      },
+      "validation": 13,
+      "validation_by_source": {
+        "original": 12,
+        "google_play": 1,
+        "apple_app_store": 0
+      },
+      "test": 6,
+      "test_by_source": {
+        "original": 5,
+        "google_play": 1,
+        "apple_app_store": 0
+      },
+      "total": 87
+    },
+    {
+      "step": "Flagged: q99 (refresh only)",
+      "train": 8,
+      "train_by_source": {
+        "original": 0,
+        "google_play": 7,
+        "apple_app_store": 1
+      },
+      "validation": 3,
+      "validation_by_source": {
+        "original": 0,
+        "google_play": 3,
+        "apple_app_store": 0
+      },
+      "test": 2,
+      "test_by_source": {
+        "original": 0,
+        "google_play": 2,
+        "apple_app_store": 0
+      },
+      "total": 13
+    },
+    {
+      "step": "Flagged: empty lexical (refresh only)",
+      "train": 0,
+      "train_by_source": {
+        "original": 0,
+        "google_play": 0,
+        "apple_app_store": 0
+      },
+      "validation": 0,
+      "validation_by_source": {
+        "original": 0,
+        "google_play": 0,
+        "apple_app_store": 0
+      },
+      "test": 0,
+      "test_by_source": {
+        "original": 0,
+        "google_play": 0,
+        "apple_app_store": 0
+      },
+      "total": 0
+    },
+    {
+      "step": "Flagged: any rule",
+      "train": 680,
+      "train_by_source": {
+        "original": 549,
+        "google_play": 125,
+        "apple_app_store": 6
+      },
+      "validation": 145,
+      "validation_by_source": {
+        "original": 122,
+        "google_play": 22,
+        "apple_app_store": 1
+      },
+      "test": 155,
+      "test_by_source": {
+        "original": 129,
+        "google_play": 25,
+        "apple_app_store": 1
+      },
+      "total": 980
+    },
+    {
+      "step": "Confident",
+      "train": 1521,
+      "train_by_source": {
+        "original": 1222,
+        "google_play": 294,
+        "apple_app_store": 5
+      },
+      "validation": 315,
+      "validation_by_source": {
+        "original": 258,
+        "google_play": 55,
+        "apple_app_store": 2
+      },
+      "test": 324,
+      "test_by_source": {
+        "original": 251,
+        "google_play": 71,
+        "apple_app_store": 2
+      },
+      "total": 2160
+    },
+    {
+      "step": "Human-checked scored (non-X)",
+      "train": null,
+      "validation": null,
+      "test": 320,
+      "test_by_source": {
+        "original": 248,
+        "google_play": 70,
+        "apple_app_store": 2
+      },
+      "total": 320
+    }
+  ],
+  "coverage": {
+    "category_by_split": [
+      {
+        "category": "Recipes and cooking",
+        "train_eligible": 404,
+        "train_confident": 314,
+        "validation_eligible": 82,
+        "validation_confident": 62,
+        "test_eligible": 83,
+        "test_confident": 61,
+        "all_eligible": 569,
+        "all_confident": 437,
+        "share_of_eligible_pct": 18.1,
+        "share_of_confident_pct": 20.2
+      },
+      {
+        "category": "Lifestyle and recommendations",
+        "train_eligible": 548,
+        "train_confident": 340,
+        "validation_eligible": 120,
+        "validation_confident": 74,
+        "test_eligible": 110,
+        "test_confident": 65,
+        "all_eligible": 778,
+        "all_confident": 479,
+        "share_of_eligible_pct": 24.8,
+        "share_of_confident_pct": 22.2
+      },
+      {
+        "category": "TikTok account and login",
+        "train_eligible": 247,
+        "train_confident": 209,
+        "validation_eligible": 55,
+        "validation_confident": 48,
+        "test_eligible": 51,
+        "test_confident": 42,
+        "all_eligible": 353,
+        "all_confident": 299,
+        "share_of_eligible_pct": 11.2,
+        "share_of_confident_pct": 13.8
+      },
+      {
+        "category": "Content and creative ideas",
+        "train_eligible": 287,
+        "train_confident": 235,
+        "validation_eligible": 46,
+        "validation_confident": 33,
+        "test_eligible": 85,
+        "test_confident": 73,
+        "all_eligible": 418,
+        "all_confident": 341,
+        "share_of_eligible_pct": 13.3,
+        "share_of_confident_pct": 15.8
+      },
+      {
+        "category": "App use and community",
+        "train_eligible": 454,
+        "train_confident": 266,
+        "validation_eligible": 102,
+        "validation_confident": 65,
+        "test_eligible": 101,
+        "test_confident": 49,
+        "all_eligible": 657,
+        "all_confident": 380,
+        "share_of_eligible_pct": 20.9,
+        "share_of_confident_pct": 17.6
+      },
+      {
+        "category": "Photo and video editing",
+        "train_eligible": 52,
+        "train_confident": 49,
+        "validation_eligible": 14,
+        "validation_confident": 13,
+        "test_eligible": 17,
+        "test_confident": 14,
+        "all_eligible": 83,
+        "all_confident": 76,
+        "share_of_eligible_pct": 2.6,
+        "share_of_confident_pct": 3.5
+      },
+      {
+        "category": "Skin and face analysis",
+        "train_eligible": 161,
+        "train_confident": 65,
+        "validation_eligible": 33,
+        "validation_confident": 12,
+        "test_eligible": 24,
+        "test_confident": 12,
+        "all_eligible": 218,
+        "all_confident": 89,
+        "share_of_eligible_pct": 6.9,
+        "share_of_confident_pct": 4.1
+      },
+      {
+        "category": "Ads and promotion",
+        "train_eligible": 48,
+        "train_confident": 43,
+        "validation_eligible": 8,
+        "validation_confident": 8,
+        "test_eligible": 8,
+        "test_confident": 8,
+        "all_eligible": 64,
+        "all_confident": 59,
+        "share_of_eligible_pct": 2.0,
+        "share_of_confident_pct": 2.7
+      }
+    ],
+    "source_by_split": [
+      {
+        "source": "original",
+        "train_eligible": 1771,
+        "train_confident": 1222,
+        "validation_eligible": 380,
+        "validation_confident": 258,
+        "test_eligible": 380,
+        "test_confident": 251,
+        "all_eligible": 2531,
+        "all_confident": 1731,
+        "retained_pct": 68.4
+      },
+      {
+        "source": "google_play",
+        "train_eligible": 419,
+        "train_confident": 294,
+        "validation_eligible": 77,
+        "validation_confident": 55,
+        "test_eligible": 96,
+        "test_confident": 71,
+        "all_eligible": 592,
+        "all_confident": 420,
+        "retained_pct": 70.9
+      },
+      {
+        "source": "apple_app_store",
+        "train_eligible": 11,
+        "train_confident": 5,
+        "validation_eligible": 3,
+        "validation_confident": 2,
+        "test_eligible": 3,
+        "test_confident": 2,
+        "all_eligible": 17,
+        "all_confident": 9,
+        "retained_pct": 52.9
+      }
+    ],
+    "category_by_source": [
+      {
+        "category": "Recipes and cooking",
+        "original_eligible": 403,
+        "original_confident": 299,
+        "google_play_eligible": 166,
+        "google_play_confident": 138,
+        "apple_app_store_eligible": 0,
+        "apple_app_store_confident": 0
+      },
+      {
+        "category": "Lifestyle and recommendations",
+        "original_eligible": 714,
+        "original_confident": 442,
+        "google_play_eligible": 62,
+        "google_play_confident": 37,
+        "apple_app_store_eligible": 2,
+        "apple_app_store_confident": 0
+      },
+      {
+        "category": "TikTok account and login",
+        "original_eligible": 314,
+        "original_confident": 272,
+        "google_play_eligible": 36,
+        "google_play_confident": 24,
+        "apple_app_store_eligible": 3,
+        "apple_app_store_confident": 3
+      },
+      {
+        "category": "Content and creative ideas",
+        "original_eligible": 327,
+        "original_confident": 264,
+        "google_play_eligible": 88,
+        "google_play_confident": 75,
+        "apple_app_store_eligible": 3,
+        "apple_app_store_confident": 2
+      },
+      {
+        "category": "App use and community",
+        "original_eligible": 466,
+        "original_confident": 269,
+        "google_play_eligible": 183,
+        "google_play_confident": 107,
+        "apple_app_store_eligible": 8,
+        "apple_app_store_confident": 4
+      },
+      {
+        "category": "Photo and video editing",
+        "original_eligible": 69,
+        "original_confident": 62,
+        "google_play_eligible": 14,
+        "google_play_confident": 14,
+        "apple_app_store_eligible": 0,
+        "apple_app_store_confident": 0
+      },
+      {
+        "category": "Skin and face analysis",
+        "original_eligible": 187,
+        "original_confident": 77,
+        "google_play_eligible": 30,
+        "google_play_confident": 12,
+        "apple_app_store_eligible": 1,
+        "apple_app_store_confident": 0
+      },
+      {
+        "category": "Ads and promotion",
+        "original_eligible": 51,
+        "original_confident": 46,
+        "google_play_eligible": 13,
+        "google_play_confident": 13,
+        "apple_app_store_eligible": 0,
+        "apple_app_store_confident": 0
+      }
+    ]
+  },
+  "human_checked_coverage": {
+    "scored_non_X": 320,
+    "X": 4,
+    "scored_by_source": {
+      "original": 248,
+      "google_play": 70,
+      "apple_app_store": 2
+    },
+    "X_by_source_and_pseudo_category": [
+      {
+        "source": "original",
+        "pseudo_category": "App use and community"
+      },
+      {
+        "source": "original",
+        "pseudo_category": "Lifestyle and recommendations"
+      },
+      {
+        "source": "original",
+        "pseudo_category": "App use and community"
+      },
+      {
+        "source": "google_play",
+        "pseudo_category": "App use and community"
+      }
+    ]
+  },
+  "flag_rules": {
+    "definitions": {
+      "margin": "m = (d2 - d1) / max(d2, 1e-8) over the 8 merged-category distances (min over member topics); flag if m < 0.08 (all eligible texts)",
+      "skin_face_guard": "category 6 and content_clean does not contain /kulit|wajah|skin|face|scann?|skan|anal[iy]s|analisa|muka/i (substring, all eligible texts)",
+      "q99_distance": "refresh texts only: distance to nearest topic centroid > 99th percentile of original training distances within that topic",
+      "empty_lexical_projection": "refresh texts only: no term of the original training vectorizer (1,487 features) in the topical text",
+      "q95": "advisory only (stored, not used)",
+      "other_rules_in_code": [
+        "ID-version conflict across held-out splits -> excluded (0 groups)",
+        "inherited excluded group -> excluded (157 texts, all already failing the gate)",
+        "12-topic margin < 0.08 from prepare_lemon8_research (829 flags) superseded by the merged margin in finalize",
+        "training/benchmark loaders keep split in train/val/test, non-empty text, non-missing label, review_required False (no further filter)"
+      ]
+    },
+    "thresholds_q95_q99_by_topic": {
+      "0": {
+        "training_rows": 115,
+        "q95": 0.6237742223545206,
+        "q99": 0.6436784045584903
+      },
+      "1": {
+        "training_rows": 148,
+        "q95": 0.6486093603920966,
+        "q99": 0.6594674115384139
+      },
+      "2": {
+        "training_rows": 223,
+        "q95": 0.6527566351322288,
+        "q99": 0.6748975923345198
+      },
+      "3": {
+        "training_rows": 178,
+        "q95": 0.6404346949960459,
+        "q99": 0.6772925192437217
+      },
+      "4": {
+        "training_rows": 54,
+        "q95": 0.6042023991074179,
+        "q99": 0.6172419574887796
+      },
+      "5": {
+        "training_rows": 169,
+        "q95": 0.6716235072051784,
+        "q99": 0.6930903578140607
+      },
+      "6": {
+        "training_rows": 318,
+        "q95": 0.6915600653462404,
+        "q99": 0.7094202897375753
+      },
+      "7": {
+        "training_rows": 272,
+        "q95": 0.6814183371388364,
+        "q99": 0.7055679761080277
+      },
+      "8": {
+        "training_rows": 42,
+        "q95": 0.6010279274032269,
+        "q99": 0.6285259101324313
+      },
+      "9": {
+        "training_rows": 138,
+        "q95": 0.6605824928935469,
+        "q99": 0.6738558268103981
+      },
+      "10": {
+        "training_rows": 76,
+        "q95": 0.6322970000414659,
+        "q99": 0.6510542717231054
+      },
+      "11": {
+        "training_rows": 38,
+        "q95": 0.6563975711712564,
+        "q99": 0.672753292939151
+      }
+    },
+    "tables": {
+      "margin_lt_0.08": {
+        "total": 937,
+        "by_split": {
+          "test": 152,
+          "train": 648,
+          "validation": 137
+        },
+        "by_source": {
+          "apple_app_store": 8,
+          "google_play": 163,
+          "original": 766
+        },
+        "by_category": {
+          "Recipes and cooking": 132,
+          "Lifestyle and recommendations": 299,
+          "TikTok account and login": 54,
+          "Content and creative ideas": 77,
+          "App use and community": 277,
+          "Photo and video editing": 7,
+          "Skin and face analysis": 86,
+          "Ads and promotion": 5
+        },
+        "by_category_split": {
+          "Recipes and cooking": {
+            "test": 22,
+            "train": 90,
+            "validation": 20
+          },
+          "Lifestyle and recommendations": {
+            "test": 45,
+            "train": 208,
+            "validation": 46
+          },
+          "TikTok account and login": {
+            "test": 9,
+            "train": 38,
+            "validation": 7
+          },
+          "Content and creative ideas": {
+            "test": 12,
+            "train": 52,
+            "validation": 13
+          },
+          "App use and community": {
+            "test": 52,
+            "train": 188,
+            "validation": 37
+          },
+          "Photo and video editing": {
+            "test": 3,
+            "train": 3,
+            "validation": 1
+          },
+          "Skin and face analysis": {
+            "test": 9,
+            "train": 64,
+            "validation": 13
+          },
+          "Ads and promotion": {
+            "train": 5
+          }
+        }
+      },
+      "skin_face_guard": {
+        "total": 87,
+        "by_split": {
+          "test": 6,
+          "train": 68,
+          "validation": 13
+        },
+        "by_source": {
+          "apple_app_store": 1,
+          "google_play": 16,
+          "original": 70
+        },
+        "by_category": {
+          "Skin and face analysis": 87
+        },
+        "by_category_split": {
+          "Skin and face analysis": {
+            "test": 6,
+            "train": 68,
+            "validation": 13
+          }
+        }
+      },
+      "q99_distance_refresh_only": {
+        "total": 13,
+        "by_split": {
+          "test": 2,
+          "train": 8,
+          "validation": 3
+        },
+        "by_source": {
+          "apple_app_store": 1,
+          "google_play": 12
+        },
+        "by_category": {
+          "Recipes and cooking": 2,
+          "Lifestyle and recommendations": 3,
+          "Content and creative ideas": 1,
+          "App use and community": 5,
+          "Skin and face analysis": 2
+        },
+        "by_category_split": {
+          "Recipes and cooking": {
+            "train": 1,
+            "validation": 1
+          },
+          "Lifestyle and recommendations": {
+            "train": 3
+          },
+          "Content and creative ideas": {
+            "test": 1
+          },
+          "App use and community": {
+            "test": 1,
+            "train": 2,
+            "validation": 2
+          },
+          "Skin and face analysis": {
+            "train": 2
+          }
+        }
+      },
+      "empty_lexical_projection_refresh_only": {
+        "total": 0,
+        "by_split": {},
+        "by_source": {},
+        "by_category": {},
+        "by_category_split": {}
+      },
+      "any_rule": {
+        "total": 980,
+        "by_split": {
+          "test": 155,
+          "train": 680,
+          "validation": 145
+        },
+        "by_source": {
+          "apple_app_store": 8,
+          "google_play": 172,
+          "original": 800
+        },
+        "by_category": {
+          "Recipes and cooking": 132,
+          "Lifestyle and recommendations": 299,
+          "TikTok account and login": 54,
+          "Content and creative ideas": 77,
+          "App use and community": 277,
+          "Photo and video editing": 7,
+          "Skin and face analysis": 129,
+          "Ads and promotion": 5
+        },
+        "by_category_split": {
+          "Recipes and cooking": {
+            "test": 22,
+            "train": 90,
+            "validation": 20
+          },
+          "Lifestyle and recommendations": {
+            "test": 45,
+            "train": 208,
+            "validation": 46
+          },
+          "TikTok account and login": {
+            "test": 9,
+            "train": 38,
+            "validation": 7
+          },
+          "Content and creative ideas": {
+            "test": 12,
+            "train": 52,
+            "validation": 13
+          },
+          "App use and community": {
+            "test": 52,
+            "train": 188,
+            "validation": 37
+          },
+          "Photo and video editing": {
+            "test": 3,
+            "train": 3,
+            "validation": 1
+          },
+          "Skin and face analysis": {
+            "test": 12,
+            "train": 96,
+            "validation": 21
+          },
+          "Ads and promotion": {
+            "train": 5
+          }
+        }
+      }
+    },
+    "overlaps": {
+      "overall": {
+        "margin": 882,
+        "skin": 43,
+        "margin+skin": 42,
+        "margin+q99": 11,
+        "margin+skin+q99": 2
+      },
+      "by_source_group": {
+        "original": {
+          "margin": 730,
+          "margin+skin": 36,
+          "skin": 34
+        },
+        "refresh": {
+          "margin": 152,
+          "margin+q99": 11,
+          "skin": 9,
+          "margin+skin": 6,
+          "margin+skin+q99": 2
+        }
+      },
+      "by_split": {
+        "test": {
+          "margin": 147,
+          "skin": 3,
+          "margin+skin": 3,
+          "margin+q99": 2
+        },
+        "train": {
+          "margin": 606,
+          "margin+skin": 34,
+          "skin": 32,
+          "margin+q99": 6,
+          "margin+skin+q99": 2
+        },
+        "validation": {
+          "margin": 129,
+          "skin": 8,
+          "margin+skin": 5,
+          "margin+q99": 3
+        }
+      },
+      "by_category": {
+        "Recipes and cooking": {
+          "margin": 130,
+          "margin+q99": 2
+        },
+        "Lifestyle and recommendations": {
+          "margin": 296,
+          "margin+q99": 3
+        },
+        "TikTok account and login": {
+          "margin": 54
+        },
+        "Content and creative ideas": {
+          "margin": 76,
+          "margin+q99": 1
+        },
+        "App use and community": {
+          "margin": 272,
+          "margin+q99": 5
+        },
+        "Photo and video editing": {
+          "margin": 7
+        },
+        "Skin and face analysis": {
+          "skin": 43,
+          "margin+skin": 42,
+          "margin": 42,
+          "margin+skin+q99": 2
+        },
+        "Ads and promotion": {
+          "margin": 5
+        }
+      }
+    },
+    "category_split_table": [
+      {
+        "category": "Recipes and cooking",
+        "split": "train",
+        "eligible": 404,
+        "margin": 90,
+        "skin_guard": 0,
+        "q99_refresh": 1,
+        "empty_lexical_refresh": 0,
+        "any_rule": 90,
+        "confident": 314,
+        "flagged_pct": 22.3
+      },
+      {
+        "category": "Recipes and cooking",
+        "split": "validation",
+        "eligible": 82,
+        "margin": 20,
+        "skin_guard": 0,
+        "q99_refresh": 1,
+        "empty_lexical_refresh": 0,
+        "any_rule": 20,
+        "confident": 62,
+        "flagged_pct": 24.4
+      },
+      {
+        "category": "Recipes and cooking",
+        "split": "test",
+        "eligible": 83,
+        "margin": 22,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 22,
+        "confident": 61,
+        "flagged_pct": 26.5
+      },
+      {
+        "category": "Recipes and cooking",
+        "split": "all",
+        "eligible": 569,
+        "margin": 132,
+        "skin_guard": 0,
+        "q99_refresh": 2,
+        "empty_lexical_refresh": 0,
+        "any_rule": 132,
+        "confident": 437,
+        "flagged_pct": 23.2
+      },
+      {
+        "category": "Lifestyle and recommendations",
+        "split": "train",
+        "eligible": 548,
+        "margin": 208,
+        "skin_guard": 0,
+        "q99_refresh": 3,
+        "empty_lexical_refresh": 0,
+        "any_rule": 208,
+        "confident": 340,
+        "flagged_pct": 38.0
+      },
+      {
+        "category": "Lifestyle and recommendations",
+        "split": "validation",
+        "eligible": 120,
+        "margin": 46,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 46,
+        "confident": 74,
+        "flagged_pct": 38.3
+      },
+      {
+        "category": "Lifestyle and recommendations",
+        "split": "test",
+        "eligible": 110,
+        "margin": 45,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 45,
+        "confident": 65,
+        "flagged_pct": 40.9
+      },
+      {
+        "category": "Lifestyle and recommendations",
+        "split": "all",
+        "eligible": 778,
+        "margin": 299,
+        "skin_guard": 0,
+        "q99_refresh": 3,
+        "empty_lexical_refresh": 0,
+        "any_rule": 299,
+        "confident": 479,
+        "flagged_pct": 38.4
+      },
+      {
+        "category": "TikTok account and login",
+        "split": "train",
+        "eligible": 247,
+        "margin": 38,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 38,
+        "confident": 209,
+        "flagged_pct": 15.4
+      },
+      {
+        "category": "TikTok account and login",
+        "split": "validation",
+        "eligible": 55,
+        "margin": 7,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 7,
+        "confident": 48,
+        "flagged_pct": 12.7
+      },
+      {
+        "category": "TikTok account and login",
+        "split": "test",
+        "eligible": 51,
+        "margin": 9,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 9,
+        "confident": 42,
+        "flagged_pct": 17.6
+      },
+      {
+        "category": "TikTok account and login",
+        "split": "all",
+        "eligible": 353,
+        "margin": 54,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 54,
+        "confident": 299,
+        "flagged_pct": 15.3
+      },
+      {
+        "category": "Content and creative ideas",
+        "split": "train",
+        "eligible": 287,
+        "margin": 52,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 52,
+        "confident": 235,
+        "flagged_pct": 18.1
+      },
+      {
+        "category": "Content and creative ideas",
+        "split": "validation",
+        "eligible": 46,
+        "margin": 13,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 13,
+        "confident": 33,
+        "flagged_pct": 28.3
+      },
+      {
+        "category": "Content and creative ideas",
+        "split": "test",
+        "eligible": 85,
+        "margin": 12,
+        "skin_guard": 0,
+        "q99_refresh": 1,
+        "empty_lexical_refresh": 0,
+        "any_rule": 12,
+        "confident": 73,
+        "flagged_pct": 14.1
+      },
+      {
+        "category": "Content and creative ideas",
+        "split": "all",
+        "eligible": 418,
+        "margin": 77,
+        "skin_guard": 0,
+        "q99_refresh": 1,
+        "empty_lexical_refresh": 0,
+        "any_rule": 77,
+        "confident": 341,
+        "flagged_pct": 18.4
+      },
+      {
+        "category": "App use and community",
+        "split": "train",
+        "eligible": 454,
+        "margin": 188,
+        "skin_guard": 0,
+        "q99_refresh": 2,
+        "empty_lexical_refresh": 0,
+        "any_rule": 188,
+        "confident": 266,
+        "flagged_pct": 41.4
+      },
+      {
+        "category": "App use and community",
+        "split": "validation",
+        "eligible": 102,
+        "margin": 37,
+        "skin_guard": 0,
+        "q99_refresh": 2,
+        "empty_lexical_refresh": 0,
+        "any_rule": 37,
+        "confident": 65,
+        "flagged_pct": 36.3
+      },
+      {
+        "category": "App use and community",
+        "split": "test",
+        "eligible": 101,
+        "margin": 52,
+        "skin_guard": 0,
+        "q99_refresh": 1,
+        "empty_lexical_refresh": 0,
+        "any_rule": 52,
+        "confident": 49,
+        "flagged_pct": 51.5
+      },
+      {
+        "category": "App use and community",
+        "split": "all",
+        "eligible": 657,
+        "margin": 277,
+        "skin_guard": 0,
+        "q99_refresh": 5,
+        "empty_lexical_refresh": 0,
+        "any_rule": 277,
+        "confident": 380,
+        "flagged_pct": 42.2
+      },
+      {
+        "category": "Photo and video editing",
+        "split": "train",
+        "eligible": 52,
+        "margin": 3,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 3,
+        "confident": 49,
+        "flagged_pct": 5.8
+      },
+      {
+        "category": "Photo and video editing",
+        "split": "validation",
+        "eligible": 14,
+        "margin": 1,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 1,
+        "confident": 13,
+        "flagged_pct": 7.1
+      },
+      {
+        "category": "Photo and video editing",
+        "split": "test",
+        "eligible": 17,
+        "margin": 3,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 3,
+        "confident": 14,
+        "flagged_pct": 17.6
+      },
+      {
+        "category": "Photo and video editing",
+        "split": "all",
+        "eligible": 83,
+        "margin": 7,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 7,
+        "confident": 76,
+        "flagged_pct": 8.4
+      },
+      {
+        "category": "Skin and face analysis",
+        "split": "train",
+        "eligible": 161,
+        "margin": 64,
+        "skin_guard": 68,
+        "q99_refresh": 2,
+        "empty_lexical_refresh": 0,
+        "any_rule": 96,
+        "confident": 65,
+        "flagged_pct": 59.6
+      },
+      {
+        "category": "Skin and face analysis",
+        "split": "validation",
+        "eligible": 33,
+        "margin": 13,
+        "skin_guard": 13,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 21,
+        "confident": 12,
+        "flagged_pct": 63.6
+      },
+      {
+        "category": "Skin and face analysis",
+        "split": "test",
+        "eligible": 24,
+        "margin": 9,
+        "skin_guard": 6,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 12,
+        "confident": 12,
+        "flagged_pct": 50.0
+      },
+      {
+        "category": "Skin and face analysis",
+        "split": "all",
+        "eligible": 218,
+        "margin": 86,
+        "skin_guard": 87,
+        "q99_refresh": 2,
+        "empty_lexical_refresh": 0,
+        "any_rule": 129,
+        "confident": 89,
+        "flagged_pct": 59.2
+      },
+      {
+        "category": "Ads and promotion",
+        "split": "train",
+        "eligible": 48,
+        "margin": 5,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 5,
+        "confident": 43,
+        "flagged_pct": 10.4
+      },
+      {
+        "category": "Ads and promotion",
+        "split": "validation",
+        "eligible": 8,
+        "margin": 0,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 0,
+        "confident": 8,
+        "flagged_pct": 0.0
+      },
+      {
+        "category": "Ads and promotion",
+        "split": "test",
+        "eligible": 8,
+        "margin": 0,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 0,
+        "confident": 8,
+        "flagged_pct": 0.0
+      },
+      {
+        "category": "Ads and promotion",
+        "split": "all",
+        "eligible": 64,
+        "margin": 5,
+        "skin_guard": 0,
+        "q99_refresh": 0,
+        "empty_lexical_refresh": 0,
+        "any_rule": 5,
+        "confident": 59,
+        "flagged_pct": 7.8
+      },
+      {
+        "category": "Total",
+        "split": "train",
+        "eligible": 2201,
+        "margin": 648,
+        "skin_guard": 68,
+        "q99_refresh": 8,
+        "empty_lexical_refresh": 0,
+        "any_rule": 680,
+        "confident": 1521,
+        "flagged_pct": 30.9
+      },
+      {
+        "category": "Total",
+        "split": "validation",
+        "eligible": 460,
+        "margin": 137,
+        "skin_guard": 13,
+        "q99_refresh": 3,
+        "empty_lexical_refresh": 0,
+        "any_rule": 145,
+        "confident": 315,
+        "flagged_pct": 31.5
+      },
+      {
+        "category": "Total",
+        "split": "test",
+        "eligible": 479,
+        "margin": 152,
+        "skin_guard": 6,
+        "q99_refresh": 2,
+        "empty_lexical_refresh": 0,
+        "any_rule": 155,
+        "confident": 324,
+        "flagged_pct": 32.4
+      },
+      {
+        "category": "Total",
+        "split": "all",
+        "eligible": 3140,
+        "margin": 937,
+        "skin_guard": 87,
+        "q99_refresh": 13,
+        "empty_lexical_refresh": 0,
+        "any_rule": 980,
+        "confident": 2160,
+        "flagged_pct": 31.2
+      }
+    ],
+    "counterfactual": {
+      "q99_if_applied_to_original_texts": {
+        "total": 32,
+        "by_split": {
+          "test": 4,
+          "train": 24,
+          "validation": 4
+        },
+        "additional_beyond_applied_rules": 0,
+        "additional_by_split": {},
+        "additional_by_category": {}
+      },
+      "empty_lexical_if_applied_to_original_texts": {
+        "total": 0,
+        "by_split": {}
+      },
+      "q95_advisory_refresh": {
+        "total": 38,
+        "by_split": {
+          "test": 7,
+          "train": 24,
+          "validation": 7
+        },
+        "note": "stored as distance_outlier_q95; not used for exclusion"
+      },
+      "superseded_topic_level_margin": {
+        "rule": "prepare_lemon8_research.discover_topics: 12-topic margin < 0.08 (overwritten by finalize with the merged 8-category margin)",
+        "original_texts_flagged": 829,
+        "clustering_info_needs_review": 829
+      }
+    },
+    "margin_threshold_sensitivity": [
+      {
+        "margin_threshold": 0.0,
+        "confident_total": 3042,
+        "confident_train": 2127,
+        "confident_validation": 444,
+        "confident_test": 471,
+        "confident_by_category": {
+          "Recipes and cooking": 567,
+          "Lifestyle and recommendations": 775,
+          "TikTok account and login": 353,
+          "Content and creative ideas": 417,
+          "App use and community": 652,
+          "Photo and video editing": 83,
+          "Skin and face analysis": 131,
+          "Ads and promotion": 64
+        }
+      },
+      {
+        "margin_threshold": 0.02,
+        "confident_total": 2882,
+        "confident_train": 2032,
+        "confident_validation": 409,
+        "confident_test": 441,
+        "confident_by_category": {
+          "Recipes and cooking": 540,
+          "Lifestyle and recommendations": 725,
+          "TikTok account and login": 342,
+          "Content and creative ideas": 399,
+          "App use and community": 607,
+          "Photo and video editing": 81,
+          "Skin and face analysis": 127,
+          "Ads and promotion": 61
+        }
+      },
+      {
+        "margin_threshold": 0.04,
+        "confident_total": 2671,
+        "confident_train": 1892,
+        "confident_validation": 379,
+        "confident_test": 400,
+        "confident_by_category": {
+          "Recipes and cooking": 504,
+          "Lifestyle and recommendations": 638,
+          "TikTok account and login": 330,
+          "Content and creative ideas": 382,
+          "App use and community": 555,
+          "Photo and video editing": 80,
+          "Skin and face analysis": 121,
+          "Ads and promotion": 61
+        }
+      },
+      {
+        "margin_threshold": 0.06,
+        "confident_total": 2436,
+        "confident_train": 1721,
+        "confident_validation": 358,
+        "confident_test": 357,
+        "confident_by_category": {
+          "Recipes and cooking": 469,
+          "Lifestyle and recommendations": 560,
+          "TikTok account and login": 318,
+          "Content and creative ideas": 362,
+          "App use and community": 488,
+          "Photo and video editing": 77,
+          "Skin and face analysis": 102,
+          "Ads and promotion": 60
+        }
+      },
+      {
+        "margin_threshold": 0.08,
+        "confident_total": 2160,
+        "confident_train": 1521,
+        "confident_validation": 315,
+        "confident_test": 324,
+        "confident_by_category": {
+          "Recipes and cooking": 437,
+          "Lifestyle and recommendations": 479,
+          "TikTok account and login": 299,
+          "Content and creative ideas": 341,
+          "App use and community": 380,
+          "Photo and video editing": 76,
+          "Skin and face analysis": 89,
+          "Ads and promotion": 59
+        }
+      },
+      {
+        "margin_threshold": 0.1,
+        "confident_total": 1816,
+        "confident_train": 1282,
+        "confident_validation": 260,
+        "confident_test": 274,
+        "confident_by_category": {
+          "Recipes and cooking": 396,
+          "Lifestyle and recommendations": 401,
+          "TikTok account and login": 287,
+          "Content and creative ideas": 316,
+          "App use and community": 206,
+          "Photo and video editing": 75,
+          "Skin and face analysis": 77,
+          "Ads and promotion": 58
+        }
+      },
+      {
+        "margin_threshold": 0.12,
+        "confident_total": 1497,
+        "confident_train": 1061,
+        "confident_validation": 207,
+        "confident_test": 229,
+        "confident_by_category": {
+          "Recipes and cooking": 362,
+          "Lifestyle and recommendations": 331,
+          "TikTok account and login": 274,
+          "Content and creative ideas": 290,
+          "App use and community": 54,
+          "Photo and video editing": 70,
+          "Skin and face analysis": 60,
+          "Ads and promotion": 56
+        }
+      },
+      {
+        "margin_threshold": 0.16,
+        "confident_total": 1121,
+        "confident_train": 798,
+        "confident_validation": 156,
+        "confident_test": 167,
+        "confident_by_category": {
+          "Recipes and cooking": 284,
+          "Lifestyle and recommendations": 192,
+          "TikTok account and login": 244,
+          "Content and creative ideas": 241,
+          "App use and community": 0,
+          "Photo and video editing": 66,
+          "Skin and face analysis": 41,
+          "Ads and promotion": 53
+        }
+      }
+    ],
+    "skin_guard_match_audit": {
+      "skin_texts_passing_guard": 131,
+      "confident_passing_guard": 89,
+      "matched_alternative_counts": {
+        "kulit": 123,
+        "wajah": 64,
+        "skin": 15,
+        "analis": 11,
+        "muka": 4,
+        "scan": 3,
+        "skan": 1,
+        "face": 1
+      },
+      "passing_only_through_word_internal_substrings": 1,
+      "confident_passing_only_through_word_internal_substrings": 0,
+      "examples_word_internal_only": [
+        "[review text removed; row_id 6193cb6d46fd2ff4c5d0]"
+      ]
+    },
+    "low_margin_nearest_vs_second_category": [
+      {
+        "nearest": "Lifestyle and recommendations",
+        "second": "App use and community",
+        "n": 191
+      },
+      {
+        "nearest": "App use and community",
+        "second": "Lifestyle and recommendations",
+        "n": 156
+      },
+      {
+        "nearest": "Lifestyle and recommendations",
+        "second": "Recipes and cooking",
+        "n": 76
+      },
+      {
+        "nearest": "Content and creative ideas",
+        "second": "App use and community",
+        "n": 63
+      },
+      {
+        "nearest": "Recipes and cooking",
+        "second": "App use and community",
+        "n": 61
+      },
+      {
+        "nearest": "Recipes and cooking",
+        "second": "Lifestyle and recommendations",
+        "n": 60
+      },
+      {
+        "nearest": "Skin and face analysis",
+        "second": "App use and community",
+        "n": 53
+      },
+      {
+        "nearest": "TikTok account and login",
+        "second": "App use and community",
+        "n": 47
+      },
+      {
+        "nearest": "App use and community",
+        "second": "Skin and face analysis",
+        "n": 41
+      },
+      {
+        "nearest": "App use and community",
+        "second": "TikTok account and login",
+        "n": 30
+      },
+      {
+        "nearest": "App use and community",
+        "second": "Recipes and cooking",
+        "n": 28
+      },
+      {
+        "nearest": "Skin and face analysis",
+        "second": "Lifestyle and recommendations",
+        "n": 26
+      },
+      {
+        "nearest": "Lifestyle and recommendations",
+        "second": "Skin and face analysis",
+        "n": 21
+      },
+      {
+        "nearest": "App use and community",
+        "second": "Content and creative ideas",
+        "n": 11
+      },
+      {
+        "nearest": "App use and community",
+        "second": "Photo and video editing",
+        "n": 11
+      },
+      {
+        "nearest": "Lifestyle and recommendations",
+        "second": "Content and creative ideas",
+        "n": 8
+      },
+      {
+        "nearest": "Content and creative ideas",
+        "second": "Lifestyle and recommendations",
+        "n": 7
+      },
+      {
+        "nearest": "Recipes and cooking",
+        "second": "Content and creative ideas",
+        "n": 7
+      },
+      {
+        "nearest": "Photo and video editing",
+        "second": "App use and community",
+        "n": 5
+      },
+      {
+        "nearest": "Skin and face analysis",
+        "second": "TikTok account and login",
+        "n": 5
+      },
+      {
+        "nearest": "Ads and promotion",
+        "second": "App use and community",
+        "n": 4
+      },
+      {
+        "nearest": "Content and creative ideas",
+        "second": "Recipes and cooking",
+        "n": 4
+      },
+      {
+        "nearest": "Recipes and cooking",
+        "second": "Skin and face analysis",
+        "n": 3
+      },
+      {
+        "nearest": "TikTok account and login",
+        "second": "Skin and face analysis",
+        "n": 3
+      },
+      {
+        "nearest": "Content and creative ideas",
+        "second": "TikTok account and login",
+        "n": 2
+      },
+      {
+        "nearest": "Lifestyle and recommendations",
+        "second": "Ads and promotion",
+        "n": 2
+      },
+      {
+        "nearest": "Skin and face analysis",
+        "second": "Recipes and cooking",
+        "n": 2
+      },
+      {
+        "nearest": "TikTok account and login",
+        "second": "Lifestyle and recommendations",
+        "n": 2
+      },
+      {
+        "nearest": "TikTok account and login",
+        "second": "Recipes and cooking",
+        "n": 2
+      },
+      {
+        "nearest": "Ads and promotion",
+        "second": "Lifestyle and recommendations",
+        "n": 1
+      },
+      {
+        "nearest": "Content and creative ideas",
+        "second": "Skin and face analysis",
+        "n": 1
+      },
+      {
+        "nearest": "Lifestyle and recommendations",
+        "second": "Photo and video editing",
+        "n": 1
+      },
+      {
+        "nearest": "Photo and video editing",
+        "second": "Content and creative ideas",
+        "n": 1
+      },
+      {
+        "nearest": "Photo and video editing",
+        "second": "Lifestyle and recommendations",
+        "n": 1
+      },
+      {
+        "nearest": "Recipes and cooking",
+        "second": "TikTok account and login",
+        "n": 1
+      }
+    ],
+    "examples_training": {
+      "Recipes and cooking": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id b2799fe551e14cdbc549]",
+            "margin": 0.0006,
+            "second": "App use and community"
+          },
+          {
+            "text": "[review text removed; row_id 0d8ffa2cffd2a9c4769f]",
+            "margin": 0.0031,
+            "second": "App use and community"
+          }
+        ],
+        "skin_guard": [],
+        "confident_highest_margin": [
+          "[review text removed; row_id 156fa565d542ae214959]"
+        ]
+      },
+      "Lifestyle and recommendations": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id e78445b785eb05d78d8c]",
+            "margin": 0.0006,
+            "second": "Recipes and cooking"
+          },
+          {
+            "text": "[review text removed; row_id eade51e858674b1ae825]",
+            "margin": 0.0042,
+            "second": "App use and community"
+          }
+        ],
+        "skin_guard": [],
+        "confident_highest_margin": [
+          "[review text removed; row_id 7671651b03550c228a50]"
+        ]
+      },
+      "TikTok account and login": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id 0814530fb5937b635fba]",
+            "margin": 0.0008,
+            "second": "App use and community"
+          },
+          {
+            "text": "[review text removed; row_id c1fa18e656ccdbb48c4e]",
+            "margin": 0.0012,
+            "second": "App use and community"
+          }
+        ],
+        "skin_guard": [],
+        "confident_highest_margin": [
+          "[review text removed; row_id ec51984f08ad642bc430]"
+        ]
+      },
+      "Content and creative ideas": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id 5ab102c5e91f3a9f1135]",
+            "margin": 0.0024,
+            "second": "Lifestyle and recommendations"
+          },
+          {
+            "text": "[review text removed; row_id c70ea8df9e969329cd8f]",
+            "margin": 0.0039,
+            "second": "App use and community"
+          }
+        ],
+        "skin_guard": [],
+        "confident_highest_margin": [
+          "[review text removed; row_id 365e07f53156b683ed23]"
+        ]
+      },
+      "App use and community": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id af7f7bd614a994df1d0d]",
+            "margin": 0.0021,
+            "second": "Lifestyle and recommendations"
+          },
+          {
+            "text": "[review text removed; row_id 0eb700eaf53051a08aa2]",
+            "margin": 0.0051,
+            "second": "TikTok account and login"
+          }
+        ],
+        "skin_guard": [],
+        "confident_highest_margin": [
+          "[review text removed; row_id 3279f1871ecda1e76876]"
+        ]
+      },
+      "Photo and video editing": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id 7e64b895c58e9031ab9c]",
+            "margin": 0.0159,
+            "second": "Content and creative ideas"
+          },
+          {
+            "text": "[review text removed; row_id d293a1b4acb5dafe00dc]",
+            "margin": 0.0484,
+            "second": "App use and community"
+          }
+        ],
+        "skin_guard": [],
+        "confident_highest_margin": [
+          "[review text removed; row_id e148539fcf1f03038d8a]"
+        ]
+      },
+      "Skin and face analysis": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id 2aeaae336bff69daf509]",
+            "margin": 0.0182,
+            "second": "Recipes and cooking"
+          },
+          {
+            "text": "[review text removed; row_id 8bb06e400014633d1c1a]",
+            "margin": 0.0265,
+            "second": "Lifestyle and recommendations"
+          }
+        ],
+        "skin_guard": [
+          "[review text removed; row_id d3c1c4149dae2833080f]",
+          "[review text removed; row_id fb664aad2957235b874a]",
+          "[review text removed; row_id 5ceb892878c45b084bf7]"
+        ],
+        "confident_highest_margin": [
+          "[review text removed; row_id 170ca2a6fb373696b427]"
+        ]
+      },
+      "Ads and promotion": {
+        "margin_only": [
+          {
+            "text": "[review text removed; row_id 1300ec1e1b1704a0dc4b]",
+            "margin": 0.0186,
+            "second": "App use and community"
+          },
+          {
+            "text": "[review text removed; row_id 99f9143b1bf4e753e8de]",
+            "margin": 0.0192,
+            "second": "Lifestyle and recommendations"
+          }
+        ],
+        "skin_guard": [],
+        "confident_highest_margin": [
+          "[review text removed; row_id 3d6c72c831d478accd76]"
+        ]
+      }
+    },
+    "q99_flagged_texts": [
+      {
+        "split": "test",
+        "store": "google_play",
+        "category": "Content and creative ideas",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id e44e3ba6ac94fe4ff88b]"
+      },
+      {
+        "split": "test",
+        "store": "google_play",
+        "category": "App use and community",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id 9208bb532cbabf948e6c]"
+      },
+      {
+        "split": "train",
+        "store": "google_play",
+        "category": "Recipes and cooking",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id 7b783f4f1b2b284b1f96]"
+      },
+      {
+        "split": "train",
+        "store": "google_play",
+        "category": "Lifestyle and recommendations",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id a16167d9de79874f4e73]"
+      },
+      {
+        "split": "train",
+        "store": "google_play",
+        "category": "Lifestyle and recommendations",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id f4d293bc983dfe007152]"
+      },
+      {
+        "split": "train",
+        "store": "google_play",
+        "category": "Lifestyle and recommendations",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id f3145865a0569756f42c]"
+      },
+      {
+        "split": "train",
+        "store": "google_play",
+        "category": "App use and community",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id 799daeff438a5356ead3]"
+      },
+      {
+        "split": "train",
+        "store": "google_play",
+        "category": "App use and community",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id fffd563bd7b1bed95802]"
+      },
+      {
+        "split": "train",
+        "store": "google_play",
+        "category": "Skin and face analysis",
+        "rules": "margin+skin+q99",
+        "text": "[review text removed; row_id c933baee699f5d8ef313]"
+      },
+      {
+        "split": "train",
+        "store": "apple_app_store",
+        "category": "Skin and face analysis",
+        "rules": "margin+skin+q99",
+        "text": "[review text removed; row_id f25ea3d20d6e1b57f2bb]"
+      },
+      {
+        "split": "validation",
+        "store": "google_play",
+        "category": "Recipes and cooking",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id 3f38fa60e183148679ae]"
+      },
+      {
+        "split": "validation",
+        "store": "google_play",
+        "category": "App use and community",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id d71f57fd24cbab3c4b3f]"
+      },
+      {
+        "split": "validation",
+        "store": "google_play",
+        "category": "App use and community",
+        "rules": "margin+q99",
+        "text": "[review text removed; row_id a54d621e4f2d97a08d58]"
+      }
+    ]
+  },
+  "groups": {
+    "group_keys_all_17690_texts": 16721,
+    "group_keys_original_14326": 13519,
+    "group_keys_new_3364": 3312,
+    "new_texts_sharing_key_with_original_group": {
+      "texts": 157,
+      "pass_service_gate_on_their_own": 0,
+      "matched_original_group_splits": {
+        "excluded": 157
+      },
+      "matched_original_groups_with_an_eligible_member": 0,
+      "distinct_original_groups_matched": 110,
+      "by_store": {
+        "google_play": 157
+      },
+      "stored_split_inheritance": {
+        "inherited_existing_excluded_group": 157
+      },
+      "final_split": {
+        "excluded": 157
+      },
+      "examples": [
+        {
+          "new_text": "[review text removed; row_id f295b1cfa4b627dcc16c]",
+          "original_text_in_group": "[review text removed; row_id 890b76e97bfbcee22db0]"
+        },
+        {
+          "new_text": "[review text removed; row_id 454d6f6968cb2953e3e6]",
+          "original_text_in_group": "[review text removed; row_id 770e607624d689265ca6]"
+        },
+        {
+          "new_text": "[review text removed; row_id 7d23133d27c26e96279d]",
+          "original_text_in_group": "[review text removed; row_id f7524dd8833f427c757a]"
+        },
+        {
+          "new_text": "[review text removed; row_id bd8431bdc894f6396f4d]",
+          "original_text_in_group": "[review text removed; row_id ce9eeee738e544e73b55]"
+        }
+      ]
+    },
+    "original_eligible_texts": 2531,
+    "original_eligible_groups": 2530,
+    "joined_original_eligible_pair": [
+      {
+        "split": "validation",
+        "text": "[review text removed; row_id 594883019779b76fcd9d]",
+        "category": "App use and community",
+        "margin": 0.1168,
+        "confident": true,
+        "occurrences_in_export": 1
+      },
+      {
+        "split": "validation",
+        "text": "[review text removed; row_id 0366139dbb2a50220d54]",
+        "category": "App use and community",
+        "margin": 0.1168,
+        "confident": true,
+        "occurrences_in_export": 5
+      }
+    ],
+    "original_groups_mixing_eligible_and_general_texts": 0,
+    "new_eligible_texts": 609,
+    "new_eligible_groups": 609,
+    "new_eligible_groups_with_2plus_texts": 0,
+    "eligible_groups_total": 3139,
+    "eligible_groups_by_split": {
+      "train": 2201,
+      "validation": 459,
+      "test": 479
+    },
+    "eligible_groups_with_2plus_texts": 1,
+    "groups_spanning_two_partitions": 0,
+    "modeling_rows": 2160,
+    "modeling_groups": 2159,
+    "modeling_groups_with_2plus_rows": 1,
+    "modeling_groups_with_2plus_rows_by_split": {
+      "validation": 1
+    },
+    "test_rows": 324,
+    "test_groups": 324,
+    "modeling_multi_row_groups": [
+      {
+        "split": "validation",
+        "texts": [
+          "[review text removed; row_id 594883019779b76fcd9d]",
+          "[review text removed; row_id 0366139dbb2a50220d54]"
+        ]
+      }
+    ],
+    "hash_split_new_groups": {
+      "texts": {
+        "train": 430,
+        "validation": 80,
+        "test": 99
+      },
+      "groups": {
+        "train": 430,
+        "validation": 80,
+        "test": 99
+      },
+      "all_new_texts_hash_assigned_before_gate": 3207,
+      "rule": "value = int(sha256('lemon8-new-groups-v1|' + min review identity in group)[:16], 16) / 2**64; train < 0.70 <= validation < 0.85 <= test"
+    },
+    "modeling_texts_with_2plus_occurrences": {
+      "total": 236,
+      "by_split": {
+        "test": 29,
+        "train": 167,
+        "validation": 40
+      },
+      "test_by_source": {
+        "original": 29
+      },
+      "max_occurrences": 5,
+      "refresh_texts_with_2plus_review_ids": 1,
+      "note": "occurrences = export rows plus refresh snapshots of the same casefolded text; one modeling row per text"
+    }
+  },
+  "service_gate": {
+    "conditions": "2+ alphabetic words AND 2+ topical tokens AND a whole-word, case-insensitive vocabulary match",
+    "general_texts": 14550,
+    "general_fail_words": 964,
+    "general_fail_topical": 6096,
+    "general_fail_vocabulary": 14454,
+    "general_excluded_only_by_vocabulary": 8454,
+    "general_with_vocabulary_term_but_too_short": 96,
+    "pass_by_source": {
+      "original": 2531,
+      "google_play": 592,
+      "apple_app_store": 17
+    },
+    "texts_by_source": {
+      "original": 14326,
+      "google_play": 3309,
+      "apple_app_store": 55
+    }
+  },
+  "vocabulary": {
+    "alternatives_in_regex": 73,
+    "unique_terms": 72,
+    "duplicated_terms": {
+      "internet": 2
+    },
+    "terms": [
+      "login",
+      "log ?in",
+      "akun",
+      "account",
+      "masuk",
+      "posting",
+      "post",
+      "upload",
+      "unggah",
+      "internet",
+      "lemot",
+      "lambat",
+      "error",
+      "eror",
+      "bug",
+      "iklan",
+      "ads",
+      "scan",
+      "scanning",
+      "deteksi",
+      "analisis",
+      "kulit",
+      "skin",
+      "skincare",
+      "wajah",
+      "face",
+      "makeup",
+      "fashion",
+      "outfit",
+      "resep",
+      "masak",
+      "konten",
+      "content",
+      "video",
+      "foto",
+      "edit",
+      "template",
+      "komunitas",
+      "community",
+      "follow",
+      "komentar",
+      "comment",
+      "challenge",
+      "hadiah",
+      "reward",
+      "privasi",
+      "privacy",
+      "data",
+      "buka",
+      "dibuka",
+      "loading",
+      "crash",
+      "install",
+      "kuota",
+      "jaringan",
+      "server",
+      "notifikasi",
+      "notif",
+      "tampilan",
+      "desain",
+      "menu",
+      "digunakan",
+      "pemakaian",
+      "tutorial",
+      "kesehatan",
+      "olahraga",
+      "food",
+      "makanan",
+      "kreator",
+      "kreatif",
+      "creator",
+      "rekomendasi"
+    ],
+    "terms_matching_no_text": [
+      "scanning",
+      "community",
+      "privacy",
+      "crash",
+      "server"
+    ],
+    "terms_matching_no_eligible_text": [
+      "scanning",
+      "community",
+      "privacy",
+      "crash",
+      "server"
+    ],
+    "top_terms_by_eligible_texts": [
+      {
+        "term": "konten",
+        "all_texts": 411,
+        "eligible": 389,
+        "eligible_train": 274,
+        "eligible_validation": 47,
+        "eligible_test": 68
+      },
+      {
+        "term": "resep",
+        "all_texts": 395,
+        "eligible": 387,
+        "eligible_train": 267,
+        "eligible_validation": 63,
+        "eligible_test": 57
+      },
+      {
+        "term": "skincare",
+        "all_texts": 266,
+        "eligible": 266,
+        "eligible_train": 187,
+        "eligible_validation": 45,
+        "eligible_test": 34
+      },
+      {
+        "term": "akun",
+        "all_texts": 265,
+        "eligible": 264,
+        "eligible_train": 186,
+        "eligible_validation": 44,
+        "eligible_test": 34
+      },
+      {
+        "term": "masak",
+        "all_texts": 232,
+        "eligible": 229,
+        "eligible_train": 169,
+        "eligible_validation": 34,
+        "eligible_test": 26
+      },
+      {
+        "term": "fashion",
+        "all_texts": 215,
+        "eligible": 215,
+        "eligible_train": 144,
+        "eligible_validation": 35,
+        "eligible_test": 36
+      },
+      {
+        "term": "makanan",
+        "all_texts": 162,
+        "eligible": 162,
+        "eligible_train": 113,
+        "eligible_validation": 21,
+        "eligible_test": 28
+      },
+      {
+        "term": "rekomendasi",
+        "all_texts": 181,
+        "eligible": 161,
+        "eligible_train": 118,
+        "eligible_validation": 26,
+        "eligible_test": 17
+      },
+      {
+        "term": "kesehatan",
+        "all_texts": 155,
+        "eligible": 154,
+        "eligible_train": 109,
+        "eligible_validation": 25,
+        "eligible_test": 20
+      },
+      {
+        "term": "log ?in",
+        "all_texts": 150,
+        "eligible": 150,
+        "eligible_train": 108,
+        "eligible_validation": 18,
+        "eligible_test": 24
+      },
+      {
+        "term": "masuk",
+        "all_texts": 136,
+        "eligible": 134,
+        "eligible_train": 98,
+        "eligible_validation": 20,
+        "eligible_test": 16
+      },
+      {
+        "term": "login",
+        "all_texts": 132,
+        "eligible": 132,
+        "eligible_train": 94,
+        "eligible_validation": 16,
+        "eligible_test": 22
+      },
+      {
+        "term": "buka",
+        "all_texts": 134,
+        "eligible": 132,
+        "eligible_train": 98,
+        "eligible_validation": 22,
+        "eligible_test": 12
+      },
+      {
+        "term": "video",
+        "all_texts": 128,
+        "eligible": 127,
+        "eligible_train": 87,
+        "eligible_validation": 25,
+        "eligible_test": 15
+      },
+      {
+        "term": "kulit",
+        "all_texts": 124,
+        "eligible": 124,
+        "eligible_train": 93,
+        "eligible_validation": 17,
+        "eligible_test": 14
+      }
+    ],
+    "per_term_counts": [
+      {
+        "term": "konten",
+        "all_texts": 411,
+        "eligible": 389,
+        "eligible_train": 274,
+        "eligible_validation": 47,
+        "eligible_test": 68
+      },
+      {
+        "term": "resep",
+        "all_texts": 395,
+        "eligible": 387,
+        "eligible_train": 267,
+        "eligible_validation": 63,
+        "eligible_test": 57
+      },
+      {
+        "term": "skincare",
+        "all_texts": 266,
+        "eligible": 266,
+        "eligible_train": 187,
+        "eligible_validation": 45,
+        "eligible_test": 34
+      },
+      {
+        "term": "akun",
+        "all_texts": 265,
+        "eligible": 264,
+        "eligible_train": 186,
+        "eligible_validation": 44,
+        "eligible_test": 34
+      },
+      {
+        "term": "masak",
+        "all_texts": 232,
+        "eligible": 229,
+        "eligible_train": 169,
+        "eligible_validation": 34,
+        "eligible_test": 26
+      },
+      {
+        "term": "fashion",
+        "all_texts": 215,
+        "eligible": 215,
+        "eligible_train": 144,
+        "eligible_validation": 35,
+        "eligible_test": 36
+      },
+      {
+        "term": "makanan",
+        "all_texts": 162,
+        "eligible": 162,
+        "eligible_train": 113,
+        "eligible_validation": 21,
+        "eligible_test": 28
+      },
+      {
+        "term": "rekomendasi",
+        "all_texts": 181,
+        "eligible": 161,
+        "eligible_train": 118,
+        "eligible_validation": 26,
+        "eligible_test": 17
+      },
+      {
+        "term": "kesehatan",
+        "all_texts": 155,
+        "eligible": 154,
+        "eligible_train": 109,
+        "eligible_validation": 25,
+        "eligible_test": 20
+      },
+      {
+        "term": "log ?in",
+        "all_texts": 150,
+        "eligible": 150,
+        "eligible_train": 108,
+        "eligible_validation": 18,
+        "eligible_test": 24
+      },
+      {
+        "term": "masuk",
+        "all_texts": 136,
+        "eligible": 134,
+        "eligible_train": 98,
+        "eligible_validation": 20,
+        "eligible_test": 16
+      },
+      {
+        "term": "login",
+        "all_texts": 132,
+        "eligible": 132,
+        "eligible_train": 94,
+        "eligible_validation": 16,
+        "eligible_test": 22
+      },
+      {
+        "term": "buka",
+        "all_texts": 134,
+        "eligible": 132,
+        "eligible_train": 98,
+        "eligible_validation": 22,
+        "eligible_test": 12
+      },
+      {
+        "term": "video",
+        "all_texts": 128,
+        "eligible": 127,
+        "eligible_train": 87,
+        "eligible_validation": 25,
+        "eligible_test": 15
+      },
+      {
+        "term": "kulit",
+        "all_texts": 124,
+        "eligible": 124,
+        "eligible_train": 93,
+        "eligible_validation": 17,
+        "eligible_test": 14
+      },
+      {
+        "term": "foto",
+        "all_texts": 121,
+        "eligible": 120,
+        "eligible_train": 83,
+        "eligible_validation": 22,
+        "eligible_test": 15
+      },
+      {
+        "term": "kreator",
+        "all_texts": 118,
+        "eligible": 115,
+        "eligible_train": 79,
+        "eligible_validation": 16,
+        "eligible_test": 20
+      },
+      {
+        "term": "kreatif",
+        "all_texts": 116,
+        "eligible": 113,
+        "eligible_train": 71,
+        "eligible_validation": 15,
+        "eligible_test": 27
+      },
+      {
+        "term": "menu",
+        "all_texts": 101,
+        "eligible": 101,
+        "eligible_train": 74,
+        "eligible_validation": 14,
+        "eligible_test": 13
+      },
+      {
+        "term": "outfit",
+        "all_texts": 92,
+        "eligible": 92,
+        "eligible_train": 68,
+        "eligible_validation": 11,
+        "eligible_test": 13
+      },
+      {
+        "term": "edit",
+        "all_texts": 86,
+        "eligible": 86,
+        "eligible_train": 57,
+        "eligible_validation": 13,
+        "eligible_test": 16
+      },
+      {
+        "term": "makeup",
+        "all_texts": 80,
+        "eligible": 80,
+        "eligible_train": 52,
+        "eligible_validation": 8,
+        "eligible_test": 20
+      },
+      {
+        "term": "wajah",
+        "all_texts": 79,
+        "eligible": 79,
+        "eligible_train": 58,
+        "eligible_validation": 10,
+        "eligible_test": 11
+      },
+      {
+        "term": "tutorial",
+        "all_texts": 78,
+        "eligible": 78,
+        "eligible_train": 46,
+        "eligible_validation": 14,
+        "eligible_test": 18
+      },
+      {
+        "term": "digunakan",
+        "all_texts": 72,
+        "eligible": 69,
+        "eligible_train": 49,
+        "eligible_validation": 14,
+        "eligible_test": 6
+      },
+      {
+        "term": "iklan",
+        "all_texts": 69,
+        "eligible": 67,
+        "eligible_train": 52,
+        "eligible_validation": 7,
+        "eligible_test": 8
+      },
+      {
+        "term": "posting",
+        "all_texts": 65,
+        "eligible": 65,
+        "eligible_train": 49,
+        "eligible_validation": 5,
+        "eligible_test": 11
+      },
+      {
+        "term": "creator",
+        "all_texts": 52,
+        "eligible": 51,
+        "eligible_train": 37,
+        "eligible_validation": 8,
+        "eligible_test": 6
+      },
+      {
+        "term": "komunitas",
+        "all_texts": 49,
+        "eligible": 45,
+        "eligible_train": 34,
+        "eligible_validation": 4,
+        "eligible_test": 7
+      },
+      {
+        "term": "tampilan",
+        "all_texts": 49,
+        "eligible": 44,
+        "eligible_train": 28,
+        "eligible_validation": 7,
+        "eligible_test": 9
+      },
+      {
+        "term": "install",
+        "all_texts": 46,
+        "eligible": 42,
+        "eligible_train": 31,
+        "eligible_validation": 5,
+        "eligible_test": 6
+      },
+      {
+        "term": "upload",
+        "all_texts": 40,
+        "eligible": 40,
+        "eligible_train": 30,
+        "eligible_validation": 4,
+        "eligible_test": 6
+      },
+      {
+        "term": "olahraga",
+        "all_texts": 36,
+        "eligible": 35,
+        "eligible_train": 22,
+        "eligible_validation": 9,
+        "eligible_test": 4
+      },
+      {
+        "term": "post",
+        "all_texts": 32,
+        "eligible": 32,
+        "eligible_train": 25,
+        "eligible_validation": 3,
+        "eligible_test": 4
+      },
+      {
+        "term": "skin",
+        "all_texts": 30,
+        "eligible": 30,
+        "eligible_train": 21,
+        "eligible_validation": 2,
+        "eligible_test": 7
+      },
+      {
+        "term": "hadiah",
+        "all_texts": 27,
+        "eligible": 27,
+        "eligible_train": 18,
+        "eligible_validation": 3,
+        "eligible_test": 6
+      },
+      {
+        "term": "template",
+        "all_texts": 27,
+        "eligible": 26,
+        "eligible_train": 13,
+        "eligible_validation": 5,
+        "eligible_test": 8
+      },
+      {
+        "term": "challenge",
+        "all_texts": 27,
+        "eligible": 25,
+        "eligible_train": 18,
+        "eligible_validation": 3,
+        "eligible_test": 4
+      },
+      {
+        "term": "komentar",
+        "all_texts": 24,
+        "eligible": 24,
+        "eligible_train": 17,
+        "eligible_validation": 2,
+        "eligible_test": 5
+      },
+      {
+        "term": "food",
+        "all_texts": 23,
+        "eligible": 23,
+        "eligible_train": 17,
+        "eligible_validation": 1,
+        "eligible_test": 5
+      },
+      {
+        "term": "content",
+        "all_texts": 22,
+        "eligible": 21,
+        "eligible_train": 16,
+        "eligible_validation": 5,
+        "eligible_test": 0
+      },
+      {
+        "term": "jaringan",
+        "all_texts": 21,
+        "eligible": 21,
+        "eligible_train": 16,
+        "eligible_validation": 3,
+        "eligible_test": 2
+      },
+      {
+        "term": "lemot",
+        "all_texts": 21,
+        "eligible": 20,
+        "eligible_train": 14,
+        "eligible_validation": 4,
+        "eligible_test": 2
+      },
+      {
+        "term": "data",
+        "all_texts": 17,
+        "eligible": 17,
+        "eligible_train": 10,
+        "eligible_validation": 3,
+        "eligible_test": 4
+      },
+      {
+        "term": "analisis",
+        "all_texts": 12,
+        "eligible": 12,
+        "eligible_train": 9,
+        "eligible_validation": 0,
+        "eligible_test": 3
+      },
+      {
+        "term": "kuota",
+        "all_texts": 12,
+        "eligible": 12,
+        "eligible_train": 11,
+        "eligible_validation": 0,
+        "eligible_test": 1
+      },
+      {
+        "term": "notif",
+        "all_texts": 10,
+        "eligible": 10,
+        "eligible_train": 7,
+        "eligible_validation": 2,
+        "eligible_test": 1
+      },
+      {
+        "term": "desain",
+        "all_texts": 10,
+        "eligible": 10,
+        "eligible_train": 5,
+        "eligible_validation": 5,
+        "eligible_test": 0
+      },
+      {
+        "term": "dibuka",
+        "all_texts": 10,
+        "eligible": 9,
+        "eligible_train": 8,
+        "eligible_validation": 0,
+        "eligible_test": 1
+      },
+      {
+        "term": "bug",
+        "all_texts": 9,
+        "eligible": 8,
+        "eligible_train": 6,
+        "eligible_validation": 2,
+        "eligible_test": 0
+      },
+      {
+        "term": "reward",
+        "all_texts": 8,
+        "eligible": 8,
+        "eligible_train": 4,
+        "eligible_validation": 2,
+        "eligible_test": 2
+      },
+      {
+        "term": "internet",
+        "all_texts": 7,
+        "eligible": 7,
+        "eligible_train": 4,
+        "eligible_validation": 2,
+        "eligible_test": 1
+      },
+      {
+        "term": "error",
+        "all_texts": 8,
+        "eligible": 7,
+        "eligible_train": 6,
+        "eligible_validation": 1,
+        "eligible_test": 0
+      },
+      {
+        "term": "follow",
+        "all_texts": 7,
+        "eligible": 7,
+        "eligible_train": 6,
+        "eligible_validation": 0,
+        "eligible_test": 1
+      },
+      {
+        "term": "pemakaian",
+        "all_texts": 7,
+        "eligible": 6,
+        "eligible_train": 5,
+        "eligible_validation": 0,
+        "eligible_test": 1
+      },
+      {
+        "term": "eror",
+        "all_texts": 5,
+        "eligible": 5,
+        "eligible_train": 5,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      },
+      {
+        "term": "deteksi",
+        "all_texts": 5,
+        "eligible": 5,
+        "eligible_train": 2,
+        "eligible_validation": 1,
+        "eligible_test": 2
+      },
+      {
+        "term": "privasi",
+        "all_texts": 5,
+        "eligible": 5,
+        "eligible_train": 3,
+        "eligible_validation": 0,
+        "eligible_test": 2
+      },
+      {
+        "term": "loading",
+        "all_texts": 5,
+        "eligible": 5,
+        "eligible_train": 2,
+        "eligible_validation": 1,
+        "eligible_test": 2
+      },
+      {
+        "term": "notifikasi",
+        "all_texts": 5,
+        "eligible": 5,
+        "eligible_train": 3,
+        "eligible_validation": 1,
+        "eligible_test": 1
+      },
+      {
+        "term": "account",
+        "all_texts": 4,
+        "eligible": 4,
+        "eligible_train": 4,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      },
+      {
+        "term": "scan",
+        "all_texts": 4,
+        "eligible": 4,
+        "eligible_train": 3,
+        "eligible_validation": 1,
+        "eligible_test": 0
+      },
+      {
+        "term": "lambat",
+        "all_texts": 3,
+        "eligible": 3,
+        "eligible_train": 1,
+        "eligible_validation": 0,
+        "eligible_test": 2
+      },
+      {
+        "term": "ads",
+        "all_texts": 2,
+        "eligible": 2,
+        "eligible_train": 1,
+        "eligible_validation": 1,
+        "eligible_test": 0
+      },
+      {
+        "term": "face",
+        "all_texts": 2,
+        "eligible": 2,
+        "eligible_train": 2,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      },
+      {
+        "term": "comment",
+        "all_texts": 2,
+        "eligible": 2,
+        "eligible_train": 1,
+        "eligible_validation": 0,
+        "eligible_test": 1
+      },
+      {
+        "term": "unggah",
+        "all_texts": 1,
+        "eligible": 1,
+        "eligible_train": 0,
+        "eligible_validation": 1,
+        "eligible_test": 0
+      },
+      {
+        "term": "scanning",
+        "all_texts": 0,
+        "eligible": 0,
+        "eligible_train": 0,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      },
+      {
+        "term": "community",
+        "all_texts": 0,
+        "eligible": 0,
+        "eligible_train": 0,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      },
+      {
+        "term": "privacy",
+        "all_texts": 0,
+        "eligible": 0,
+        "eligible_train": 0,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      },
+      {
+        "term": "crash",
+        "all_texts": 0,
+        "eligible": 0,
+        "eligible_train": 0,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      },
+      {
+        "term": "server",
+        "all_texts": 0,
+        "eligible": 0,
+        "eligible_train": 0,
+        "eligible_validation": 0,
+        "eligible_test": 0
+      }
+    ],
+    "stopword_list_tokens": 212,
+    "stopwords_unique": 206,
+    "stopwords_duplicated": [
+      "bagus",
+      "baguss",
+      "banget",
+      "bangettt",
+      "baru",
+      "keren"
+    ],
+    "praise_and_brand_patterns_removed_from_topical_text": [
+      "bagu+s+",
+      "kere+n+",
+      "manta+p+",
+      "suka+",
+      "bang+e+t+",
+      "bg+t+",
+      "lemon\\w*",
+      "aplikasi\\w*",
+      "apk\\w*",
+      "app\\w*",
+      "terimakasih\\w*",
+      "thank\\w*"
+    ],
+    "vocabulary_terms_also_in_stopwords": [],
+    "teacher_lexical_features": 1487
+  },
+  "timeline": [
+    {
+      "when": "2026-02-24T18:58:36+07:00",
+      "event": "original export workbook (source of 18,894 rows)"
+    },
+    {
+      "when": "2026-10-02T22:33:08+07:00",
+      "event": "E5 cache with 10693 rows: research_2026_10_02/cache/e5_a60e60ad86981...",
+      "interpretation": "earlier service-gate version (row count differs from the final 2,531 eligible texts)"
+    },
+    {
+      "when": "2026-10-02T22:36:44+07:00",
+      "event": "E5 cache with 8709 rows: research_2026_10_02/cache/e5_381342ce8e2b7...",
+      "interpretation": "earlier service-gate version (row count differs from the final 2,531 eligible texts)"
+    },
+    {
+      "when": "2026-10-02T22:40:08+07:00",
+      "event": "NMF diagnostic on an earlier eligible set of 8709 texts (6096 training); margin cut 0.15; examples are training only"
+    },
+    {
+      "when": "2026-10-02T22:41:48+07:00",
+      "event": "clean stage starts writing (final gate, cleaned occurrences)"
+    },
+    {
+      "when": "2026-10-02T22:41:50+07:00",
+      "event": "signal-only NMF diagnostic on the earlier 8709-text set: 1979 keyword rows with split counts {'train': 1379, 'validation': 308, 'test': 292}"
+    },
+    {
+      "when": "2026-10-02T22:41:52+07:00",
+      "event": "final gate (72-term vocabulary, 206 stopwords) and the 70/15/15 group split written in the same run; the split is drawn from the gate's eligible groups"
+    },
+    {
+      "when": "2026-10-02T22:41:54+07:00",
+      "event": "original audit: 2,531 eligible, 2,530 groups, 1,771/380/380"
+    },
+    {
+      "when": "2026-10-02T22:42:14+07:00",
+      "event": "E5 cache with 2531 rows: research_2026_10_02/cache/e5_76cb7bf344155...",
+      "interpretation": "final gate: 2,531 eligible original texts"
+    },
+    {
+      "when": "2026-10-02T22:42:22+07:00",
+      "event": "teacher fitted on 1,771 training texts; k range 3-12, minimum cluster size max(25, 0.5% of training) = 25; topic-level margin threshold 0.08 recorded"
+    },
+    {
+      "when": "2026-10-02T22:47:12+07:00",
+      "event": "finalize: 12->8 map applied, merged-category margin < 0.08 and skin guard applied (800 flagged, 1,731 confident)"
+    },
+    {
+      "when": "2026-10-02T22:48:34+07:00",
+      "event": "docs/lemon8_label_map.json, prepare and finalize scripts last modified (same second); current code reproduces every stored gate flag, split, margin and topic"
+    },
+    {
+      "when": "2026-10-03T00:24:52+07:00",
+      "event": "refresh scrape collected (Google Play and App Store)"
+    },
+    {
+      "when": "2026-10-03T00:26:44+07:00",
+      "event": "refresh raw CSV written"
+    },
+    {
+      "when": "2026-10-03T00:29:18+07:00",
+      "event": "E5 cache with 609 rows: research_2026_10_03/cache/e5_23295793a6ed5...",
+      "interpretation": "609 eligible refresh texts"
+    },
+    {
+      "when": "2026-10-03T00:29:20+07:00",
+      "event": "integration: new texts hashed 70/15/15, frozen teacher transfer, q99 and empty-lexical rules (refresh only); 2,160 confident"
+    },
+    {
+      "when": "2026-10-03T00:30:26+07:00",
+      "event": "TF-IDF + LR benchmark on the 2,160 texts"
+    },
+    {
+      "when": "2026-10-03T00:31:24+07:00",
+      "event": "integrate_latest_reviews.py last modified (after its outputs); in-memory re-run reproduces every stored split"
+    },
+    {
+      "when": "2026-10-03T10:06:19+07:00",
+      "event": "encoder training start (approx.) jhu-clsp__mmBERT-small"
+    },
+    {
+      "when": "2026-10-03T10:27:20+07:00",
+      "event": "encoder training result written jhu-clsp__mmBERT-small"
+    },
+    {
+      "when": "2026-10-03T10:27:24+07:00",
+      "event": "encoder training start (approx.) LazarusNLP__NusaBERT-base"
+    },
+    {
+      "when": "2026-10-03T10:30:38+07:00",
+      "event": "encoder training result written LazarusNLP__NusaBERT-base"
+    },
+    {
+      "when": "2026-10-03T10:35:08+07:00",
+      "event": "encoder training start (approx.) nomic-ai__nomic-embed-text-v2-moe"
+    },
+    {
+      "when": "2026-10-03T10:49:34+07:00",
+      "event": "encoder training result written nomic-ai__nomic-embed-text-v2-moe"
+    },
+    {
+      "when": "2026-10-03T10:52:03+07:00",
+      "event": "encoder training start (approx.) jinaai__jina-embeddings-v5-text-nano-classification"
+    },
+    {
+      "when": "2026-10-03T10:54:08+07:00",
+      "event": "encoder training result written jinaai__jina-embeddings-v5-text-nano-classification"
+    },
+    {
+      "when": "2026-10-03T11:06:10+07:00",
+      "event": "encoder training start (approx.) Alibaba-NLP__gte-multilingual-base"
+    },
+    {
+      "when": "2026-10-03T11:07:54+07:00",
+      "event": "encoder training result written Alibaba-NLP__gte-multilingual-base"
+    },
+    {
+      "when": "2026-10-03T19:46:57+07:00",
+      "event": "human-check workbook B (checked final) last saved (xlsx core property, UTC converted)"
+    },
+    {
+      "when": "2026-10-03T19:47:13+07:00",
+      "event": "human-check workbook A (first annotator) last saved (xlsx core property, UTC converted)"
+    }
+  ],
+  "training_runs": [
+    {
+      "run": "Alibaba-NLP__gte-multilingual-base",
+      "result_mtime": "2026-10-03T11:07:54+07:00",
+      "runtime_seconds": 103.9,
+      "approx_start": "2026-10-03T11:06:10+07:00"
+    },
+    {
+      "run": "jhu-clsp__mmBERT-small",
+      "result_mtime": "2026-10-03T10:27:20+07:00",
+      "runtime_seconds": 1261.0,
+      "approx_start": "2026-10-03T10:06:19+07:00"
+    },
+    {
+      "run": "jinaai__jina-embeddings-v5-text-nano-classification",
+      "result_mtime": "2026-10-03T10:54:08+07:00",
+      "runtime_seconds": 124.6,
+      "approx_start": "2026-10-03T10:52:03+07:00"
+    },
+    {
+      "run": "LazarusNLP__NusaBERT-base",
+      "result_mtime": "2026-10-03T10:30:38+07:00",
+      "runtime_seconds": 193.7,
+      "approx_start": "2026-10-03T10:27:24+07:00"
+    },
+    {
+      "run": "nomic-ai__nomic-embed-text-v2-moe",
+      "result_mtime": "2026-10-03T10:49:34+07:00",
+      "runtime_seconds": 865.5,
+      "approx_start": "2026-10-03T10:35:08+07:00"
+    }
+  ],
+  "topic_merge": {
+    "table": [
+      {
+        "category_id": 0,
+        "category": "Recipes and cooking",
+        "category_label_id": "Resep dan memasak",
+        "topic": 0,
+        "train_texts": 115,
+        "original_eligible_texts": 149,
+        "topic_level_margin_lt_0.08": 31,
+        "top_terms": [
+          "masak",
+          "bingung",
+          "bingung masak",
+          "belajar",
+          "belajar masak",
+          "ide",
+          "resep",
+          "menu"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 156fa565d542ae214959]",
+          "[review text removed; row_id 8e8a90d18ecd924ee84c]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.4131,
+        "centroid_distance_to_merged_partners": {
+          "5": 0.4384
+        },
+        "definition_recorded": "Mencari resep, menu, ide makanan, atau belajar memasak."
+      },
+      {
+        "category_id": 0,
+        "category": "Recipes and cooking",
+        "category_label_id": "Resep dan memasak",
+        "topic": 5,
+        "train_texts": 169,
+        "original_eligible_texts": 254,
+        "topic_level_margin_lt_0.08": 83,
+        "top_terms": [
+          "resep",
+          "masakan",
+          "resep masakan",
+          "makanan",
+          "menu",
+          "resep makanan",
+          "mencari",
+          "cari"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 68eeb624274d46847ba7]",
+          "[review text removed; row_id b83b9538c573678b5259]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.3616,
+        "centroid_distance_to_merged_partners": {
+          "0": 0.4384
+        },
+        "definition_recorded": "Mencari resep, menu, ide makanan, atau belajar memasak."
+      },
+      {
+        "category_id": 1,
+        "category": "Lifestyle and recommendations",
+        "category_label_id": "Lifestyle dan rekomendasi",
+        "topic": 1,
+        "train_texts": 148,
+        "original_eligible_texts": 215,
+        "topic_level_margin_lt_0.08": 101,
+        "top_terms": [
+          "tips",
+          "kesehatan",
+          "kecantikan",
+          "tips tips",
+          "tentang",
+          "kesehatan kecantikan",
+          "seputar",
+          "kecantikan kesehatan"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id cbb18aea6aa7bbe6c983]",
+          "[review text removed; row_id 04ec06ba14e9af68055e]"
+        ],
+        "nearest_other_topic_centroid": 7,
+        "nearest_other_topic_same_category": true,
+        "centroid_distance_to_nearest": 0.3339,
+        "centroid_distance_to_merged_partners": {
+          "7": 0.3339,
+          "10": 0.5182
+        },
+        "definition_recorded": "Referensi skincare, makeup, fashion, kesehatan, dan rekomendasi produk; ulasan sering membahas beberapa tema sekaligus."
+      },
+      {
+        "category_id": 1,
+        "category": "Lifestyle and recommendations",
+        "category_label_id": "Lifestyle dan rekomendasi",
+        "topic": 7,
+        "train_texts": 272,
+        "original_eligible_texts": 397,
+        "topic_level_margin_lt_0.08": 206,
+        "top_terms": [
+          "skincare",
+          "fashion",
+          "outfit",
+          "dll",
+          "up",
+          "make up",
+          "tentang",
+          "make"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 2ed67f2aa6392277773a]",
+          "[review text removed; row_id 626694353321aca8cda4]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.3001,
+        "centroid_distance_to_merged_partners": {
+          "1": 0.3339,
+          "10": 0.492
+        },
+        "definition_recorded": "Referensi skincare, makeup, fashion, kesehatan, dan rekomendasi produk; ulasan sering membahas beberapa tema sekaligus."
+      },
+      {
+        "category_id": 1,
+        "category": "Lifestyle and recommendations",
+        "category_label_id": "Lifestyle dan rekomendasi",
+        "topic": 10,
+        "train_texts": 76,
+        "original_eligible_texts": 102,
+        "topic_level_margin_lt_0.08": 17,
+        "top_terms": [
+          "rekomendasi",
+          "cari",
+          "cari rekomendasi",
+          "ciwi",
+          "ootd",
+          "barang",
+          "baik",
+          "cewek"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id ea8f1eb6b5c15fcb4dab]",
+          "[review text removed; row_id 7671651b03550c228a50]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.4744,
+        "centroid_distance_to_merged_partners": {
+          "1": 0.5182,
+          "7": 0.492
+        },
+        "definition_recorded": "Referensi skincare, makeup, fashion, kesehatan, dan rekomendasi produk; ulasan sering membahas beberapa tema sekaligus."
+      },
+      {
+        "category_id": 2,
+        "category": "TikTok account and login",
+        "category_label_id": "Akun dan login TikTok",
+        "topic": 2,
+        "train_texts": 223,
+        "original_eligible_texts": 314,
+        "topic_level_margin_lt_0.08": 42,
+        "top_terms": [
+          "tiktok",
+          "akun",
+          "harus",
+          "login",
+          "akun tiktok",
+          "punya",
+          "masuk",
+          "pake"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id ec51984f08ad642bc430]",
+          "[review text removed; row_id de6538cb94939798b303]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.4234,
+        "centroid_distance_to_merged_partners": {},
+        "definition_recorded": "Login, penautan TikTok, pemulihan, atau kehilangan akun."
+      },
+      {
+        "category_id": 3,
+        "category": "Content and creative ideas",
+        "category_label_id": "Konten dan ide kreatif",
+        "topic": 3,
+        "train_texts": 178,
+        "original_eligible_texts": 248,
+        "topic_level_margin_lt_0.08": 57,
+        "top_terms": [
+          "konten",
+          "konten konten",
+          "kreator",
+          "konten kreator",
+          "membuat",
+          "membuat konten",
+          "inspirasi",
+          "menginspirasi"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 978ab79725861f4841c0]",
+          "[review text removed; row_id 8ff9400bb39fd9f09db5]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.3961,
+        "centroid_distance_to_merged_partners": {
+          "4": 0.5791
+        },
+        "definition_recorded": "Isi konten, inspirasi, kreativitas, kualitas konten, dan kegiatan kreator."
+      },
+      {
+        "category_id": 3,
+        "category": "Content and creative ideas",
+        "category_label_id": "Konten dan ide kreatif",
+        "topic": 4,
+        "train_texts": 54,
+        "original_eligible_texts": 79,
+        "topic_level_margin_lt_0.08": 7,
+        "top_terms": [
+          "kreatif",
+          "ide kreatif",
+          "ide",
+          "konten",
+          "inovatif",
+          "informasi",
+          "membuat",
+          "berkreasi"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 4fc9f496ae576655c363]",
+          "[review text removed; row_id f7ac3ccdc6cfbe6da2c5]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.492,
+        "centroid_distance_to_merged_partners": {
+          "3": 0.5791
+        },
+        "definition_recorded": "Isi konten, inspirasi, kreativitas, kualitas konten, dan kegiatan kreator."
+      },
+      {
+        "category_id": 4,
+        "category": "App use and community",
+        "category_label_id": "Penggunaan aplikasi dan komunitas",
+        "topic": 6,
+        "train_texts": 318,
+        "original_eligible_texts": 466,
+        "topic_level_margin_lt_0.08": 197,
+        "top_terms": [
+          "mudah",
+          "video",
+          "kreator",
+          "foto",
+          "digunakan",
+          "posting",
+          "komunitas",
+          "masuk"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 3279f1871ecda1e76876]",
+          "[review text removed; row_id f81820fa0b4ac7728670]"
+        ],
+        "nearest_other_topic_centroid": 7,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.3001,
+        "centroid_distance_to_merged_partners": {},
+        "definition_recorded": "Antarmuka, akses, posting, interaksi, pengalaman memakai aplikasi, dan komunitas. Cluster ini luas dan perlu ditelaah."
+      },
+      {
+        "category_id": 5,
+        "category": "Photo and video editing",
+        "category_label_id": "Edit foto dan video",
+        "topic": 8,
+        "train_texts": 42,
+        "original_eligible_texts": 69,
+        "topic_level_margin_lt_0.08": 7,
+        "top_terms": [
+          "edit",
+          "edit foto",
+          "foto",
+          "fitur",
+          "fitur edit",
+          "video",
+          "edit video",
+          "cara"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 74b3e302269f66c57ee2]",
+          "[review text removed; row_id 5b1c9ba86e8e1461b3cc]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.4711,
+        "centroid_distance_to_merged_partners": {},
+        "definition_recorded": "Fitur penyuntingan foto/video dan alur mengunggah hasil edit."
+      },
+      {
+        "category_id": 6,
+        "category": "Skin and face analysis",
+        "category_label_id": "Analisis kulit dan wajah",
+        "topic": 9,
+        "train_texts": 138,
+        "original_eligible_texts": 187,
+        "topic_level_margin_lt_0.08": 76,
+        "top_terms": [
+          "kulit",
+          "buka",
+          "wajah",
+          "jenis",
+          "jenis kulit",
+          "kondisi",
+          "kondisi kulit",
+          "bentuk"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id c9c2a7eccfc7eb668768]",
+          "[review text removed; row_id 8f912ecfeb60d91e52ff]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.3265,
+        "centroid_distance_to_merged_partners": {},
+        "definition_recorded": "Pemeriksaan, scan, kondisi kulit, atau bentuk wajah; anggota tanpa istilah relevan masuk antrean review."
+      },
+      {
+        "category_id": 7,
+        "category": "Ads and promotion",
+        "category_label_id": "Iklan dan promosi",
+        "topic": 11,
+        "train_texts": 38,
+        "original_eligible_texts": 51,
+        "topic_level_margin_lt_0.08": 5,
+        "top_terms": [
+          "iklan",
+          "sesuai iklan",
+          "sesuai",
+          "no",
+          "no iklan",
+          "iklan iklan",
+          "awalnya",
+          "kurang"
+        ],
+        "nearest_train_examples": [
+          "[review text removed; row_id 8d76b95957f736f0d0f9]",
+          "[review text removed; row_id 0e3e0da5ab0fd7ca6825]"
+        ],
+        "nearest_other_topic_centroid": 6,
+        "nearest_other_topic_same_category": false,
+        "centroid_distance_to_nearest": 0.506,
+        "centroid_distance_to_merged_partners": {},
+        "definition_recorded": "Kehadiran iklan atau kesesuaian aplikasi dengan promosi."
+      }
+    ],
+    "rationale_recorded": {
+      "merging_reason": "Memasak/resep, konten/ide kreatif, serta referensi lifestyle/rekomendasi saling tumpang tindih pada contoh training. Penggabungan berdasarkan makna; tidak dilakukan untuk memaksa ukuran kelas sama.",
+      "review_basis": "Training top terms, nearest examples and random training examples from 12 E5-topical/SVD clusters; no validation/test contents used to name or merge labels.",
+      "status": "provisional; no human ground-truth validation",
+      "ambiguity_policy": "Distance margin below 0.08 at merged-label level requires review; skin/face cluster without explicit topical skin/face/analysis terms also requires review. Margin is not a calibrated probability."
+    },
+    "k_selection": [
+      {
+        "k": 3,
+        "silhouette_cosine": 0.0890312202922097,
+        "stability_ari": 1.0,
+        "min_train_size": 203,
+        "max_train_size": 1329,
+        "eligible": true
+      },
+      {
+        "k": 4,
+        "silhouette_cosine": 0.1018688504921209,
+        "stability_ari": 0.3851689700800874,
+        "min_train_size": 198,
+        "max_train_size": 823,
+        "eligible": true
+      },
+      {
+        "k": 5,
+        "silhouette_cosine": 0.1146328151933039,
+        "stability_ari": 0.6877084314377417,
+        "min_train_size": 193,
+        "max_train_size": 555,
+        "eligible": true
+      },
+      {
+        "k": 6,
+        "silhouette_cosine": 0.1260414228881553,
+        "stability_ari": 0.8004674410587348,
+        "min_train_size": 120,
+        "max_train_size": 487,
+        "eligible": true
+      },
+      {
+        "k": 7,
+        "silhouette_cosine": 0.1285155799057014,
+        "stability_ari": 0.8016912967687468,
+        "min_train_size": 102,
+        "max_train_size": 567,
+        "eligible": true
+      },
+      {
+        "k": 8,
+        "silhouette_cosine": 0.1427842051070903,
+        "stability_ari": 0.5950961694096398,
+        "min_train_size": 80,
+        "max_train_size": 381,
+        "eligible": true
+      },
+      {
+        "k": 9,
+        "silhouette_cosine": 0.1455381032848862,
+        "stability_ari": 0.5954340577678778,
+        "min_train_size": 74,
+        "max_train_size": 420,
+        "eligible": true
+      },
+      {
+        "k": 10,
+        "silhouette_cosine": 0.1568633282999519,
+        "stability_ari": 0.5299957954706842,
+        "min_train_size": 59,
+        "max_train_size": 414,
+        "eligible": true
+      },
+      {
+        "k": 11,
+        "silhouette_cosine": 0.1666709905177791,
+        "stability_ari": 0.6062547738906106,
+        "min_train_size": 75,
+        "max_train_size": 378,
+        "eligible": true
+      },
+      {
+        "k": 12,
+        "silhouette_cosine": 0.1741120207355814,
+        "stability_ari": 0.6277594187313943,
+        "min_train_size": 38,
+        "max_train_size": 318,
+        "eligible": true
+      }
+    ],
+    "k_notes": {
+      "selected_k": 12,
+      "silhouette_strictly_increasing_in_k": true,
+      "min_size_rule_binding_for_any_k": false,
+      "ari_definition": "adjusted_rand_score between KMeans(seed 42, n_init 10) and KMeans(seed 17, n_init 5) on the same 1,771 training vectors",
+      "silhouette_definition": "cosine silhouette on min(1800, n_train) = all 1,771 training vectors, random_state 42"
+    },
+    "per_category_top_terms": [
+      {
+        "category": "Recipes and cooking",
+        "topics": [
+          0,
+          5
+        ],
+        "top_terms": [
+          "resep",
+          "masak",
+          "masakan",
+          "resep masakan",
+          "makanan",
+          "menu",
+          "cari",
+          "resep makanan",
+          "ide",
+          "belajar"
+        ]
+      },
+      {
+        "category": "Lifestyle and recommendations",
+        "topics": [
+          1,
+          7,
+          10
+        ],
+        "top_terms": [
+          "skincare",
+          "rekomendasi",
+          "fashion",
+          "tips",
+          "kesehatan",
+          "dll",
+          "tentang",
+          "outfit",
+          "kecantikan",
+          "up"
+        ]
+      },
+      {
+        "category": "TikTok account and login",
+        "topics": [
+          2
+        ],
+        "top_terms": [
+          "tiktok",
+          "akun",
+          "harus",
+          "login",
+          "akun tiktok",
+          "punya",
+          "masuk",
+          "pake",
+          "kenapa",
+          "pakai"
+        ]
+      },
+      {
+        "category": "Content and creative ideas",
+        "topics": [
+          3,
+          4
+        ],
+        "top_terms": [
+          "konten",
+          "kreatif",
+          "ide",
+          "ide kreatif",
+          "membuat",
+          "konten konten",
+          "kreator",
+          "konten kreator",
+          "inspirasi",
+          "membuat konten"
+        ]
+      },
+      {
+        "category": "App use and community",
+        "topics": [
+          6
+        ],
+        "top_terms": [
+          "mudah",
+          "video",
+          "kreator",
+          "foto",
+          "digunakan",
+          "posting",
+          "komunitas",
+          "masuk",
+          "tampilan",
+          "mudah digunakan"
+        ]
+      },
+      {
+        "category": "Photo and video editing",
+        "topics": [
+          8
+        ],
+        "top_terms": [
+          "edit",
+          "edit foto",
+          "foto",
+          "fitur",
+          "fitur edit",
+          "video",
+          "edit video",
+          "cara",
+          "photo",
+          "upload"
+        ]
+      },
+      {
+        "category": "Skin and face analysis",
+        "topics": [
+          9
+        ],
+        "top_terms": [
+          "kulit",
+          "buka",
+          "wajah",
+          "jenis",
+          "jenis kulit",
+          "kondisi",
+          "kondisi kulit",
+          "bentuk",
+          "kenapa",
+          "kulit wajah"
+        ]
+      },
+      {
+        "category": "Ads and promotion",
+        "topics": [
+          11
+        ],
+        "top_terms": [
+          "iklan",
+          "sesuai iklan",
+          "sesuai",
+          "no",
+          "no iklan",
+          "iklan iklan",
+          "awalnya",
+          "kurang",
+          "seperti",
+          "pake"
+        ]
+      }
+    ]
+  },
+  "manuscript_checks": [
+    {
+      "section": "2.2",
+      "manuscript": "18,894 review occurrences from February 2022 to September 2025",
+      "data": "18894 rows = Sheet1 18520 + '3 Fitur' 374; all 374 '3 Fitur' texts and 373 text-date-score records also occur in Sheet1",
+      "verdict": "imprecise: the 374 '3 Fitur' rows repeat Sheet1 records, so the export holds 18,520 distinct rows plus a 374-row annotation subset"
+    },
+    {
+      "section": "2.2",
+      "manuscript": "4,849 distinct reviews, 4,783 Google Play and 66 App Store",
+      "data": "4849 review identities; GP 4783, AS 66",
+      "verdict": "agrees"
+    },
+    {
+      "section": "2.2",
+      "manuscript": "Of the 4,849 refreshed reviews, 1,461 repeated 342 existing texts, and the rest added 3,364 new texts",
+      "data": "4,849 - 1,461 = 3,388 occurrences; 24 of them repeat a new text already seen in the refresh, leaving 3,364 new texts",
+      "verdict": "incomplete: the 24 within-refresh repeats are not stated"
+    },
+    {
+      "section": "2.2",
+      "manuscript": "a 72-term service vocabulary",
+      "data": "73 alternatives in the regex, 72 unique ('internet' listed twice; 'log ?in' is a pattern)",
+      "verdict": "agrees (72 unique terms)"
+    },
+    {
+      "section": "2.2",
+      "manuscript": "206 stopwords",
+      "data": "212 listed tokens, 206 unique",
+      "verdict": "agrees (206 unique)"
+    },
+    {
+      "section": "2.2",
+      "manuscript": "The gate admitted 2,531 original and 609 new texts ... 14,550 general reviews",
+      "data": "{'original': 2531, 'google_play': 592, 'apple_app_store': 17}; general 14550",
+      "verdict": "agrees"
+    },
+    {
+      "section": "2.3",
+      "manuscript": "the key joined only one pair of eligible original texts",
+      "data": "2530 groups for 2531 eligible original texts; pair in validation",
+      "verdict": "agrees"
+    },
+    {
+      "section": "2.3",
+      "manuscript": "1,771 training, 380 validation, and 380 test texts",
+      "data": "texts {'train': 1771, 'validation': 380, 'test': 380}; groups {'train': 1771, 'validation': 379, 'test': 380}",
+      "verdict": "agrees (texts); groups are 1,771/379/380"
+    },
+    {
+      "section": "2.3",
+      "manuscript": "all 157 such texts matched excluded general reviews and stayed excluded",
+      "data": "157 texts; matched original groups {'excluded': 157}; passed gate on their own: 0",
+      "verdict": "agrees; add that none passed the gate itself"
+    },
+    {
+      "section": "2.3",
+      "manuscript": "A deterministic hash therefore split the eligible new texts 70/15/15 into 430 training, 80 validation, and 99 test texts",
+      "data": "texts {'train': 430, 'validation': 80, 'test': 99}; groups {'train': 430, 'validation': 80, 'test': 99}",
+      "verdict": "agrees on counts; the hash acts on groups (keyed by the smallest store review identity), so realised shares are 70.6/13.1/16.3% of texts"
+    },
+    {
+      "section": "2.3",
+      "manuscript": "no group spans two partitions",
+      "data": "groups spanning two partitions: 0",
+      "verdict": "agrees"
+    },
+    {
+      "section": "2.4",
+      "manuscript": "1,487 unigrams and bigrams in at least three training texts",
+      "data": "vectorizer vocabulary size 1487",
+      "verdict": "agrees"
+    },
+    {
+      "section": "2.4",
+      "manuscript": "an adjusted Rand index of 0.628 between runs with two seeds",
+      "data": "adjusted_rand_score between KMeans(seed 42, n_init 10) and KMeans(seed 17, n_init 5) on the same 1,771 training vectors",
+      "verdict": "imprecise: the two runs also differ in n_init (10 vs 5)"
+    },
+    {
+      "section": "2.4",
+      "manuscript": "k=12 ... silhouette of 0.174",
+      "data": "k=12 silhouette 0.1741; silhouette rises monotonically over k=3..12; min-size rule never binds",
+      "verdict": "agrees; k=12 is the range edge"
+    },
+    {
+      "section": "2.4",
+      "manuscript": "flagged when m_i < 0.08 ... or Skin and face analysis without a skin, face, scan, or analysis term; refreshed texts also flagged above the 99th percentile",
+      "data": "code also flags refresh texts with an empty lexical projection (flagged 0); skin regex 'kulit|wajah|skin|face|scann?|skan|anal[iy]s|analisa|muka' is substring-based and includes 'muka'",
+      "verdict": "incomplete: fourth rule omitted (no effect, 0 texts)"
+    },
+    {
+      "section": "2.4",
+      "manuscript": "Of the 3,140 eligible texts, 980 were flagged ... 2,160 confident",
+      "data": "flagged 980, confident 2160",
+      "verdict": "agrees"
+    },
+    {
+      "section": "Table 1",
+      "manuscript": "confident counts per split and w_c",
+      "data": {
+        "Recipes and cooking": [
+          314,
+          62,
+          61,
+          0.6055
+        ],
+        "Lifestyle and recommendations": [
+          340,
+          74,
+          65,
+          0.5592
+        ],
+        "TikTok account and login": [
+          209,
+          48,
+          42,
+          0.9097
+        ],
+        "Content and creative ideas": [
+          235,
+          33,
+          73,
+          0.809
+        ],
+        "App use and community": [
+          266,
+          65,
+          49,
+          0.7148
+        ],
+        "Photo and video editing": [
+          49,
+          13,
+          14,
+          3.8801
+        ],
+        "Skin and face analysis": [
+          65,
+          12,
+          12,
+          2.925
+        ],
+        "Ads and promotion": [
+          43,
+          8,
+          8,
+          4.4215
+        ]
+      },
+      "verdict": "agrees"
+    },
+    {
+      "section": "3.1",
+      "manuscript": "3,140, or 17.8%, passed the gate, and 2,160, or 12.2%",
+      "data": "17.75% and 12.21%",
+      "verdict": "agrees"
+    },
+    {
+      "section": "3.1",
+      "manuscript": "median of 14 words against 5",
+      "data": "alphabetic words: 14.0 vs 5.0; whitespace tokens: 14.0 vs 5.0",
+      "verdict": "agrees"
+    },
+    {
+      "section": "3.1",
+      "manuscript": "78.6% five-star texts against 89.8% among the rated original reviews",
+      "data": {
+        "modeling_first_occurrence_score": 78.6,
+        "original_rated_rows": 89.8,
+        "original_unique_texts_first_score": 89.2
+      },
+      "verdict": "see values"
+    },
+    {
+      "section": "3.1",
+      "manuscript": "Flagging removed 30.9% to 32.4% of the eligible texts in each split",
+      "data": {
+        "train": 30.9,
+        "validation": 31.52,
+        "test": 32.36
+      },
+      "verdict": "agrees"
+    },
+    {
+      "section": "3.1",
+      "manuscript": "59.2% for Skin and face analysis to 7.8% for Ads and promotion",
+      "data": {
+        "Recipes and cooking": 23.2,
+        "Lifestyle and recommendations": 38.43,
+        "TikTok account and login": 15.3,
+        "Content and creative ideas": 18.42,
+        "App use and community": 42.16,
+        "Photo and video editing": 8.43,
+        "Skin and face analysis": 59.17,
+        "Ads and promotion": 7.81
+      },
+      "verdict": "agrees"
+    },
+    {
+      "section": "3.1",
+      "manuscript": "The refresh added 299 confident training texts ... 1,222 to 1,521 ... from 9.364",
+      "data": "refresh confident train 299; original confident train 1222; ratio 9.364 -> 7.907",
+      "verdict": "agrees"
+    },
+    {
+      "section": "3.4",
+      "manuscript": "excludes 32.4% of the test split",
+      "data": "32.36%",
+      "verdict": "agrees"
+    },
+    {
+      "section": "2.1",
+      "manuscript": "texts that differ only in case, punctuation, emoji, or repeated letters",
+      "data": "group key collapses runs of 3+ identical characters to 2 (not to 1) and also removes underscores; digits kept",
+      "verdict": "imprecise wording"
+    }
+  ],
+  "cache_files_used": {
+    "original_e5": "e5_76cb7bf3441550865b2d7231760960576c7154b59f0f89c8fc319a54aa6bf9bd.npy",
+    "refresh_e5": "e5_23295793a6ed5bf77da2a9f6ea888ecfa71f4991aba4a0b8caf83f275c5aa1db.npy"
+  },
+  "reproduction_checks": [
+    {
+      "check": "original rows = 18,894 and unique = 14,326",
+      "passed": true,
+      "detail": {
+        "rows": 18894,
+        "unique": 14326
+      }
+    },
+    {
+      "check": "original audit duplicates_collapsed = 4,568",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "refresh occurrences = 4,849 rows; one stored snapshot per review identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "refresh 1,461 / 342 / 3,388 / 24 / 3,364",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "merge_frames re-run reproduces stored 'split'",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "merge_frames re-run reproduces stored 'split_inheritance'",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "merge_frames re-run reproduces stored 'integration_split_group'",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "merge_frames re-run reproduces stored 'split_group'",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "merge_frames re-run reproduces stored 'text_key'",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "merge audit 'old_unique_rows' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 14326,
+        "stored": 14326
+      }
+    },
+    {
+      "check": "merge audit 'new_unique_rows' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 3364,
+        "stored": 3364
+      }
+    },
+    {
+      "check": "merge audit 'merged_unique_rows' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 17690,
+        "stored": 17690
+      }
+    },
+    {
+      "check": "merge audit 'exact_overlap_retrieval_rows' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 1461,
+        "stored": 1461
+      }
+    },
+    {
+      "check": "merge audit 'exact_overlap_unique_texts' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 342,
+        "stored": 342
+      }
+    },
+    {
+      "check": "merge audit 'cosmetic_old_variant_unique_texts' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 157,
+        "stored": 157
+      }
+    },
+    {
+      "check": "merge audit 'updated_review_identities' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 0,
+        "stored": 0
+      }
+    },
+    {
+      "check": "merge audit 'existing_split_identity_conflicts' reproduced",
+      "passed": true,
+      "detail": {
+        "rerun": 0,
+        "stored": 0
+      }
+    },
+    {
+      "check": "every new text came from a single store",
+      "passed": true,
+      "detail": {
+        "google_play": 3309,
+        "apple_app_store": 55
+      }
+    },
+    {
+      "check": "gate recomputed from content_clean equals stored topic_eligible (17,690 texts)",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "topic_text recomputed equals stored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "split_group recomputed equals stored",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "integration_split_group equals split_group for every text (no review-ID version links)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "modeling set = 2,160 rows identical to modeling_reviews.csv",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "original 70/15/15 group split (seed 42) reproduced for all 14,326 texts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "teacher artifact hashes equal those recorded at integration",
+      "passed": true,
+      "detail": {
+        "topic_terms_vectorizer.joblib": "6f52d5bcc78f12589668219a41301a09995be9f4d04b7b5aa905f7908ce436c7",
+        "topic_svd.joblib": "5c4dfb7295a887b30dc5d8677d9c702e041cc1a7e84f218832d1c23167da014c",
+        "cluster_model.joblib": "63d75673605dfc0244851a9da17014f5a05746b2dff0e90d197e5c656596938a"
+      }
+    },
+    {
+      "check": "teacher reproduces stored topic ids (2,531 original eligible)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "teacher reproduces stored category ids (original)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "teacher reproduces stored merged margins (original, |diff| < 1e-9)",
+      "passed": true,
+      "detail": 9.812029660993815e-17
+    },
+    {
+      "check": "q95/q99 topic thresholds reproduced from original training distances",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "all 3,140 eligible texts reconstructed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "teacher reproduces stored topic/category for all eligible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "teacher reproduces stored merged margins for all eligible (|diff| < 1e-9)",
+      "passed": true,
+      "detail": 9.812029660993815e-17
+    },
+    {
+      "check": "category of nearest topic = argmin of merged category distances",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "teacher reproduces stored nearest-centroid distance (new)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "skin-guard regex identical in finalize (original) and integrate (refresh)",
+      "passed": true,
+      "detail": "kulit|wajah|skin|face|scann?|skan|anal[iy]s|analisa|muka"
+    },
+    {
+      "check": "recomputed rules reproduce stored review_required for all 3,140 eligible",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "check": "stored q99/empty flags (refresh) equal recomputed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "human-checked file covers exactly the 324 test texts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "157 refresh texts share a group key with an original group",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

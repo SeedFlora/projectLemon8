@@ -1,0 +1,562 @@
+{
+  "original": "outputs\\training_2026_10_03",
+  "repro": "outputs\\revision_2026_11_07\\repro_training",
+  "models": {
+    "LazarusNLP/NusaBERT-base": {
+      "settings_identical": {
+        "batch_size": true,
+        "accumulation": true,
+        "epochs": true,
+        "learning_rate": true,
+        "head_learning_rate": true,
+        "rank": true,
+        "warmup_ratio": true,
+        "max_grad_norm": true,
+        "seed": true,
+        "max_length": true,
+        "weight_decay": true,
+        "head_dropout": true
+      },
+      "data_sha_identical": true,
+      "label_map_sha_identical": true,
+      "revision_identical": true,
+      "class_weights_identical": true,
+      "weighted_objective_original": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+      "best_epoch": {
+        "original": 3,
+        "repro": 3
+      },
+      "epochs": [
+        {
+          "train_loss": {
+            "original": 2.0499378122208074,
+            "repro": 2.0499378122208074,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.9998539572670346,
+            "repro": 1.9998539572670346,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.46684966925701876,
+            "repro": 0.46684966925701876,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.5587301587301587,
+            "repro": 0.5587301587301587,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.905286939656711,
+            "repro": 1.905286939656711,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.7827986229033697,
+            "repro": 1.7827986229033697,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.6034750953919534,
+            "repro": 0.6034750953919534,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.6761904761904762,
+            "repro": 0.6761904761904762,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.7215171803932767,
+            "repro": 1.7215171803932767,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.6734325000217982,
+            "repro": 1.6734325000217982,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.6751962877941937,
+            "repro": 0.6751962877941937,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.7206349206349206,
+            "repro": 0.7206349206349206,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        }
+      ],
+      "max_abs_diff_validation_f1_macro": 0.0,
+      "max_abs_diff_train_loss": 0.0,
+      "test_metrics": {
+        "accuracy": {
+          "original": 0.7808641975308642,
+          "repro": 0.7808641975308642,
+          "abs_diff": 0.0
+        },
+        "balanced_accuracy": {
+          "original": 0.7244796174399211,
+          "repro": 0.7244796174399211,
+          "abs_diff": 0.0
+        },
+        "f1_macro": {
+          "original": 0.715149716451436,
+          "repro": 0.715149716451436,
+          "abs_diff": 0.0
+        },
+        "f1_weighted": {
+          "original": 0.745690777454857,
+          "repro": 0.745690777454857,
+          "abs_diff": 0.0
+        }
+      },
+      "test_predictions_identical": 324,
+      "test_rows": 324,
+      "max_abs_diff_test_probabilities": 0.0,
+      "runtime_seconds": {
+        "original": 193.69425269999192,
+        "repro": 235.0665258999943
+      }
+    },
+    "jinaai/jina-embeddings-v5-text-nano-classification": {
+      "settings_identical": {
+        "batch_size": true,
+        "accumulation": true,
+        "epochs": true,
+        "learning_rate": true,
+        "head_learning_rate": true,
+        "rank": true,
+        "warmup_ratio": true,
+        "max_grad_norm": true,
+        "seed": true,
+        "max_length": true,
+        "weight_decay": true,
+        "head_dropout": true
+      },
+      "data_sha_identical": true,
+      "label_map_sha_identical": true,
+      "revision_identical": true,
+      "class_weights_identical": true,
+      "weighted_objective_original": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+      "best_epoch": {
+        "original": 3,
+        "repro": 3
+      },
+      "epochs": [
+        {
+          "train_loss": {
+            "original": 2.023692181673119,
+            "repro": 2.023692181673119,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.866797905876523,
+            "repro": 1.866797905876523,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.5660595946576071,
+            "repro": 0.5660595946576071,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.7111111111111111,
+            "repro": 0.7111111111111111,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.5817309965983886,
+            "repro": 1.5817309965983886,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.3969531294845399,
+            "repro": 1.3969531294845399,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.7314989725187093,
+            "repro": 0.7314989725187093,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.8095238095238095,
+            "repro": 0.8095238095238095,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.249834610317037,
+            "repro": 1.249834610317037,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.2543128138496762,
+            "repro": 1.2543128138496762,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.8328898623662766,
+            "repro": 0.8328898623662766,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.8571428571428571,
+            "repro": 0.8571428571428571,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        }
+      ],
+      "max_abs_diff_validation_f1_macro": 0.0,
+      "max_abs_diff_train_loss": 0.0,
+      "test_metrics": {
+        "accuracy": {
+          "original": 0.8950617283950617,
+          "repro": 0.8950617283950617,
+          "abs_diff": 0.0
+        },
+        "balanced_accuracy": {
+          "original": 0.8249699742781252,
+          "repro": 0.8249699742781252,
+          "abs_diff": 0.0
+        },
+        "f1_macro": {
+          "original": 0.8521668059047145,
+          "repro": 0.8521668059047145,
+          "abs_diff": 0.0
+        },
+        "f1_weighted": {
+          "original": 0.8884684292046864,
+          "repro": 0.8884684292046864,
+          "abs_diff": 0.0
+        }
+      },
+      "test_predictions_identical": 324,
+      "test_rows": 324,
+      "max_abs_diff_test_probabilities": 0.0,
+      "runtime_seconds": {
+        "original": 124.58970680000493,
+        "repro": 314.06681269999535
+      }
+    },
+    "nomic-ai/nomic-embed-text-v2-moe": {
+      "settings_identical": {
+        "batch_size": true,
+        "accumulation": true,
+        "epochs": true,
+        "learning_rate": true,
+        "head_learning_rate": true,
+        "rank": true,
+        "warmup_ratio": true,
+        "max_grad_norm": true,
+        "seed": true,
+        "max_length": true,
+        "weight_decay": true,
+        "head_dropout": true
+      },
+      "data_sha_identical": true,
+      "label_map_sha_identical": true,
+      "revision_identical": true,
+      "class_weights_identical": true,
+      "weighted_objective_original": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+      "best_epoch": {
+        "original": 3,
+        "repro": 3
+      },
+      "epochs": [
+        {
+          "train_loss": {
+            "original": 1.9298195618300904,
+            "repro": 1.9298120436113497,
+            "abs_diff": 7.5182187406763745e-06
+          },
+          "validation_loss": {
+            "original": 1.6398048662004017,
+            "repro": 1.6397039867582774,
+            "abs_diff": 0.00010087944212422428
+          },
+          "validation_f1_macro": {
+            "original": 0.8284186976946526,
+            "repro": 0.8284186976946526,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.8380952380952381,
+            "repro": 0.8380952380952381,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.3246742836508918,
+            "repro": 1.3246468123756374,
+            "abs_diff": 2.7471275254375982e-05
+          },
+          "validation_loss": {
+            "original": 1.1326523410895515,
+            "repro": 1.132631697825023,
+            "abs_diff": 2.0643264528441563e-05
+          },
+          "validation_f1_macro": {
+            "original": 0.8887334646291174,
+            "repro": 0.8887334646291174,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.8984126984126984,
+            "repro": 0.8984126984126984,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.0035514093244804,
+            "repro": 1.0035047038145397,
+            "abs_diff": 4.670550994068101e-05
+          },
+          "validation_loss": {
+            "original": 0.9933152475054302,
+            "repro": 0.9935207735924494,
+            "abs_diff": 0.00020552608701918107
+          },
+          "validation_f1_macro": {
+            "original": 0.901135916230464,
+            "repro": 0.901135916230464,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.9142857142857143,
+            "repro": 0.9142857142857143,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        }
+      ],
+      "max_abs_diff_validation_f1_macro": 0.0,
+      "max_abs_diff_train_loss": 4.670550994068101e-05,
+      "test_metrics": {
+        "accuracy": {
+          "original": 0.9320987654320988,
+          "repro": 0.9320987654320988,
+          "abs_diff": 0.0
+        },
+        "balanced_accuracy": {
+          "original": 0.9377819214887323,
+          "repro": 0.9377819214887323,
+          "abs_diff": 0.0
+        },
+        "f1_macro": {
+          "original": 0.9256825370487366,
+          "repro": 0.9256825370487366,
+          "abs_diff": 0.0
+        },
+        "f1_weighted": {
+          "original": 0.931468688072822,
+          "repro": 0.931468688072822,
+          "abs_diff": 0.0
+        }
+      },
+      "test_predictions_identical": 324,
+      "test_rows": 324,
+      "max_abs_diff_test_probabilities": 0.006944869999999992,
+      "runtime_seconds": {
+        "original": 865.5419148000074,
+        "repro": 1576.1013360999932
+      }
+    },
+    "jhu-clsp/mmBERT-small": {
+      "settings_identical": {
+        "batch_size": true,
+        "accumulation": true,
+        "epochs": true,
+        "learning_rate": true,
+        "head_learning_rate": true,
+        "rank": true,
+        "warmup_ratio": true,
+        "max_grad_norm": true,
+        "seed": true,
+        "max_length": true,
+        "weight_decay": true,
+        "head_dropout": true
+      },
+      "data_sha_identical": true,
+      "label_map_sha_identical": true,
+      "revision_identical": true,
+      "class_weights_identical": true,
+      "weighted_objective_original": "sum(unreduced_CE * inverse_frequency_weight[target]) / actual_effective_batch_examples; weights have train-mean1",
+      "best_epoch": {
+        "original": 3,
+        "repro": 3
+      },
+      "epochs": [
+        {
+          "train_loss": {
+            "original": 2.043066532340667,
+            "repro": 2.043066532340667,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.87682377819031,
+            "repro": 1.87682377819031,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.7710055945656444,
+            "repro": 0.7710055945656444,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.8158730158730159,
+            "repro": 0.8158730158730159,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.5989705661188058,
+            "repro": 1.5989705661188058,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.4302440244054038,
+            "repro": 1.4302440244054038,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.8976480503823,
+            "repro": 0.8976480503823,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.8888888888888888,
+            "repro": 0.8888888888888888,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        },
+        {
+          "train_loss": {
+            "original": 1.3038206857572177,
+            "repro": 1.3038206857572177,
+            "abs_diff": 0.0
+          },
+          "validation_loss": {
+            "original": 1.3025693891540406,
+            "repro": 1.3025693891540406,
+            "abs_diff": 0.0
+          },
+          "validation_f1_macro": {
+            "original": 0.9073813824368865,
+            "repro": 0.9073813824368865,
+            "abs_diff": 0.0
+          },
+          "validation_accuracy": {
+            "original": 0.9015873015873016,
+            "repro": 0.9015873015873016,
+            "abs_diff": 0.0
+          },
+          "optimizer_steps": {
+            "original": 96,
+            "repro": 96,
+            "abs_diff": 0.0
+          }
+        }
+      ],
+      "max_abs_diff_validation_f1_macro": 0.0,
+      "max_abs_diff_train_loss": 0.0,
+      "test_metrics": {
+        "accuracy": {
+          "original": 0.9012345679012346,
+          "repro": 0.9012345679012346,
+          "abs_diff": 0.0
+        },
+        "balanced_accuracy": {
+          "original": 0.8939546466507624,
+          "repro": 0.8939546466507624,
+          "abs_diff": 0.0
+        },
+        "f1_macro": {
+          "original": 0.8893647613509961,
+          "repro": 0.8893647613509961,
+          "abs_diff": 0.0
+        },
+        "f1_weighted": {
+          "original": 0.9015426896992833,
+          "repro": 0.9015426896992833,
+          "abs_diff": 0.0
+        }
+      },
+      "test_predictions_identical": 324,
+      "test_rows": 324,
+      "max_abs_diff_test_probabilities": 0.0,
+      "runtime_seconds": {
+        "original": 1260.977378399999,
+        "repro": 1224.8839939000027
+      }
+    }
+  }
+}

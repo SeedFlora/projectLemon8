@@ -1,0 +1,10 @@
+id,name_id,name_en,definition_id,definition_en,teacher_topic_ids
+0,Resep dan memasak,Recipes and cooking,"Mencari resep, menu, ide makanan, atau belajar memasak.","Finding recipes, menus, or food ideas, or learning to cook.",0;5
+1,Lifestyle dan rekomendasi,Lifestyle and recommendations,"Referensi skincare, makeup, fashion, kesehatan, dan rekomendasi produk; ulasan sering membahas beberapa tema sekaligus.","Skincare, make-up, fashion, and health references and product recommendations. Note: reviews often discuss several themes at once.",1;7;10
+2,Akun dan login TikTok,TikTok account and login,"Login, penautan TikTok, pemulihan, atau kehilangan akun.","Login, TikTok linking, recovery, or loss of an account.",2
+3,Konten dan ide kreatif,Content and creative ideas,"Isi konten, inspirasi, kreativitas, kualitas konten, dan kegiatan kreator.","Content, inspiration, creativity, content quality, and creator activity.",3;4
+4,Penggunaan aplikasi dan komunitas,App use and community,"Antarmuka, akses, posting, interaksi, pengalaman memakai aplikasi, dan komunitas. Cluster ini luas dan perlu ditelaah.","Interface, access, posting, interaction, app experience, and community. Note: this cluster is broad and needs scrutiny.",6
+5,Edit foto dan video,Photo and video editing,Fitur penyuntingan foto/video dan alur mengunggah hasil edit.,Photo or video editing features and uploading edited results.,8
+6,Analisis kulit dan wajah,Skin and face analysis,"Pemeriksaan, scan, kondisi kulit, atau bentuk wajah; anggota tanpa istilah relevan masuk antrean review.","Skin or face checks and scans, skin condition, or face shape. Note: members without a relevant term go to the review queue.",9
+7,Iklan dan promosi,Ads and promotion,Kehadiran iklan atau kesesuaian aplikasi dengan promosi.,"Presence of ads, or whether the app matches its promotion.",11
+X,Tidak ada / tidak jelas,None or unclear,"Ulasan tidak membahas salah satu kategori di atas, atau maknanya tidak bisa ditentukan.","The review discusses none of the categories above, or its meaning cannot be determined.",

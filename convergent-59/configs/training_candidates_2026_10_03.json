@@ -1,0 +1,324 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-10-03",
+  "scope": "Exactly five distinct recent Indonesian-relevant bidirectional encoder families for supervised adaptation to eight Lemon8 service labels. This is a practical researched shortlist, not an exhaustive worldwide newest ranking.",
+  "method": "supervised_lora_8class",
+  "num_labels": 8,
+  "label_provenance": "Cluster-derived pseudo-labels; test scores measure agreement with those labels until independent human annotation exists.",
+  "research_status": "All five pretrained encoders completed valid three-epoch supervised LoRA runs on CUDA. Initial invalid mGTE trial was archived and replaced by fresh training after class initialization guard, buffer reset, and exhaustive checkpoint-weight identity proof passed. mmBERT was selected by validation macro-F1 only. CPU checkpoint verification is tracked separately; metrics remain pseudo-label agreement.",
+  "historical_frozen_probe_config": "docs/bert_candidates_2026.json",
+  "common_training_recommendation": {
+    "encoder_adaptation": "Train attention LoRA and a newly initialized eight-class head; do not cache frozen embeddings for this comparison.",
+    "pooling_head": "Use differentiable encoder forward, candidate-specific masked pooling, dropout, and a linear eight-logit classifier.",
+    "setting_status": "Five valid three-epoch CUDA runs completed, including corrected fresh mGTE retraining. Effective settings and checkpoint identity evidence are recorded per manifest/result.",
+    "completed_run_summary": {
+      "results_directory": "outputs/training_2026_10_03",
+      "completed_distinct_models": 5,
+      "minimum_required_valid_models": 5,
+      "all_required_valid_completed": true,
+      "archived_invalid_trial_model": "Alibaba-NLP/gte-multilingual-base",
+      "archived_invalid_trial_directory": "outputs/training_2026_10_03/invalid_attempts/mgte_hf5_initialization",
+      "archived_invalid_trial_reason": "Initial HF5 class guard bypass reinitialized learned weights after loading; that trial is excluded and replaced by corrected fresh three-epoch mGTE training.",
+      "fresh_mgte_pretrained_identity": {
+        "every_parameter_equal_after_dtype_cast": true,
+        "tensors_verified": 136,
+        "values_verified": 305368320,
+        "correction": "mgte_hf5_initialization_and_buffer_correction_v2"
+      },
+      "epochs_each": 3,
+      "device_all": "cuda",
+      "quantization_all": "none",
+      "train_rows": 1521,
+      "validation_rows": 315,
+      "test_rows": 324,
+      "optimizer_updates_each_epoch": 96,
+      "selected_model": "jhu-clsp/mmBERT-small",
+      "selection": "Highest validation macro-F1 among all five valid runs; test scores are not used for selection.",
+      "selected_dataset_sha256": "ee7961efe6c73f595c4693116ca2b00f5c4f1da9b5d74e016bf259248b0f963e",
+      "label_map_sha256": "ea4a2a5ba1c4d75ce180e07c12f37af91fc4e575ba4fefd13686419f8ad09c2a",
+      "cpu_verification_note": "All five checkpoint_verification_cpu.json files passed9/9 actual artifact and held-out inference checks; this does not establish human-label accuracy.",
+      "cpu_verified_distinct_models": 5,
+      "cpu_checks_each": 9
+    },
+    "lora_rank": 4,
+    "lora_alpha": 8,
+    "initial_research_suggestion": {
+      "lora_rank": 8,
+      "lora_alpha": 16,
+      "status": "Superseded by rank4/alpha8 for the actual run with a 25% CUDA memory cap."
+    },
+    "lora_dropout": 0.05,
+    "max_length": 128,
+    "train_batch_size": 1,
+    "eval_batch_size": 2,
+    "gradient_accumulation_steps": 16,
+    "uniform_batch_fields_scope": "The train_batch_size=1 and gradient_accumulation_steps=16 fields describe the conservative uniform alternative. The actual sequential run uses actual_per_model_batch_map below.",
+    "actual_per_model_batch_map": {
+      "jhu-clsp/mmBERT-small": {
+        "train_batch_size": 1,
+        "gradient_accumulation_steps": 16,
+        "effective_batch_examples": 16
+      },
+      "LazarusNLP/NusaBERT-base": {
+        "train_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "effective_batch_examples": 16
+      },
+      "Alibaba-NLP/gte-multilingual-base": {
+        "train_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "effective_batch_examples": 16
+      },
+      "nomic-ai/nomic-embed-text-v2-moe": {
+        "train_batch_size": 2,
+        "gradient_accumulation_steps": 8,
+        "effective_batch_examples": 16
+      },
+      "jinaai/jina-embeddings-v5-text-nano-classification": {
+        "train_batch_size": 4,
+        "gradient_accumulation_steps": 4,
+        "effective_batch_examples": 16
+      }
+    },
+    "optimizer_updates_per_epoch_current_dataset": 96,
+    "batch_protocol_note": "Microbatches vary to improve shared-GPU throughput while keeping16 examples per full optimizer group and96 updates per epoch on the current training data. Final partial group uses its actual size. Padding, dropout RNG, and floating-point reduction differences mean these runs are not bit-identical to uniform1/16 training.",
+    "gradient_checkpointing": true,
+    "checkpoint_use_reentrant": false,
+    "precision": "Actual runner uses float16 encoder/mixed precision for CUDA LoRA and float32 on CPU; verify effective dtype per model.",
+    "learning_rate_starting_point": 0.0002,
+    "head_learning_rate": 0.001,
+    "epochs_starting_point": 3,
+    "seed": 42,
+    "head_dropout": 0.1,
+    "cuda_memory_fraction": 0.25,
+    "cuda_cap_note": "Per-process PyTorch allocation cap is 25% of nominal GPU memory, about 2 GB on an 8 GB GPU; this is not 25% of currently free memory and does not reserve memory against other processes.",
+    "selection_metric": "validation macro-F1",
+    "imbalance": "Compute class weights from training rows only, after split and label review; use weighted cross-entropy when class imbalance is present. Preserve natural validation/test distributions.",
+    "gpu_policy": "Actual PowerShell launcher runs separate sequential model processes with device=cuda and a 25% allocation cap. Detect available VRAM before each run; other users' GPU processes remain running. An explicit CUDA run records a failure rather than silently changing the comparison to CPU.",
+    "quantization": "Actual launcher defaults to none. Optional 4bit must be a separately recorded tested setting; the audited Nomic MoE helper rejects 4bit. Embeddings and bare MoE expert Parameters are not automatically quantized by bitsandbytes Linear replacement."
+  },
+  "verified_environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.11.0",
+    "transformers_native_code_repository": "https://github.com/huggingface/transformers",
+    "transformers_native_code_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+    "peft": "0.19.1",
+    "accelerate": "1.14.0",
+    "bitsandbytes": "0.49.2",
+    "native_config_mapping": {
+      "bert": true,
+      "modernbert": true,
+      "eurobert": true,
+      "gte": false,
+      "nomic_bert": true,
+      "nomic_bert_moe": false
+    },
+    "important": "Native nomic_bert registration describes dense NomicBERT and does not validate this v2 MoE checkpoint. Do not upgrade global dependencies while other GPU jobs are running."
+  },
+  "candidates": [
+    {
+      "key": "mmbert_small",
+      "name": "mmBERT-small",
+      "family": "ModernBERT multilingual MLM",
+      "model_id": "jhu-clsp/mmBERT-small",
+      "revision": "abc32620dd4f6ab06f5fbe905dc25f310618e09f",
+      "release_date": "2025-09-09",
+      "release_evidence": "Publisher release blog; paper first submitted 2025-09-08.",
+      "parameters_approx": 140000000,
+      "model_type": "modernbert",
+      "hidden_size": 384,
+      "indonesian_evidence": "Checkpoint language metadata includes ind; publisher multilingual corpus contains 1,833 languages.",
+      "license": "mit",
+      "trust_remote_code": false,
+      "native_transformers": true,
+      "native_code_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+      "pooling": "masked_mean",
+      "prefix": "",
+      "lora_target_modules": [
+        "Wqkv"
+      ],
+      "load_kwargs": {
+        "attn_implementation": "sdpa",
+        "use_safetensors": false
+      },
+      "compatibility_notes": "Installed ModernBERT attention source confirms fused Wqkv Linear and gradient checkpointing. Set reference_compile=False if compilation interferes with adapters; validate loaded backbone keys rather than train a randomly initialized backbone.",
+      "sources": {
+        "model": "https://huggingface.co/jhu-clsp/mmBERT-small",
+        "api": "https://huggingface.co/api/models/jhu-clsp/mmBERT-small",
+        "release": "https://huggingface.co/blog/mmbert",
+        "paper": "https://arxiv.org/abs/2509.06888",
+        "code": "https://github.com/huggingface/transformers/blob/e7b5b964e6f64923f2770208178f3ed367978895/src/transformers/models/modernbert/modeling_modernbert.py"
+      }
+    },
+    {
+      "key": "nusabert_base",
+      "name": "NusaBERT-base",
+      "family": "Indonesian and regional-language continued-pretrained BERT",
+      "model_id": "LazarusNLP/NusaBERT-base",
+      "revision": "e52beecf63a65daeae103c4fe8ad6edbf3e9743b",
+      "release_date": "2024-03-04",
+      "release_evidence": "First paper submission, not an exact checkpoint public-release claim.",
+      "parameters": 110675488,
+      "model_type": "bert",
+      "hidden_size": 768,
+      "indonesian_evidence": "Indonesian and regional Indonesian languages explicitly listed by publisher.",
+      "license": "apache-2.0",
+      "trust_remote_code": false,
+      "native_transformers": true,
+      "native_code_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+      "pooling": "masked_mean",
+      "prefix": "",
+      "lora_target_modules": [
+        "query",
+        "value"
+      ],
+      "load_kwargs": {
+        "use_safetensors": true,
+        "add_pooling_layer": false
+      },
+      "compatibility_notes": "Standard native BERT. This is a 2024 domain/language reference, not a 2026 model. Smallest total parameter count of the five.",
+      "sources": {
+        "model": "https://huggingface.co/LazarusNLP/NusaBERT-base",
+        "api": "https://huggingface.co/api/models/LazarusNLP/NusaBERT-base",
+        "paper": "https://arxiv.org/abs/2403.01817",
+        "code": "https://github.com/huggingface/transformers/blob/e7b5b964e6f64923f2770208178f3ed367978895/src/transformers/models/bert/modeling_bert.py"
+      }
+    },
+    {
+      "key": "mgte_multilingual_base",
+      "name": "mGTE multilingual base",
+      "family": "Multilingual RoPE and GLU BERT encoder with contrastive retrieval training",
+      "model_id": "Alibaba-NLP/gte-multilingual-base",
+      "revision": "9bbca17d9273fd0d03d5725c7a4b0f6b45142062",
+      "release_date": "2024-07-29",
+      "release_evidence": "First mGTE paper submission. Native integration on 2026-09-30 is a software update, not new pretraining.",
+      "parameters": 305369089,
+      "model_type": "new",
+      "hidden_size": 768,
+      "indonesian_evidence": "Publisher checkpoint metadata includes id among 75 language tags.",
+      "license": "apache-2.0",
+      "trust_remote_code": true,
+      "native_transformers": false,
+      "code_repository": "Alibaba-NLP/new-impl",
+      "code_revision": "40ced75c3017eb27626c9d4ea981bde21a2662f4",
+      "pooling": "cls",
+      "prefix": "",
+      "lora_target_modules": [
+        "qkv_proj"
+      ],
+      "load_kwargs": {
+        "unpad_inputs": false,
+        "use_memory_efficient_attention": false
+      },
+      "compatibility_notes": "pack_qkv=True uses qkv_proj. Remote source calls legacy get_extended_attention_mask; installed Transformers5.11 needs a validated compatibility adapter or isolated4.x environment. Do not silently skip a required fifth-family comparison.",
+      "native_alternative": {
+        "model_id": "alibaba-nlp-community/gte-multilingual-base",
+        "revision": "fdaec56c6a50d6ebcf691f616ee83a166346b76c",
+        "model_type": "gte",
+        "transformers_version": "5.18.0",
+        "native_code_revision": "a906d3c4b65095f2308b6a6a193e934d03b8eb5d",
+        "trust_remote_code": false,
+        "integration_date": "2026-09-30",
+        "status": "Model metadata and official tagged source verified; pretrained native loading has not been run. Use isolated environment rather than global upgrade."
+      },
+      "sources": {
+        "model": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base",
+        "api": "https://huggingface.co/api/models/Alibaba-NLP/gte-multilingual-base",
+        "paper": "https://arxiv.org/abs/2407.19669",
+        "remote_code": "https://huggingface.co/Alibaba-NLP/new-impl/blob/40ced75c3017eb27626c9d4ea981bde21a2662f4/modeling.py",
+        "native_model": "https://huggingface.co/alibaba-nlp-community/gte-multilingual-base",
+        "native_docs": "https://huggingface.co/docs/transformers/main/model_doc/gte",
+        "native_tagged_code": "https://github.com/huggingface/transformers/blob/a906d3c4b65095f2308b6a6a193e934d03b8eb5d/src/transformers/models/gte/modeling_gte.py"
+      }
+    },
+    {
+      "key": "nomic_v2_moe",
+      "name": "Nomic Embed text v2 MoE",
+      "family": "Sparse multilingual BERT MoE embedding encoder",
+      "model_id": "nomic-ai/nomic-embed-text-v2-moe",
+      "revision": "1066b6599d099fbb93dfcb64f9c37a7c9e503e85",
+      "release_date": "2025-02-11",
+      "release_evidence": "First paper submission; model repository created February2025.",
+      "parameters": 475292928,
+      "active_parameters_approx": 305000000,
+      "model_type": "nomic_bert",
+      "hidden_size": 768,
+      "indonesian_evidence": "Publisher checkpoint metadata includes id among 101 language tags.",
+      "license": "apache-2.0",
+      "trust_remote_code": true,
+      "native_transformers": false,
+      "code_repository": "nomic-ai/nomic-bert-2048",
+      "code_revision": "7710840340a098cfb869c4f65e87cf2b1b70caca",
+      "pooling": "masked_mean",
+      "prefix": "search_document: ",
+      "lora_target_modules": [
+        "Wqkv"
+      ],
+      "config_overrides": {
+        "use_flash_attn": false,
+        "fused_bias_fc": false,
+        "fused_dropout_add_ln": false,
+        "use_xentropy": false,
+        "use_cache": false,
+        "add_pooling_layer": false
+      },
+      "compatibility_notes": "Native dense NomicBERT cannot safely load v2 MoE. Pinned remote implementation has pure PyTorch MoE fallback and non-reentrant checkpointing. Its custom from_pretrained and bare expert Parameters require actual dtype/quantization verification. Legacy masking API requires a validated compatibility adapter or isolated4.x environment. Train attention LoRA while router and expert tensors remain frozen; this still adapts the encoder through supervised gradients.",
+      "sources": {
+        "model": "https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe",
+        "api": "https://huggingface.co/api/models/nomic-ai/nomic-embed-text-v2-moe",
+        "paper": "https://arxiv.org/abs/2502.07972",
+        "remote_code": "https://huggingface.co/nomic-ai/nomic-bert-2048/blob/7710840340a098cfb869c4f65e87cf2b1b70caca/modeling_hf_nomic_bert.py",
+        "training_repo": "https://github.com/nomic-ai/contrastors",
+        "dense_native_docs": "https://huggingface.co/docs/transformers/model_doc/nomic_bert"
+      }
+    },
+    {
+      "key": "jina_v5_nano_classification",
+      "name": "Jina embeddings v5 text nano classification",
+      "family": "EuroBERT bidirectional encoder with task-targeted embedding distillation",
+      "model_id": "jinaai/jina-embeddings-v5-text-nano-classification",
+      "revision": "a0129e9b8ea4c54f3dfd250793380d8d69058da3",
+      "release_date": "2026-02-18",
+      "release_evidence": "Publisher v5 model-card public release; paper first submitted 2026-02-17. Merged classification repository existed before the announced release.",
+      "parameters": 211766016,
+      "publisher_multi_adapter_parameter_claim": 239000000,
+      "model_type": "eurobert",
+      "hidden_size": 768,
+      "indonesian_evidence": "Primary paper TableA13 explicitly evaluates IndonesianClassification (Idn), NusaXClassification, and NusaXEmotionClassification. This is evaluation evidence; EuroBERT's main pretraining focus is not Indonesian.",
+      "license": "cc-by-nc-4.0",
+      "trust_remote_code": false,
+      "native_transformers": true,
+      "native_code_revision": "e7b5b964e6f64923f2770208178f3ed367978895",
+      "pooling": "last_nonpadding_token",
+      "prefix": "Document: ",
+      "lora_target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "load_kwargs": {
+        "attn_implementation": "sdpa",
+        "use_safetensors": true
+      },
+      "config_overrides": {
+        "use_cache": false
+      },
+      "compatibility_notes": "Use the merged classification checkpoint and native AutoModel. Original jina-embeddings-v5-text-nano wrapper requires remote code and inference encode is unsuitable for supervised backward. Merged classification weights already contain publisher adapter; add a separate new LoRA and eight-class head. Native source and 11.7KB safetensors header confirm matching state names. Tiny CPU forward/backward passed with nonzero LoRA/head gradients and checkpointing, but pretrained loading still requires runner verification.",
+      "sources": {
+        "model": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano-classification",
+        "api": "https://huggingface.co/api/models/jinaai/jina-embeddings-v5-text-nano-classification",
+        "release_model_card": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano",
+        "paper": "https://arxiv.org/abs/2602.15547",
+        "indonesian_evaluation": "https://arxiv.org/html/2602.15547v1",
+        "native_docs": "https://huggingface.co/docs/transformers/model_doc/eurobert",
+        "native_code": "https://github.com/huggingface/transformers/blob/e7b5b964e6f64923f2770208178f3ed367978895/src/transformers/models/eurobert/modeling_eurobert.py",
+        "pinned_wrapper_reference": "https://huggingface.co/jinaai/jina-embeddings-v5-text-nano/blob/8a7f00aac812071b69403df470f1038ec85f8925/modeling_jina_embeddings_v5.py"
+      }
+    }
+  ],
+  "not_counted_as_new_candidates": {
+    "jina_v3_hf": "Native integration in March2026 does not change the 2024 underlying v3 research release; v5 nano is an actual2026 replacement with a smaller native encoder.",
+    "gte_native_conversion": "The September2026 native conversion is the same mGTE2024 family, not a sixth new model or new pretraining.",
+    "indobert_original": "Useful old2020 baseline, not a recent model.",
+    "e5_clustering_reference": "The encoder used to generate the cluster labels must not be presented as independent human ground truth."
+  }
+}

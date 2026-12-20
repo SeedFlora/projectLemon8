@@ -1,0 +1,3965 @@
+{
+  "schema_version": 1,
+  "purpose": "Reviewer comments 6, 7 and 8 (Convergent AI 2026, submission 59): matched-cohort results and statistics",
+  "settings": {
+    "matched_cohort": "320 test reviews whose human-checked label (PelabelB) is not X; rows sorted by row_id",
+    "index_matrix_320": "numpy.random.default_rng(2026).integers(0, 320, size=(10000, 320)), shared by every system, both label sources and the first-pass labels (identical to human_label_metrics.py)",
+    "index_matrix_324": "numpy.random.default_rng(2026).integers(0, 324, size=(10000, 324)) (identical to bootstrap_metrics.py)",
+    "macro_f1": "bootstrap_metrics.macro_f1 (classes present in truth or prediction); fixed-8 sensitivity = bootstrap_metrics.macro_f1_fixed_classes",
+    "intervals": "percentile, numpy linear interpolation (human_label_metrics.interval)",
+    "gap_change": "[F1pseudo(base)-F1pseudo(enc)] - [F1human(base)-F1human(enc)] computed inside each resample",
+    "balanced_accuracy": "mean recall over classes present in the (resampled) truth",
+    "mcnemar": "bootstrap_metrics.mcnemar_exact (exact two-sided binomial on discordant pairs)",
+    "teacher": "pseudo-labels used as predictions",
+    "names_policy": "annotator names and initials are not reported; only whether fields are non-empty or identical"
+  },
+  "software": {
+    "python": "3.13.5",
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.17.1",
+    "openpyxl": "3.1.5"
+  },
+  "verification": {
+    "prediction_files_sha256_match_bootstrap_metrics_json": true,
+    "workbooks_sha256_match_human_label_metrics_json": true,
+    "human_macro_f1_points_and_ci_match_human_label_metrics_json": true,
+    "human_gap_ci95_ci99_match_human_label_metrics_json": [
+      {
+        "encoder": "mmbert_small",
+        "matches_human_label_metrics_json": true
+      },
+      {
+        "encoder": "nomic_v2_moe",
+        "matches_human_label_metrics_json": true
+      },
+      {
+        "encoder": "mgte_base",
+        "matches_human_label_metrics_json": true
+      },
+      {
+        "encoder": "jina_v5_nano",
+        "matches_human_label_metrics_json": true
+      },
+      {
+        "encoder": "nusabert_base",
+        "matches_human_label_metrics_json": true
+      }
+    ],
+    "pseudo_324_ci_fixed8_and_absence_counts_match_bootstrap_metrics_json": true,
+    "mcnemar_pseudo_324_and_human_320_match_stored": true
+  },
+  "comment_6": {
+    "matched_cohort_table": [
+      {
+        "key": "tfidf_lr",
+        "system": "TF-IDF + LR",
+        "pseudo_macro_f1": 0.972291858943684,
+        "pseudo_macro_f1_ci95": [
+          0.9444167655559814,
+          0.9923911375493912
+        ],
+        "pseudo_balanced_accuracy": 0.9631981097489817,
+        "pseudo_accuracy": 0.978125,
+        "human_macro_f1": 0.8153927659382785,
+        "human_macro_f1_ci95": [
+          0.753927585191016,
+          0.8621930336265408
+        ],
+        "human_balanced_accuracy": 0.8490688131313131,
+        "human_balanced_accuracy_ci95": [
+          0.8121409271004114,
+          0.8856770197612538
+        ],
+        "human_accuracy": 0.821875,
+        "human_accuracy_ci95": [
+          0.78125,
+          0.8625
+        ],
+        "human_n_correct": 263,
+        "drop_pseudo_minus_human": 0.1568990930054055,
+        "drop_ci95": [
+          0.10909000391293953,
+          0.21748687925833804
+        ]
+      },
+      {
+        "key": "mmbert_small",
+        "system": "mmBERT-small",
+        "pseudo_macro_f1": 0.889640303520545,
+        "pseudo_macro_f1_ci95": [
+          0.8371146322665866,
+          0.9284441582533858
+        ],
+        "pseudo_balanced_accuracy": 0.8940036780735322,
+        "pseudo_accuracy": 0.903125,
+        "human_macro_f1": 0.7630470335553622,
+        "human_macro_f1_ci95": [
+          0.6911559702917635,
+          0.8154119733916819
+        ],
+        "human_balanced_accuracy": 0.8062710376607735,
+        "human_balanced_accuracy_ci95": [
+          0.7505672093028178,
+          0.8557749495478154
+        ],
+        "human_accuracy": 0.778125,
+        "human_accuracy_ci95": [
+          0.73125,
+          0.821875
+        ],
+        "human_n_correct": 249,
+        "drop_pseudo_minus_human": 0.12659326996518283,
+        "drop_ci95": [
+          0.07737563285181576,
+          0.1849172045051057
+        ]
+      },
+      {
+        "key": "nomic_v2_moe",
+        "system": "Nomic v2 MoE",
+        "pseudo_macro_f1": 0.9271363646469812,
+        "pseudo_macro_f1_ci95": [
+          0.8867254078220106,
+          0.9583158544822625
+        ],
+        "pseudo_balanced_accuracy": 0.9386853634466191,
+        "pseudo_accuracy": 0.934375,
+        "human_macro_f1": 0.7911068552009344,
+        "human_macro_f1_ci95": [
+          0.7253275899961481,
+          0.8401256196752153
+        ],
+        "human_balanced_accuracy": 0.8428381032547699,
+        "human_balanced_accuracy_ci95": [
+          0.8045750236961651,
+          0.8804347326432757
+        ],
+        "human_accuracy": 0.80625,
+        "human_accuracy_ci95": [
+          0.7625,
+          0.8469531249999989
+        ],
+        "human_n_correct": 258,
+        "drop_pseudo_minus_human": 0.13602950944604686,
+        "drop_ci95": [
+          0.09021398487393416,
+          0.19276187698397934
+        ]
+      },
+      {
+        "key": "mgte_base",
+        "system": "mGTE",
+        "pseudo_macro_f1": 0.8975199340496258,
+        "pseudo_macro_f1_ci95": [
+          0.850281040890339,
+          0.9325130702087476
+        ],
+        "pseudo_balanced_accuracy": 0.9104966994242605,
+        "pseudo_accuracy": 0.903125,
+        "human_macro_f1": 0.8100050704269726,
+        "human_macro_f1_ci95": [
+          0.7467797418655039,
+          0.8573543715441871
+        ],
+        "human_balanced_accuracy": 0.8565393518518518,
+        "human_balanced_accuracy_ci95": [
+          0.8203921224709465,
+          0.8898385760765689
+        ],
+        "human_accuracy": 0.8125,
+        "human_accuracy_ci95": [
+          0.76875,
+          0.853125
+        ],
+        "human_n_correct": 260,
+        "drop_pseudo_minus_human": 0.08751486362265326,
+        "drop_ci95": [
+          0.03704554245105723,
+          0.1445818299556419
+        ]
+      },
+      {
+        "key": "jina_v5_nano",
+        "system": "Jina v5 nano",
+        "pseudo_macro_f1": 0.8524023119536339,
+        "pseudo_macro_f1_ci95": [
+          0.7840228837321837,
+          0.902018907258424
+        ],
+        "pseudo_balanced_accuracy": 0.8246325932973049,
+        "pseudo_accuracy": 0.896875,
+        "human_macro_f1": 0.7272321382473361,
+        "human_macro_f1_ci95": [
+          0.6489320417319484,
+          0.7831532989969351
+        ],
+        "human_balanced_accuracy": 0.7489886463844797,
+        "human_balanced_accuracy_ci95": [
+          0.687956997120376,
+          0.8040662993235455
+        ],
+        "human_accuracy": 0.765625,
+        "human_accuracy_ci95": [
+          0.71875,
+          0.8125
+        ],
+        "human_n_correct": 245,
+        "drop_pseudo_minus_human": 0.1251701737062978,
+        "drop_ci95": [
+          0.07618635207465174,
+          0.17941949319797382
+        ]
+      },
+      {
+        "key": "nusabert_base",
+        "system": "NusaBERT-base",
+        "pseudo_macro_f1": 0.721174636924411,
+        "pseudo_macro_f1_ci95": [
+          0.6389665432856368,
+          0.7793696851345963
+        ],
+        "pseudo_balanced_accuracy": 0.7247758856127421,
+        "pseudo_accuracy": 0.7875,
+        "human_macro_f1": 0.6657582975054754,
+        "human_macro_f1_ci95": [
+          0.5836480744875113,
+          0.7307065666929804
+        ],
+        "human_balanced_accuracy": 0.6969990079365078,
+        "human_balanced_accuracy_ci95": [
+          0.6424339273448635,
+          0.7577589934364612
+        ],
+        "human_accuracy": 0.734375,
+        "human_accuracy_ci95": [
+          0.684375,
+          0.78125
+        ],
+        "human_n_correct": 235,
+        "drop_pseudo_minus_human": 0.055416339418935534,
+        "drop_ci95": [
+          0.0011034156809772303,
+          0.12058936620425938
+        ]
+      },
+      {
+        "key": "teacher",
+        "system": "Teacher (pseudo-labels)",
+        "pseudo_macro_f1": 1.0,
+        "pseudo_macro_f1_ci95": [
+          1.0,
+          1.0
+        ],
+        "pseudo_balanced_accuracy": 1.0,
+        "pseudo_accuracy": 1.0,
+        "human_macro_f1": 0.8207982281025181,
+        "human_macro_f1_ci95": [
+          0.7587076376909719,
+          0.8663849376313763
+        ],
+        "human_balanced_accuracy": 0.8597791516109605,
+        "human_balanced_accuracy_ci95": [
+          0.8230189242805472,
+          0.8955862557244494
+        ],
+        "human_accuracy": 0.825,
+        "human_accuracy_ci95": [
+          0.784375,
+          0.865625
+        ],
+        "human_n_correct": 264,
+        "drop_pseudo_minus_human": 0.17920177189748188,
+        "drop_ci95": [
+          0.1336150623686237,
+          0.2412923623090281
+        ],
+        "note": "pseudo-label scores of the teacher are 1 by definition (its predictions are the pseudo-labels)"
+      }
+    ],
+    "gap_change_baseline_minus_encoder": [
+      {
+        "encoder": "mmbert_small",
+        "encoder_display": "mmBERT-small",
+        "pseudo_gap": 0.08265155542313896,
+        "pseudo_gap_ci95": [
+          0.0347122728885388,
+          0.1398933527149086
+        ],
+        "pseudo_gap_ci99": [
+          0.020160062886246638,
+          0.16521084193618815
+        ],
+        "human_gap": 0.05234573238291629,
+        "human_gap_ci95": [
+          0.006218150981978569,
+          0.10587525769243156
+        ],
+        "human_gap_ci99": [
+          -0.008793527858634673,
+          0.12558445183037437
+        ],
+        "gap_change": 0.030305823040222668,
+        "gap_change_ci95": [
+          -0.0165895806430065,
+          0.08053919204082872
+        ],
+        "gap_change_ci99": [
+          -0.033749857623155834,
+          0.10064913844422588
+        ],
+        "fraction_resamples_gap_change_le_0": 0.1029,
+        "gap_change_fixed8_ci95": [
+          -0.0165895806430065,
+          0.08053919204082872
+        ],
+        "gap_change_fixed8_ci99": [
+          -0.033749857623155834,
+          0.10050124506260572
+        ],
+        "human_balanced_accuracy_gap": 0.042797775470539645,
+        "human_balanced_accuracy_gap_ci95": [
+          -0.0019509234466536126,
+          0.09656285963306745
+        ],
+        "human_accuracy_gap": 0.04375000000000007,
+        "human_accuracy_gap_ci95": [
+          0.009375000000000022,
+          0.078125
+        ]
+      },
+      {
+        "encoder": "nomic_v2_moe",
+        "encoder_display": "Nomic v2 MoE",
+        "pseudo_gap": 0.045155494296702736,
+        "pseudo_gap_ci95": [
+          0.00810494597275275,
+          0.08822157317645997
+        ],
+        "pseudo_gap_ci99": [
+          -0.003251149301884638,
+          0.10377900098488858
+        ],
+        "human_gap": 0.024285910737344096,
+        "human_gap_ci95": [
+          -0.007451200096424836,
+          0.06097645427218398
+        ],
+        "human_gap_ci99": [
+          -0.017592365727817798,
+          0.07448977874613465
+        ],
+        "gap_change": 0.02086958355935864,
+        "gap_change_ci95": [
+          -0.019055577159339754,
+          0.060255333198734884
+        ],
+        "gap_change_ci99": [
+          -0.033578583814057206,
+          0.07252030177044663
+        ],
+        "fraction_resamples_gap_change_le_0": 0.1364,
+        "gap_change_fixed8_ci95": [
+          -0.019055577159339754,
+          0.060255333198734884
+        ],
+        "gap_change_fixed8_ci99": [
+          -0.033578583814057206,
+          0.07252030177044663
+        ],
+        "human_balanced_accuracy_gap": 0.006230709876543172,
+        "human_balanced_accuracy_gap_ci95": [
+          -0.01900650504282023,
+          0.03134965808199503
+        ],
+        "human_accuracy_gap": 0.015625,
+        "human_accuracy_gap_ci95": [
+          -0.006250000000000089,
+          0.04062500000000002
+        ]
+      },
+      {
+        "encoder": "mgte_base",
+        "encoder_display": "mGTE",
+        "pseudo_gap": 0.07477192489405815,
+        "pseudo_gap_ci95": [
+          0.036220302599497406,
+          0.12297816150234735
+        ],
+        "pseudo_gap_ci99": [
+          0.025176702316007285,
+          0.1386565062049352
+        ],
+        "human_gap": 0.005387695511305912,
+        "human_gap_ci95": [
+          -0.03312314416635249,
+          0.04648014771243818
+        ],
+        "human_gap_ci99": [
+          -0.047684852043755464,
+          0.06129644494151509
+        ],
+        "gap_change": 0.06938422938275224,
+        "gap_change_ci95": [
+          0.02993849337797148,
+          0.12223140851067331
+        ],
+        "gap_change_ci99": [
+          0.020096711423524358,
+          0.14069606224657114
+        ],
+        "fraction_resamples_gap_change_le_0": 0.0,
+        "gap_change_fixed8_ci95": [
+          0.02993849337797148,
+          0.12223140851067331
+        ],
+        "gap_change_fixed8_ci99": [
+          0.020096711423524358,
+          0.14069606224657114
+        ],
+        "human_balanced_accuracy_gap": -0.007470538720538711,
+        "human_balanced_accuracy_gap_ci95": [
+          -0.037507137958278224,
+          0.021497975727886448
+        ],
+        "human_accuracy_gap": 0.009375000000000022,
+        "human_accuracy_gap_ci95": [
+          -0.021874999999999978,
+          0.04062500000000002
+        ]
+      },
+      {
+        "encoder": "jina_v5_nano",
+        "encoder_display": "Jina v5 nano",
+        "pseudo_gap": 0.11988954699005006,
+        "pseudo_gap_ci95": [
+          0.06846248503756613,
+          0.18855422310899447
+        ],
+        "pseudo_gap_ci99": [
+          0.05295291485082058,
+          0.2193101123067464
+        ],
+        "human_gap": 0.08816062769094235,
+        "human_gap_ci95": [
+          0.03432348123559811,
+          0.1521432332938417
+        ],
+        "human_gap_ci99": [
+          0.01384416206638792,
+          0.1790316681221768
+        ],
+        "gap_change": 0.031728919299107705,
+        "gap_change_ci95": [
+          -0.020552396858073183,
+          0.09556431906270445
+        ],
+        "gap_change_ci99": [
+          -0.03746243318037929,
+          0.12617048194244176
+        ],
+        "fraction_resamples_gap_change_le_0": 0.1143,
+        "gap_change_fixed8_ci95": [
+          -0.020552396858073183,
+          0.09556431906270445
+        ],
+        "gap_change_fixed8_ci99": [
+          -0.03746243318037929,
+          0.12568628595100306
+        ],
+        "human_balanced_accuracy_gap": 0.1000801667468334,
+        "human_balanced_accuracy_gap_ci95": [
+          0.047909492257729516,
+          0.1610543309728197
+        ],
+        "human_accuracy_gap": 0.05625000000000002,
+        "human_accuracy_gap_ci95": [
+          0.025000000000000022,
+          0.09062499999999996
+        ]
+      },
+      {
+        "encoder": "nusabert_base",
+        "encoder_display": "NusaBERT-base",
+        "pseudo_gap": 0.251117222019273,
+        "pseudo_gap_ci95": [
+          0.1915096027717993,
+          0.33178715470378956
+        ],
+        "pseudo_gap_ci99": [
+          0.17227851721681664,
+          0.35630601938940415
+        ],
+        "human_gap": 0.14963446843280304,
+        "human_gap_ci95": [
+          0.08195138514770722,
+          0.22599087963187214
+        ],
+        "human_gap_ci99": [
+          0.05929101191898389,
+          0.2473916068876599
+        ],
+        "gap_change": 0.10148275358646996,
+        "gap_change_ci95": [
+          0.04933653237110417,
+          0.16623969400445907
+        ],
+        "gap_change_ci99": [
+          0.034752398995535755,
+          0.19028228059116672
+        ],
+        "fraction_resamples_gap_change_le_0": 0.0,
+        "gap_change_fixed8_ci95": [
+          0.04933653237110417,
+          0.1662246322745129
+        ],
+        "gap_change_fixed8_ci99": [
+          0.034752398995535755,
+          0.19004414985968152
+        ],
+        "human_balanced_accuracy_gap": 0.15206980519480529,
+        "human_balanced_accuracy_gap_ci95": [
+          0.08951706711511398,
+          0.20850278411789644
+        ],
+        "human_accuracy_gap": 0.08750000000000002,
+        "human_accuracy_gap_ci95": [
+          0.043749999999999956,
+          0.1312500000000001
+        ]
+      }
+    ],
+    "teacher_minus_system_human": [
+      {
+        "system": "TF-IDF + LR",
+        "teacher_minus_system_human_macro_f1": 0.005405462164239649,
+        "ci95": [
+          -0.01665454151303861,
+          0.02865063588124283
+        ],
+        "ci99": [
+          -0.025143646677599066,
+          0.037800964009882886
+        ],
+        "fraction_resamples_system_ge_teacher": 0.3228
+      },
+      {
+        "system": "mmBERT-small",
+        "teacher_minus_system_human_macro_f1": 0.05775119454715594,
+        "ci95": [
+          0.01874386616892346,
+          0.10602740490544324
+        ],
+        "ci99": [
+          0.006992849182115749,
+          0.1257587035958368
+        ],
+        "fraction_resamples_system_ge_teacher": 0.0009
+      },
+      {
+        "system": "Nomic v2 MoE",
+        "teacher_minus_system_human_macro_f1": 0.029691372901583746,
+        "ci95": [
+          0.001226482303660468,
+          0.06403288624377736
+        ],
+        "ci99": [
+          -0.006694188359037497,
+          0.07688714002787836
+        ],
+        "fraction_resamples_system_ge_teacher": 0.0195
+      },
+      {
+        "system": "mGTE",
+        "teacher_minus_system_human_macro_f1": 0.010793157675545562,
+        "ci95": [
+          -0.025206597962806596,
+          0.049563835167779756
+        ],
+        "ci99": [
+          -0.037901952754276706,
+          0.06294756137249229
+        ],
+        "fraction_resamples_system_ge_teacher": 0.2726
+      },
+      {
+        "system": "Jina v5 nano",
+        "teacher_minus_system_human_macro_f1": 0.093566089855182,
+        "ci95": [
+          0.04110945880283788,
+          0.15720864269322665
+        ],
+        "ci99": [
+          0.01934697036226778,
+          0.18484768357142659
+        ],
+        "fraction_resamples_system_ge_teacher": 0.0012
+      },
+      {
+        "system": "NusaBERT-base",
+        "teacher_minus_system_human_macro_f1": 0.15503993059704269,
+        "ci95": [
+          0.0860833135389311,
+          0.2315800514498422
+        ],
+        "ci99": [
+          0.06284991616072384,
+          0.251373146835063
+        ],
+        "fraction_resamples_system_ge_teacher": 0.0
+      }
+    ],
+    "human_class_support": {
+      "Recipes and cooking": 44,
+      "Lifestyle and recommendations": 80,
+      "TikTok account and login": 41,
+      "Content and creative ideas": 81,
+      "App use and community": 40,
+      "Photo and video editing": 20,
+      "Skin and face analysis": 7,
+      "Ads and promotion": 7
+    },
+    "pseudo_class_support_320": {
+      "Recipes and cooking": 61,
+      "Lifestyle and recommendations": 64,
+      "TikTok account and login": 42,
+      "Content and creative ideas": 73,
+      "App use and community": 46,
+      "Photo and video editing": 14,
+      "Skin and face analysis": 12,
+      "Ads and promotion": 8
+    },
+    "per_class_f1_vs_human": [
+      {
+        "id": 0,
+        "category": "Recipes and cooking",
+        "human_support": 44,
+        "TF-IDF + LR": 0.8349514563106796,
+        "mmBERT-small": 0.822429906542056,
+        "Nomic v2 MoE": 0.8269230769230769,
+        "mGTE": 0.7927927927927928,
+        "Jina v5 nano": 0.822429906542056,
+        "NusaBERT-base": 0.7652173913043478,
+        "Teacher (pseudo-labels)": 0.8380952380952381
+      },
+      {
+        "id": 1,
+        "category": "Lifestyle and recommendations",
+        "human_support": 80,
+        "TF-IDF + LR": 0.863013698630137,
+        "mmBERT-small": 0.8201438848920863,
+        "Nomic v2 MoE": 0.8571428571428571,
+        "mGTE": 0.8085106382978723,
+        "Jina v5 nano": 0.8243243243243243,
+        "NusaBERT-base": 0.8137931034482758,
+        "Teacher (pseudo-labels)": 0.8472222222222222
+      },
+      {
+        "id": 2,
+        "category": "TikTok account and login",
+        "human_support": 41,
+        "TF-IDF + LR": 0.9647058823529412,
+        "mmBERT-small": 0.8604651162790697,
+        "Nomic v2 MoE": 0.9425287356321839,
+        "mGTE": 0.9318181818181818,
+        "Jina v5 nano": 0.8541666666666666,
+        "NusaBERT-base": 0.7884615384615384,
+        "Teacher (pseudo-labels)": 0.963855421686747
+      },
+      {
+        "id": 3,
+        "category": "Content and creative ideas",
+        "human_support": 81,
+        "TF-IDF + LR": 0.8181818181818182,
+        "mmBERT-small": 0.7973856209150327,
+        "Nomic v2 MoE": 0.7948717948717948,
+        "mGTE": 0.8354430379746836,
+        "Jina v5 nano": 0.8050314465408805,
+        "NusaBERT-base": 0.7636363636363637,
+        "Teacher (pseudo-labels)": 0.8311688311688312
+      },
+      {
+        "id": 4,
+        "category": "App use and community",
+        "human_support": 40,
+        "TF-IDF + LR": 0.6436781609195402,
+        "mmBERT-small": 0.5813953488372093,
+        "Nomic v2 MoE": 0.6265060240963856,
+        "mGTE": 0.647887323943662,
+        "Jina v5 nano": 0.4722222222222222,
+        "NusaBERT-base": 0.2857142857142857,
+        "Teacher (pseudo-labels)": 0.6511627906976745
+      },
+      {
+        "id": 5,
+        "category": "Photo and video editing",
+        "human_support": 20,
+        "TF-IDF + LR": 0.6875,
+        "mmBERT-small": 0.6857142857142857,
+        "Nomic v2 MoE": 0.7058823529411765,
+        "mGTE": 0.8108108108108109,
+        "Jina v5 nano": 0.42857142857142855,
+        "NusaBERT-base": 0.6857142857142857,
+        "Teacher (pseudo-labels)": 0.7647058823529411
+      },
+      {
+        "id": 6,
+        "category": "Skin and face analysis",
+        "human_support": 7,
+        "TF-IDF + LR": 0.7777777777777778,
+        "mmBERT-small": 0.7368421052631579,
+        "Nomic v2 MoE": 0.7,
+        "mGTE": 0.7777777777777778,
+        "Jina v5 nano": 0.7777777777777778,
+        "NusaBERT-base": 0.8235294117647058,
+        "Teacher (pseudo-labels)": 0.7368421052631579
+      },
+      {
+        "id": 7,
+        "category": "Ads and promotion",
+        "human_support": 7,
+        "TF-IDF + LR": 0.9333333333333333,
+        "mmBERT-small": 0.8,
+        "Nomic v2 MoE": 0.875,
+        "mGTE": 0.875,
+        "Jina v5 nano": 0.8333333333333334,
+        "NusaBERT-base": 0.4,
+        "Teacher (pseudo-labels)": 0.9333333333333333
+      }
+    ],
+    "per_class_detail_vs_human": {
+      "TF-IDF + LR": [
+        {
+          "id": 0,
+          "label": "Resep dan memasak",
+          "label_english_short": "Recipes & cooking",
+          "precision": 0.7288135593220338,
+          "recall": 0.9772727272727273,
+          "f1": 0.8349514563106796,
+          "support": 44,
+          "predicted": 59,
+          "true_positives": 43,
+          "label_english": "Recipes and cooking"
+        },
+        {
+          "id": 1,
+          "label": "Lifestyle dan rekomendasi",
+          "label_english_short": "Lifestyle & recommendations",
+          "precision": 0.9545454545454546,
+          "recall": 0.7875,
+          "f1": 0.863013698630137,
+          "support": 80,
+          "predicted": 66,
+          "true_positives": 63,
+          "label_english": "Lifestyle and recommendations"
+        },
+        {
+          "id": 2,
+          "label": "Akun dan login TikTok",
+          "label_english_short": "Account & TikTok login",
+          "precision": 0.9318181818181818,
+          "recall": 1.0,
+          "f1": 0.9647058823529412,
+          "support": 41,
+          "predicted": 44,
+          "true_positives": 41,
+          "label_english": "TikTok account and login"
+        },
+        {
+          "id": 3,
+          "label": "Konten dan ide kreatif",
+          "label_english_short": "Content & creative ideas",
+          "precision": 0.863013698630137,
+          "recall": 0.7777777777777778,
+          "f1": 0.8181818181818182,
+          "support": 81,
+          "predicted": 73,
+          "true_positives": 63,
+          "label_english": "Content and creative ideas"
+        },
+        {
+          "id": 4,
+          "label": "Penggunaan aplikasi dan komunitas",
+          "label_english_short": "App use & community",
+          "precision": 0.5957446808510638,
+          "recall": 0.7,
+          "f1": 0.6436781609195402,
+          "support": 40,
+          "predicted": 47,
+          "true_positives": 28,
+          "label_english": "App use and community"
+        },
+        {
+          "id": 5,
+          "label": "Edit foto dan video",
+          "label_english_short": "Photo & video editing",
+          "precision": 0.9166666666666666,
+          "recall": 0.55,
+          "f1": 0.6875,
+          "support": 20,
+          "predicted": 12,
+          "true_positives": 11,
+          "label_english": "Photo and video editing"
+        },
+        {
+          "id": 6,
+          "label": "Analisis kulit dan wajah",
+          "label_english_short": "Skin & face analysis",
+          "precision": 0.6363636363636364,
+          "recall": 1.0,
+          "f1": 0.7777777777777778,
+          "support": 7,
+          "predicted": 11,
+          "true_positives": 7,
+          "label_english": "Skin and face analysis"
+        },
+        {
+          "id": 7,
+          "label": "Iklan dan promosi",
+          "label_english_short": "Ads & promotion",
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333,
+          "support": 7,
+          "predicted": 8,
+          "true_positives": 7,
+          "label_english": "Ads and promotion"
+        }
+      ],
+      "mmBERT-small": [
+        {
+          "id": 0,
+          "label": "Resep dan memasak",
+          "label_english_short": "Recipes & cooking",
+          "precision": 0.6984126984126984,
+          "recall": 1.0,
+          "f1": 0.822429906542056,
+          "support": 44,
+          "predicted": 63,
+          "true_positives": 44,
+          "label_english": "Recipes and cooking"
+        },
+        {
+          "id": 1,
+          "label": "Lifestyle dan rekomendasi",
+          "label_english_short": "Lifestyle & recommendations",
+          "precision": 0.9661016949152542,
+          "recall": 0.7125,
+          "f1": 0.8201438848920863,
+          "support": 80,
+          "predicted": 59,
+          "true_positives": 57,
+          "label_english": "Lifestyle and recommendations"
+        },
+        {
+          "id": 2,
+          "label": "Akun dan login TikTok",
+          "label_english_short": "Account & TikTok login",
+          "precision": 0.8222222222222222,
+          "recall": 0.9024390243902439,
+          "f1": 0.8604651162790697,
+          "support": 41,
+          "predicted": 45,
+          "true_positives": 37,
+          "label_english": "TikTok account and login"
+        },
+        {
+          "id": 3,
+          "label": "Konten dan ide kreatif",
+          "label_english_short": "Content & creative ideas",
+          "precision": 0.8472222222222222,
+          "recall": 0.7530864197530864,
+          "f1": 0.7973856209150327,
+          "support": 81,
+          "predicted": 72,
+          "true_positives": 61,
+          "label_english": "Content and creative ideas"
+        },
+        {
+          "id": 4,
+          "label": "Penggunaan aplikasi dan komunitas",
+          "label_english_short": "App use & community",
+          "precision": 0.5434782608695652,
+          "recall": 0.625,
+          "f1": 0.5813953488372093,
+          "support": 40,
+          "predicted": 46,
+          "true_positives": 25,
+          "label_english": "App use and community"
+        },
+        {
+          "id": 5,
+          "label": "Edit foto dan video",
+          "label_english_short": "Photo & video editing",
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1": 0.6857142857142857,
+          "support": 20,
+          "predicted": 15,
+          "true_positives": 12,
+          "label_english": "Photo and video editing"
+        },
+        {
+          "id": 6,
+          "label": "Analisis kulit dan wajah",
+          "label_english_short": "Skin & face analysis",
+          "precision": 0.5833333333333334,
+          "recall": 1.0,
+          "f1": 0.7368421052631579,
+          "support": 7,
+          "predicted": 12,
+          "true_positives": 7,
+          "label_english": "Skin and face analysis"
+        },
+        {
+          "id": 7,
+          "label": "Iklan dan promosi",
+          "label_english_short": "Ads & promotion",
+          "precision": 0.75,
+          "recall": 0.8571428571428571,
+          "f1": 0.8,
+          "support": 7,
+          "predicted": 8,
+          "true_positives": 6,
+          "label_english": "Ads and promotion"
+        }
+      ],
+      "Nomic v2 MoE": [
+        {
+          "id": 0,
+          "label": "Resep dan memasak",
+          "label_english_short": "Recipes & cooking",
+          "precision": 0.7166666666666667,
+          "recall": 0.9772727272727273,
+          "f1": 0.8269230769230769,
+          "support": 44,
+          "predicted": 60,
+          "true_positives": 43,
+          "label_english": "Recipes and cooking"
+        },
+        {
+          "id": 1,
+          "label": "Lifestyle dan rekomendasi",
+          "label_english_short": "Lifestyle & recommendations",
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 80,
+          "predicted": 60,
+          "true_positives": 60,
+          "label_english": "Lifestyle and recommendations"
+        },
+        {
+          "id": 2,
+          "label": "Akun dan login TikTok",
+          "label_english_short": "Account & TikTok login",
+          "precision": 0.8913043478260869,
+          "recall": 1.0,
+          "f1": 0.9425287356321839,
+          "support": 41,
+          "predicted": 46,
+          "true_positives": 41,
+          "label_english": "TikTok account and login"
+        },
+        {
+          "id": 3,
+          "label": "Konten dan ide kreatif",
+          "label_english_short": "Content & creative ideas",
+          "precision": 0.8266666666666667,
+          "recall": 0.7654320987654321,
+          "f1": 0.7948717948717948,
+          "support": 81,
+          "predicted": 75,
+          "true_positives": 62,
+          "label_english": "Content and creative ideas"
+        },
+        {
+          "id": 4,
+          "label": "Penggunaan aplikasi dan komunitas",
+          "label_english_short": "App use & community",
+          "precision": 0.6046511627906976,
+          "recall": 0.65,
+          "f1": 0.6265060240963856,
+          "support": 40,
+          "predicted": 43,
+          "true_positives": 26,
+          "label_english": "App use and community"
+        },
+        {
+          "id": 5,
+          "label": "Edit foto dan video",
+          "label_english_short": "Photo & video editing",
+          "precision": 0.8571428571428571,
+          "recall": 0.6,
+          "f1": 0.7058823529411765,
+          "support": 20,
+          "predicted": 14,
+          "true_positives": 12,
+          "label_english": "Photo and video editing"
+        },
+        {
+          "id": 6,
+          "label": "Analisis kulit dan wajah",
+          "label_english_short": "Skin & face analysis",
+          "precision": 0.5384615384615384,
+          "recall": 1.0,
+          "f1": 0.7,
+          "support": 7,
+          "predicted": 13,
+          "true_positives": 7,
+          "label_english": "Skin and face analysis"
+        },
+        {
+          "id": 7,
+          "label": "Iklan dan promosi",
+          "label_english_short": "Ads & promotion",
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "support": 7,
+          "predicted": 9,
+          "true_positives": 7,
+          "label_english": "Ads and promotion"
+        }
+      ],
+      "mGTE": [
+        {
+          "id": 0,
+          "label": "Resep dan memasak",
+          "label_english_short": "Recipes & cooking",
+          "precision": 0.6567164179104478,
+          "recall": 1.0,
+          "f1": 0.7927927927927928,
+          "support": 44,
+          "predicted": 67,
+          "true_positives": 44,
+          "label_english": "Recipes and cooking"
+        },
+        {
+          "id": 1,
+          "label": "Lifestyle dan rekomendasi",
+          "label_english_short": "Lifestyle & recommendations",
+          "precision": 0.9344262295081968,
+          "recall": 0.7125,
+          "f1": 0.8085106382978723,
+          "support": 80,
+          "predicted": 61,
+          "true_positives": 57,
+          "label_english": "Lifestyle and recommendations"
+        },
+        {
+          "id": 2,
+          "label": "Akun dan login TikTok",
+          "label_english_short": "Account & TikTok login",
+          "precision": 0.8723404255319149,
+          "recall": 1.0,
+          "f1": 0.9318181818181818,
+          "support": 41,
+          "predicted": 47,
+          "true_positives": 41,
+          "label_english": "TikTok account and login"
+        },
+        {
+          "id": 3,
+          "label": "Konten dan ide kreatif",
+          "label_english_short": "Content & creative ideas",
+          "precision": 0.8571428571428571,
+          "recall": 0.8148148148148148,
+          "f1": 0.8354430379746836,
+          "support": 81,
+          "predicted": 77,
+          "true_positives": 66,
+          "label_english": "Content and creative ideas"
+        },
+        {
+          "id": 4,
+          "label": "Penggunaan aplikasi dan komunitas",
+          "label_english_short": "App use & community",
+          "precision": 0.7419354838709677,
+          "recall": 0.575,
+          "f1": 0.647887323943662,
+          "support": 40,
+          "predicted": 31,
+          "true_positives": 23,
+          "label_english": "App use and community"
+        },
+        {
+          "id": 5,
+          "label": "Edit foto dan video",
+          "label_english_short": "Photo & video editing",
+          "precision": 0.8823529411764706,
+          "recall": 0.75,
+          "f1": 0.8108108108108109,
+          "support": 20,
+          "predicted": 17,
+          "true_positives": 15,
+          "label_english": "Photo and video editing"
+        },
+        {
+          "id": 6,
+          "label": "Analisis kulit dan wajah",
+          "label_english_short": "Skin & face analysis",
+          "precision": 0.6363636363636364,
+          "recall": 1.0,
+          "f1": 0.7777777777777778,
+          "support": 7,
+          "predicted": 11,
+          "true_positives": 7,
+          "label_english": "Skin and face analysis"
+        },
+        {
+          "id": 7,
+          "label": "Iklan dan promosi",
+          "label_english_short": "Ads & promotion",
+          "precision": 0.7777777777777778,
+          "recall": 1.0,
+          "f1": 0.875,
+          "support": 7,
+          "predicted": 9,
+          "true_positives": 7,
+          "label_english": "Ads and promotion"
+        }
+      ],
+      "Jina v5 nano": [
+        {
+          "id": 0,
+          "label": "Resep dan memasak",
+          "label_english_short": "Recipes & cooking",
+          "precision": 0.6984126984126984,
+          "recall": 1.0,
+          "f1": 0.822429906542056,
+          "support": 44,
+          "predicted": 63,
+          "true_positives": 44,
+          "label_english": "Recipes and cooking"
+        },
+        {
+          "id": 1,
+          "label": "Lifestyle dan rekomendasi",
+          "label_english_short": "Lifestyle & recommendations",
+          "precision": 0.8970588235294118,
+          "recall": 0.7625,
+          "f1": 0.8243243243243243,
+          "support": 80,
+          "predicted": 68,
+          "true_positives": 61,
+          "label_english": "Lifestyle and recommendations"
+        },
+        {
+          "id": 2,
+          "label": "Akun dan login TikTok",
+          "label_english_short": "Account & TikTok login",
+          "precision": 0.7454545454545455,
+          "recall": 1.0,
+          "f1": 0.8541666666666666,
+          "support": 41,
+          "predicted": 55,
+          "true_positives": 41,
+          "label_english": "TikTok account and login"
+        },
+        {
+          "id": 3,
+          "label": "Konten dan ide kreatif",
+          "label_english_short": "Content & creative ideas",
+          "precision": 0.8205128205128205,
+          "recall": 0.7901234567901234,
+          "f1": 0.8050314465408805,
+          "support": 81,
+          "predicted": 78,
+          "true_positives": 64,
+          "label_english": "Content and creative ideas"
+        },
+        {
+          "id": 4,
+          "label": "Penggunaan aplikasi dan komunitas",
+          "label_english_short": "App use & community",
+          "precision": 0.53125,
+          "recall": 0.425,
+          "f1": 0.4722222222222222,
+          "support": 40,
+          "predicted": 32,
+          "true_positives": 17,
+          "label_english": "App use and community"
+        },
+        {
+          "id": 5,
+          "label": "Edit foto dan video",
+          "label_english_short": "Photo & video editing",
+          "precision": 0.75,
+          "recall": 0.3,
+          "f1": 0.42857142857142855,
+          "support": 20,
+          "predicted": 8,
+          "true_positives": 6,
+          "label_english": "Photo and video editing"
+        },
+        {
+          "id": 6,
+          "label": "Analisis kulit dan wajah",
+          "label_english_short": "Skin & face analysis",
+          "precision": 0.6363636363636364,
+          "recall": 1.0,
+          "f1": 0.7777777777777778,
+          "support": 7,
+          "predicted": 11,
+          "true_positives": 7,
+          "label_english": "Skin and face analysis"
+        },
+        {
+          "id": 7,
+          "label": "Iklan dan promosi",
+          "label_english_short": "Ads & promotion",
+          "precision": 1.0,
+          "recall": 0.7142857142857143,
+          "f1": 0.8333333333333334,
+          "support": 7,
+          "predicted": 5,
+          "true_positives": 5,
+          "label_english": "Ads and promotion"
+        }
+      ],
+      "NusaBERT-base": [
+        {
+          "id": 0,
+          "label": "Resep dan memasak",
+          "label_english_short": "Recipes & cooking",
+          "precision": 0.6197183098591549,
+          "recall": 1.0,
+          "f1": 0.7652173913043478,
+          "support": 44,
+          "predicted": 71,
+          "true_positives": 44,
+          "label_english": "Recipes and cooking"
+        },
+        {
+          "id": 1,
+          "label": "Lifestyle dan rekomendasi",
+          "label_english_short": "Lifestyle & recommendations",
+          "precision": 0.9076923076923077,
+          "recall": 0.7375,
+          "f1": 0.8137931034482758,
+          "support": 80,
+          "predicted": 65,
+          "true_positives": 59,
+          "label_english": "Lifestyle and recommendations"
+        },
+        {
+          "id": 2,
+          "label": "Akun dan login TikTok",
+          "label_english_short": "Account & TikTok login",
+          "precision": 0.6507936507936508,
+          "recall": 1.0,
+          "f1": 0.7884615384615384,
+          "support": 41,
+          "predicted": 63,
+          "true_positives": 41,
+          "label_english": "TikTok account and login"
+        },
+        {
+          "id": 3,
+          "label": "Konten dan ide kreatif",
+          "label_english_short": "Content & creative ideas",
+          "precision": 0.75,
+          "recall": 0.7777777777777778,
+          "f1": 0.7636363636363637,
+          "support": 81,
+          "predicted": 84,
+          "true_positives": 63,
+          "label_english": "Content and creative ideas"
+        },
+        {
+          "id": 4,
+          "label": "Penggunaan aplikasi dan komunitas",
+          "label_english_short": "App use & community",
+          "precision": 0.7777777777777778,
+          "recall": 0.175,
+          "f1": 0.2857142857142857,
+          "support": 40,
+          "predicted": 9,
+          "true_positives": 7,
+          "label_english": "App use and community"
+        },
+        {
+          "id": 5,
+          "label": "Edit foto dan video",
+          "label_english_short": "Photo & video editing",
+          "precision": 0.8,
+          "recall": 0.6,
+          "f1": 0.6857142857142857,
+          "support": 20,
+          "predicted": 15,
+          "true_positives": 12,
+          "label_english": "Photo and video editing"
+        },
+        {
+          "id": 6,
+          "label": "Analisis kulit dan wajah",
+          "label_english_short": "Skin & face analysis",
+          "precision": 0.7,
+          "recall": 1.0,
+          "f1": 0.8235294117647058,
+          "support": 7,
+          "predicted": 10,
+          "true_positives": 7,
+          "label_english": "Skin and face analysis"
+        },
+        {
+          "id": 7,
+          "label": "Iklan dan promosi",
+          "label_english_short": "Ads & promotion",
+          "precision": 0.6666666666666666,
+          "recall": 0.2857142857142857,
+          "f1": 0.4,
+          "support": 7,
+          "predicted": 3,
+          "true_positives": 2,
+          "label_english": "Ads and promotion"
+        }
+      ],
+      "Teacher (pseudo-labels)": [
+        {
+          "id": 0,
+          "label": "Resep dan memasak",
+          "label_english_short": "Recipes & cooking",
+          "precision": 0.7213114754098361,
+          "recall": 1.0,
+          "f1": 0.8380952380952381,
+          "support": 44,
+          "predicted": 61,
+          "true_positives": 44,
+          "label_english": "Recipes and cooking"
+        },
+        {
+          "id": 1,
+          "label": "Lifestyle dan rekomendasi",
+          "label_english_short": "Lifestyle & recommendations",
+          "precision": 0.953125,
+          "recall": 0.7625,
+          "f1": 0.8472222222222222,
+          "support": 80,
+          "predicted": 64,
+          "true_positives": 61,
+          "label_english": "Lifestyle and recommendations"
+        },
+        {
+          "id": 2,
+          "label": "Akun dan login TikTok",
+          "label_english_short": "Account & TikTok login",
+          "precision": 0.9523809523809523,
+          "recall": 0.975609756097561,
+          "f1": 0.963855421686747,
+          "support": 41,
+          "predicted": 42,
+          "true_positives": 40,
+          "label_english": "TikTok account and login"
+        },
+        {
+          "id": 3,
+          "label": "Konten dan ide kreatif",
+          "label_english_short": "Content & creative ideas",
+          "precision": 0.8767123287671232,
+          "recall": 0.7901234567901234,
+          "f1": 0.8311688311688312,
+          "support": 81,
+          "predicted": 73,
+          "true_positives": 64,
+          "label_english": "Content and creative ideas"
+        },
+        {
+          "id": 4,
+          "label": "Penggunaan aplikasi dan komunitas",
+          "label_english_short": "App use & community",
+          "precision": 0.6086956521739131,
+          "recall": 0.7,
+          "f1": 0.6511627906976745,
+          "support": 40,
+          "predicted": 46,
+          "true_positives": 28,
+          "label_english": "App use and community"
+        },
+        {
+          "id": 5,
+          "label": "Edit foto dan video",
+          "label_english_short": "Photo & video editing",
+          "precision": 0.9285714285714286,
+          "recall": 0.65,
+          "f1": 0.7647058823529411,
+          "support": 20,
+          "predicted": 14,
+          "true_positives": 13,
+          "label_english": "Photo and video editing"
+        },
+        {
+          "id": 6,
+          "label": "Analisis kulit dan wajah",
+          "label_english_short": "Skin & face analysis",
+          "precision": 0.5833333333333334,
+          "recall": 1.0,
+          "f1": 0.7368421052631579,
+          "support": 7,
+          "predicted": 12,
+          "true_positives": 7,
+          "label_english": "Skin and face analysis"
+        },
+        {
+          "id": 7,
+          "label": "Iklan dan promosi",
+          "label_english_short": "Ads & promotion",
+          "precision": 0.875,
+          "recall": 1.0,
+          "f1": 0.9333333333333333,
+          "support": 7,
+          "predicted": 8,
+          "true_positives": 7,
+          "label_english": "Ads and promotion"
+        }
+      ]
+    },
+    "weakest_class_vs_human": {
+      "TF-IDF + LR": "App use and community",
+      "mmBERT-small": "App use and community",
+      "Nomic v2 MoE": "App use and community",
+      "mGTE": "App use and community",
+      "Jina v5 nano": "Photo and video editing",
+      "NusaBERT-base": "App use and community",
+      "Teacher (pseudo-labels)": "App use and community"
+    },
+    "best_encoder_on_human_labels": "mGTE",
+    "confusion_matrices_vs_human": {
+      "rows": "human-checked id 0-7",
+      "columns": "predicted id 0-7",
+      "labels": [
+        "Recipes and cooking",
+        "Lifestyle and recommendations",
+        "TikTok account and login",
+        "Content and creative ideas",
+        "App use and community",
+        "Photo and video editing",
+        "Skin and face analysis",
+        "Ads and promotion"
+      ],
+      "matrices": {
+        "TF-IDF + LR": [
+          [
+            43,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            63,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            63,
+            14,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            6,
+            28,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            3,
+            5,
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "mmBERT-small": [
+          [
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            57,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            37,
+            1,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            2,
+            61,
+            13,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            6,
+            25,
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2,
+            4,
+            2,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ],
+        "Nomic v2 MoE": [
+          [
+            43,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            60,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            62,
+            16,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            3,
+            6,
+            26,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            6,
+            1,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "mGTE": [
+          [
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            57,
+            0,
+            0,
+            1,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            1,
+            66,
+            7,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            1,
+            4,
+            7,
+            23,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            4,
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ],
+        "Jina v5 nano": [
+          [
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            61,
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            64,
+            11,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            6,
+            11,
+            17,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            6,
+            3,
+            4,
+            6,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ],
+        "NusaBERT-base": [
+          [
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            59,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          [
+            0,
+            0,
+            41,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            4,
+            5,
+            63,
+            0,
+            3,
+            0,
+            0
+          ],
+          [
+            3,
+            2,
+            11,
+            16,
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            2,
+            0,
+            0,
+            2
+          ]
+        ],
+        "Teacher (pseudo-labels)": [
+          [
+            44,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            61,
+            0,
+            0,
+            0,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            0,
+            40,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            64,
+            13,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            2,
+            6,
+            28,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            3,
+            4,
+            13,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7
+          ]
+        ]
+      }
+    },
+    "rare_classes": {
+      "convention": "Per-class F1 = 2TP/(support+predicted) inside each resample. A class absent from the resampled truth but predicted at least once gets F1 = 0 and stays in the average; a class absent from both the resampled truth and the predictions has 0/0, is dropped, and the macro average runs over the remaining classes (scikit-learn label inference). The fixed-8 sensitivity convention instead scores such a class 0 and always divides by 8.",
+      "pseudo_324": {
+        "cohort": "324 test reviews, pseudo-labels as truth",
+        "n_reviews": 324,
+        "class_support": [
+          61,
+          65,
+          42,
+          73,
+          49,
+          14,
+          12,
+          8
+        ],
+        "resamples_with_class_absent_from_resampled_truth_by_class": {
+          "Recipes and cooking": 0,
+          "Lifestyle and recommendations": 0,
+          "TikTok account and login": 0,
+          "Content and creative ideas": 0,
+          "App use and community": 0,
+          "Photo and video editing": 0,
+          "Skin and face analysis": 0,
+          "Ads and promotion": 3
+        },
+        "resamples_with_any_class_absent_from_resampled_truth": 3,
+        "systems": {
+          "TF-IDF + LR": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 0,
+            "ci95_primary": [
+              0.9451417706662315,
+              0.9920734761382923
+            ],
+            "ci95_fixed8": [
+              0.9450041438590202,
+              0.9920734761382923
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.0001376268072112996
+          },
+          "mmBERT-small": {
+            "resamples_absent_class_excluded_from_average": 1,
+            "resamples_absent_class_predicted_counted_as_F1_0": 2,
+            "ci95_primary": [
+              0.8383479186595291,
+              0.9280869156405175
+            ],
+            "ci95_fixed8": [
+              0.8382451837859514,
+              0.9280869156405175
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.00010273487357770339
+          },
+          "Nomic v2 MoE": {
+            "resamples_absent_class_excluded_from_average": 1,
+            "resamples_absent_class_predicted_counted_as_F1_0": 2,
+            "ci95_primary": [
+              0.8850252919277457,
+              0.9567564794118724
+            ],
+            "ci95_fixed8": [
+              0.884940094926995,
+              0.9567564794118724
+            ],
+            "ci95_width_change_fixed8_minus_primary": 8.519700075071412e-05
+          },
+          "mGTE": {
+            "resamples_absent_class_excluded_from_average": 1,
+            "resamples_absent_class_predicted_counted_as_F1_0": 2,
+            "ci95_primary": [
+              0.8506900525719686,
+              0.931960693560228
+            ],
+            "ci95_fixed8": [
+              0.8506848453063905,
+              0.931960693560228
+            ],
+            "ci95_width_change_fixed8_minus_primary": 5.207265578066611e-06
+          },
+          "Jina v5 nano": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 0,
+            "ci95_primary": [
+              0.7802715488172458,
+              0.9011236940610167
+            ],
+            "ci95_fixed8": [
+              0.7800618931528827,
+              0.9011236940610167
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.00020965566436315086
+          },
+          "NusaBERT-base": {
+            "resamples_absent_class_excluded_from_average": 2,
+            "resamples_absent_class_predicted_counted_as_F1_0": 1,
+            "ci95_primary": [
+              0.6387038693751271,
+              0.7744750091342744
+            ],
+            "ci95_fixed8": [
+              0.6386401819597324,
+              0.7744750091342744
+            ],
+            "ci95_width_change_fixed8_minus_primary": 6.368741539475309e-05
+          }
+        }
+      },
+      "pseudo_320": {
+        "cohort": "320 human-checked reviews, pseudo-labels as truth",
+        "n_reviews": 320,
+        "class_support": [
+          61,
+          64,
+          42,
+          73,
+          46,
+          14,
+          12,
+          8
+        ],
+        "resamples_with_class_absent_from_resampled_truth_by_class": {
+          "Recipes and cooking": 0,
+          "Lifestyle and recommendations": 0,
+          "TikTok account and login": 0,
+          "Content and creative ideas": 0,
+          "App use and community": 0,
+          "Photo and video editing": 0,
+          "Skin and face analysis": 0,
+          "Ads and promotion": 7
+        },
+        "resamples_with_any_class_absent_from_resampled_truth": 7,
+        "systems": {
+          "TF-IDF + LR": {
+            "resamples_absent_class_excluded_from_average": 7,
+            "resamples_absent_class_predicted_counted_as_F1_0": 0,
+            "ci95_primary": [
+              0.9444167655559814,
+              0.9923911375493912
+            ],
+            "ci95_fixed8": [
+              0.9440877301710906,
+              0.9923911375493912
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.00032903538489081896
+          },
+          "mmBERT-small": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 4,
+            "ci95_primary": [
+              0.8371146322665866,
+              0.9284441582533858
+            ],
+            "ci95_fixed8": [
+              0.8370981969215977,
+              0.9284441582533858
+            ],
+            "ci95_width_change_fixed8_minus_primary": 1.643534498885213e-05
+          },
+          "Nomic v2 MoE": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 4,
+            "ci95_primary": [
+              0.8867254078220106,
+              0.9583158544822625
+            ],
+            "ci95_fixed8": [
+              0.886508221370409,
+              0.9583158544822625
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.0002171864516016253
+          },
+          "mGTE": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 4,
+            "ci95_primary": [
+              0.850281040890339,
+              0.9325130702087476
+            ],
+            "ci95_fixed8": [
+              0.8499499464127985,
+              0.9325130702087476
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.00033109447754042787
+          },
+          "Jina v5 nano": {
+            "resamples_absent_class_excluded_from_average": 7,
+            "resamples_absent_class_predicted_counted_as_F1_0": 0,
+            "ci95_primary": [
+              0.7840228837321837,
+              0.902018907258424
+            ],
+            "ci95_fixed8": [
+              0.7836381080400089,
+              0.902018907258424
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.0003847756921747658
+          },
+          "NusaBERT-base": {
+            "resamples_absent_class_excluded_from_average": 7,
+            "resamples_absent_class_predicted_counted_as_F1_0": 0,
+            "ci95_primary": [
+              0.6389665432856368,
+              0.7793696851345963
+            ],
+            "ci95_fixed8": [
+              0.6387761394444386,
+              0.7793493973753991
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.00017011608200112605
+          }
+        }
+      },
+      "human_320": {
+        "cohort": "320 human-checked reviews, human labels as truth",
+        "n_reviews": 320,
+        "class_support": [
+          44,
+          80,
+          41,
+          81,
+          40,
+          20,
+          7,
+          7
+        ],
+        "resamples_with_class_absent_from_resampled_truth_by_class": {
+          "Recipes and cooking": 0,
+          "Lifestyle and recommendations": 0,
+          "TikTok account and login": 0,
+          "Content and creative ideas": 0,
+          "App use and community": 0,
+          "Photo and video editing": 0,
+          "Skin and face analysis": 12,
+          "Ads and promotion": 12
+        },
+        "resamples_with_any_class_absent_from_resampled_truth": 24,
+        "systems": {
+          "TF-IDF + LR": {
+            "resamples_absent_class_excluded_from_average": 7,
+            "resamples_absent_class_predicted_counted_as_F1_0": 17,
+            "ci95_primary": [
+              0.753927585191016,
+              0.8621930336265408
+            ],
+            "ci95_fixed8": [
+              0.7536147535906925,
+              0.8621930336265408
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.000312831600323471
+          },
+          "mmBERT-small": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 21,
+            "ci95_primary": [
+              0.6911559702917635,
+              0.8154119733916819
+            ],
+            "ci95_fixed8": [
+              0.6910785287912494,
+              0.8154119733916819
+            ],
+            "ci95_width_change_fixed8_minus_primary": 7.744150051403054e-05
+          },
+          "Nomic v2 MoE": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 21,
+            "ci95_primary": [
+              0.7253275899961481,
+              0.8401256196752153
+            ],
+            "ci95_fixed8": [
+              0.7252378714779942,
+              0.8401256196752153
+            ],
+            "ci95_width_change_fixed8_minus_primary": 8.971851815386955e-05
+          },
+          "mGTE": {
+            "resamples_absent_class_excluded_from_average": 3,
+            "resamples_absent_class_predicted_counted_as_F1_0": 21,
+            "ci95_primary": [
+              0.7467797418655039,
+              0.8573543715441871
+            ],
+            "ci95_fixed8": [
+              0.7467233807667013,
+              0.8573543715441871
+            ],
+            "ci95_width_change_fixed8_minus_primary": 5.6361098802582e-05
+          },
+          "Jina v5 nano": {
+            "resamples_absent_class_excluded_from_average": 12,
+            "resamples_absent_class_predicted_counted_as_F1_0": 12,
+            "ci95_primary": [
+              0.6489320417319484,
+              0.7831532989969351
+            ],
+            "ci95_fixed8": [
+              0.6482339591325286,
+              0.7831532989969351
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.0006980825994198359
+          },
+          "NusaBERT-base": {
+            "resamples_absent_class_excluded_from_average": 7,
+            "resamples_absent_class_predicted_counted_as_F1_0": 17,
+            "ci95_primary": [
+              0.5836480744875113,
+              0.7307065666929804
+            ],
+            "ci95_fixed8": [
+              0.5836480744875113,
+              0.7305648715538093
+            ],
+            "ci95_width_change_fixed8_minus_primary": -0.0001416951391710608
+          },
+          "Teacher (pseudo-labels)": {
+            "resamples_absent_class_excluded_from_average": 7,
+            "resamples_absent_class_predicted_counted_as_F1_0": 17,
+            "ci95_primary": [
+              0.7587076376909719,
+              0.8663849376313763
+            ],
+            "ci95_fixed8": [
+              0.7584050530351027,
+              0.8663849376313763
+            ],
+            "ci95_width_change_fixed8_minus_primary": 0.0003025846558691869
+          }
+        }
+      }
+    },
+    "groups": {
+      "columns_checked": [
+        "split_group",
+        "integration_split_group",
+        "text_hash",
+        "text_key"
+      ],
+      "by_column": {
+        "split_group": {
+          "groups_in_324": 324,
+          "groups_with_more_than_one_of_324": 0,
+          "groups_in_320": 320,
+          "groups_with_more_than_one_of_320": 0,
+          "retained_test_rows_whose_group_has_other_members_anywhere_in_corpus": 0,
+          "eligible_groups_with_more_than_one_member_any_split": [
+            {
+              "members": 2,
+              "splits": [
+                "validation"
+              ],
+              "review_required": [
+                "False"
+              ]
+            }
+          ]
+        },
+        "integration_split_group": {
+          "groups_in_324": 324,
+          "groups_with_more_than_one_of_324": 0,
+          "groups_in_320": 320,
+          "groups_with_more_than_one_of_320": 0,
+          "retained_test_rows_whose_group_has_other_members_anywhere_in_corpus": 0,
+          "eligible_groups_with_more_than_one_member_any_split": [
+            {
+              "members": 2,
+              "splits": [
+                "validation"
+              ],
+              "review_required": [
+                "False"
+              ]
+            }
+          ]
+        },
+        "text_hash": {
+          "groups_in_324": 324,
+          "groups_with_more_than_one_of_324": 0,
+          "groups_in_320": 320,
+          "groups_with_more_than_one_of_320": 0,
+          "retained_test_rows_whose_group_has_other_members_anywhere_in_corpus": 0,
+          "eligible_groups_with_more_than_one_member_any_split": []
+        },
+        "text_key": {
+          "groups_in_324": 324,
+          "groups_with_more_than_one_of_324": 0,
+          "groups_in_320": 320,
+          "groups_with_more_than_one_of_320": 0,
+          "retained_test_rows_whose_group_has_other_members_anywhere_in_corpus": 0,
+          "eligible_groups_with_more_than_one_member_any_split": []
+        }
+      },
+      "text_occurrences_324": {
+        "1": 295,
+        "2": 28,
+        "3": 1
+      },
+      "text_occurrences_320": {
+        "1": 291,
+        "2": 28,
+        "3": 1
+      },
+      "conclusion": "No retained test group holds more than one of the 324 (or 320) reviews under any group key, so a group bootstrap with these keys equals the review-level bootstrap and no separate group-bootstrap interval is needed. Repeated occurrences of one text were merged before splitting and count once."
+    }
+  },
+  "comment_7": {
+    "mcnemar": {
+      "pseudo_324": {
+        "three_code_pairs": [
+          {
+            "first": "tfidf_lr",
+            "second": "mmbert_small",
+            "status_in_code": "requested",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mmBERT-small",
+            "both_correct": 287,
+            "only_first_correct": 30,
+            "only_second_correct": 5,
+            "both_wrong": 2,
+            "p_unadjusted": 2.2361520677804947e-05,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 6.708456203341484e-05
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nomic_v2_moe",
+            "status_in_code": "requested",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Nomic v2 MoE",
+            "both_correct": 298,
+            "only_first_correct": 19,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 0.002599477767944336,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.007798433303833008
+          },
+          {
+            "first": "nomic_v2_moe",
+            "second": "mmbert_small",
+            "status_in_code": "additional",
+            "first_display": "Nomic v2 MoE",
+            "second_display": "mmBERT-small",
+            "both_correct": 282,
+            "only_first_correct": 20,
+            "only_second_correct": 10,
+            "both_wrong": 12,
+            "p_unadjusted": 0.09873714670538902,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.29621144011616707
+          }
+        ],
+        "supplementary_all_baseline_pairs_plus_nomic_mmbert": [
+          {
+            "first": "tfidf_lr",
+            "second": "mmbert_small",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mmBERT-small",
+            "both_correct": 287,
+            "only_first_correct": 30,
+            "only_second_correct": 5,
+            "both_wrong": 2,
+            "p_unadjusted": 2.2361520677804947e-05,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.00013416912406682968,
+            "p_holm_6": 8.944608271121979e-05
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nomic_v2_moe",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Nomic v2 MoE",
+            "both_correct": 298,
+            "only_first_correct": 19,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 0.002599477767944336,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.015596866607666016,
+            "p_holm_6": 0.005198955535888672
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "mgte_base",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mGTE",
+            "both_correct": 287,
+            "only_first_correct": 30,
+            "only_second_correct": 5,
+            "both_wrong": 2,
+            "p_unadjusted": 2.2361520677804947e-05,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.00013416912406682968,
+            "p_holm_6": 8.944608271121979e-05
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "jina_v5_nano",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Jina v5 nano",
+            "both_correct": 286,
+            "only_first_correct": 31,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 3.4654513001441956e-06,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 2.0792707800865173e-05,
+            "p_holm_6": 1.7327256500720978e-05
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nusabert_base",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "NusaBERT-base",
+            "both_correct": 249,
+            "only_first_correct": 68,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 4.620814601991648e-16,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 2.772488761194989e-15,
+            "p_holm_6": 2.772488761194989e-15
+          },
+          {
+            "first": "nomic_v2_moe",
+            "second": "mmbert_small",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "Nomic v2 MoE",
+            "second_display": "mmBERT-small",
+            "both_correct": 282,
+            "only_first_correct": 20,
+            "only_second_correct": 10,
+            "both_wrong": 12,
+            "p_unadjusted": 0.09873714670538902,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.5924228802323341,
+            "p_holm_6": 0.09873714670538902
+          }
+        ]
+      },
+      "pseudo_320": {
+        "three_code_pairs": [
+          {
+            "first": "tfidf_lr",
+            "second": "mmbert_small",
+            "status_in_code": "requested",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mmBERT-small",
+            "both_correct": 284,
+            "only_first_correct": 29,
+            "only_second_correct": 5,
+            "both_wrong": 2,
+            "p_unadjusted": 3.8558151572942734e-05,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.0001156744547188282
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nomic_v2_moe",
+            "status_in_code": "requested",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Nomic v2 MoE",
+            "both_correct": 295,
+            "only_first_correct": 18,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 0.004343509674072266,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.013030529022216797
+          },
+          {
+            "first": "nomic_v2_moe",
+            "second": "mmbert_small",
+            "status_in_code": "additional",
+            "first_display": "Nomic v2 MoE",
+            "second_display": "mmBERT-small",
+            "both_correct": 280,
+            "only_first_correct": 19,
+            "only_second_correct": 9,
+            "both_wrong": 12,
+            "p_unadjusted": 0.08715855330228806,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.26147565990686417
+          }
+        ],
+        "supplementary_all_baseline_pairs_plus_nomic_mmbert": [
+          {
+            "first": "tfidf_lr",
+            "second": "mmbert_small",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mmBERT-small",
+            "both_correct": 284,
+            "only_first_correct": 29,
+            "only_second_correct": 5,
+            "both_wrong": 2,
+            "p_unadjusted": 3.8558151572942734e-05,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.0002313489094376564,
+            "p_holm_6": 0.00015423260629177094
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nomic_v2_moe",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Nomic v2 MoE",
+            "both_correct": 295,
+            "only_first_correct": 18,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 0.004343509674072266,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.026061058044433594,
+            "p_holm_6": 0.008687019348144531
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "mgte_base",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mGTE",
+            "both_correct": 284,
+            "only_first_correct": 29,
+            "only_second_correct": 5,
+            "both_wrong": 2,
+            "p_unadjusted": 3.8558151572942734e-05,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.0002313489094376564,
+            "p_holm_6": 0.00015423260629177094
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "jina_v5_nano",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Jina v5 nano",
+            "both_correct": 283,
+            "only_first_correct": 30,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 6.16488978266716e-06,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 3.698933869600296e-05,
+            "p_holm_6": 3.08244489133358e-05
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nusabert_base",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "NusaBERT-base",
+            "both_correct": 248,
+            "only_first_correct": 65,
+            "only_second_correct": 4,
+            "both_wrong": 3,
+            "p_unadjusted": 3.1147468230931924e-15,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 1.8688480938559154e-14,
+            "p_holm_6": 1.8688480938559154e-14
+          },
+          {
+            "first": "nomic_v2_moe",
+            "second": "mmbert_small",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "Nomic v2 MoE",
+            "second_display": "mmBERT-small",
+            "both_correct": 280,
+            "only_first_correct": 19,
+            "only_second_correct": 9,
+            "both_wrong": 12,
+            "p_unadjusted": 0.08715855330228806,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.5229513198137283,
+            "p_holm_6": 0.08715855330228806
+          }
+        ]
+      },
+      "human_320": {
+        "three_code_pairs": [
+          {
+            "first": "tfidf_lr",
+            "second": "mmbert_small",
+            "status_in_code": "requested",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mmBERT-small",
+            "both_correct": 240,
+            "only_first_correct": 23,
+            "only_second_correct": 9,
+            "both_wrong": 48,
+            "p_unadjusted": 0.020061607006937265,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.060184821020811796
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nomic_v2_moe",
+            "status_in_code": "requested",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Nomic v2 MoE",
+            "both_correct": 253,
+            "only_first_correct": 10,
+            "only_second_correct": 5,
+            "both_wrong": 52,
+            "p_unadjusted": 0.3017578125,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.9052734375
+          },
+          {
+            "first": "nomic_v2_moe",
+            "second": "mmbert_small",
+            "status_in_code": "additional",
+            "first_display": "Nomic v2 MoE",
+            "second_display": "mmBERT-small",
+            "both_correct": 241,
+            "only_first_correct": 17,
+            "only_second_correct": 8,
+            "both_wrong": 54,
+            "p_unadjusted": 0.10775214433670044,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x3": 0.3232564330101013
+          }
+        ],
+        "supplementary_all_baseline_pairs_plus_nomic_mmbert": [
+          {
+            "first": "tfidf_lr",
+            "second": "mmbert_small",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mmBERT-small",
+            "both_correct": 240,
+            "only_first_correct": 23,
+            "only_second_correct": 9,
+            "both_wrong": 48,
+            "p_unadjusted": 0.020061607006937265,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.12036964204162359,
+            "p_holm_6": 0.08024642802774906
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nomic_v2_moe",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Nomic v2 MoE",
+            "both_correct": 253,
+            "only_first_correct": 10,
+            "only_second_correct": 5,
+            "both_wrong": 52,
+            "p_unadjusted": 0.3017578125,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 1.0,
+            "p_holm_6": 0.603515625
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "mgte_base",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "mGTE",
+            "both_correct": 248,
+            "only_first_correct": 15,
+            "only_second_correct": 12,
+            "both_wrong": 45,
+            "p_unadjusted": 0.7011080384254456,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 1.0,
+            "p_holm_6": 0.7011080384254456
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "jina_v5_nano",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "Jina v5 nano",
+            "both_correct": 239,
+            "only_first_correct": 24,
+            "only_second_correct": 6,
+            "both_wrong": 51,
+            "p_unadjusted": 0.001430906355381012,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.008585438132286072,
+            "p_holm_6": 0.00715453177690506
+          },
+          {
+            "first": "tfidf_lr",
+            "second": "nusabert_base",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "TF-IDF + LR",
+            "second_display": "NusaBERT-base",
+            "both_correct": 221,
+            "only_first_correct": 42,
+            "only_second_correct": 14,
+            "both_wrong": 43,
+            "p_unadjusted": 0.00023444586091919684,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.001406675165515181,
+            "p_holm_6": 0.001406675165515181
+          },
+          {
+            "first": "nomic_v2_moe",
+            "second": "mmbert_small",
+            "status_in_code": "not pre-specified (revision)",
+            "first_display": "Nomic v2 MoE",
+            "second_display": "mmBERT-small",
+            "both_correct": 241,
+            "only_first_correct": 17,
+            "only_second_correct": 8,
+            "both_wrong": 54,
+            "p_unadjusted": 0.10775214433670044,
+            "scipy_crosscheck_passed": true,
+            "p_bonferroni_x6": 0.6465128660202026,
+            "p_holm_6": 0.3232564330101013
+          }
+        ]
+      }
+    },
+    "pair_provenance": {
+      "pairs_in_code": [
+        {
+          "first": "tfidf_lr",
+          "second": "mmbert_small",
+          "status": "requested"
+        },
+        {
+          "first": "tfidf_lr",
+          "second": "nomic_v2_moe",
+          "status": "requested"
+        },
+        {
+          "first": "nomic_v2_moe",
+          "second": "mmbert_small",
+          "status": "additional"
+        }
+      ],
+      "human_label_metrics_reuses_bm_MCNEMAR_PAIRS": true,
+      "validation_selected_encoder": "mmbert_small",
+      "highest_pseudo_label_test_encoder": "nomic_v2_moe",
+      "pair_rationale_inferred": "baseline vs the validation-selected encoder (mmBERT-small), baseline vs the encoder with the highest pseudo-label test macro-F1 (Nomic v2 MoE), and these two encoders against each other; the second pair therefore depends on pseudo-label test results",
+      "writing_brief_lines": [
+        "- F. Baseline and Evaluation: TF-IDF + LR configuration, the macro-F1 equation, balanced accuracy and accuracy, validation-only selection, the paired bootstrap, and the McNemar test.",
+        "- B. Model Comparison: Table III, the baseline's lead and its bootstrap CIs, mmBERT chosen by validation, and Nomic as the best test encoder with no resolved difference from mmBERT. The S11 citation (lexical baselines can be competitive) fits here.",
+        "- `analysis/bootstrap_metrics.json`: 95% bootstrap CIs, paired differences, and McNemar tests."
+      ],
+      "draft_2_method_line": "A paired bootstrap drew 10,000 resamples of the 324 test texts once, with seed 2026, and applied them to all models. It gave 95\\% percentile confidence intervals (CIs) for each macro-F1 and for selected differences. Exact McNemar tests on per-text correctness compared TF-IDF + LR with mmBERT-small and with Nomic v2 MoE, and Nomic v2 MoE with mmBERT-small. No multiplicity correction was applied, an",
+      "timeline": {
+        "encoder_result_files": [
+          {
+            "path": "outputs/training_2026_10_03/jhu-clsp__mmBERT-small/result.json",
+            "modified_local": "2026-10-03T10:27:20.000+07:00",
+            "created_local": "2026-10-03T10:27:18.070+07:00"
+          },
+          {
+            "path": "outputs/training_2026_10_03/nomic-ai__nomic-embed-text-v2-moe/result.json",
+            "modified_local": "2026-10-03T10:49:34.000+07:00",
+            "created_local": "2026-10-03T10:49:32.230+07:00"
+          },
+          {
+            "path": "outputs/training_2026_10_03/Alibaba-NLP__gte-multilingual-base/result.json",
+            "modified_local": "2026-10-03T11:07:54.000+07:00",
+            "created_local": "2026-10-03T11:07:52.030+07:00"
+          },
+          {
+            "path": "outputs/training_2026_10_03/jinaai__jina-embeddings-v5-text-nano-classification/result.json",
+            "modified_local": "2026-10-03T10:54:08.000+07:00",
+            "created_local": "2026-10-03T10:54:06.830+07:00"
+          },
+          {
+            "path": "outputs/training_2026_10_03/LazarusNLP__NusaBERT-base/result.json",
+            "modified_local": "2026-10-03T10:30:38.000+07:00",
+            "created_local": "2026-10-03T10:30:37.010+07:00"
+          }
+        ],
+        "training_leaderboard": {
+          "path": "outputs/training_2026_10_03/training_leaderboard.csv",
+          "modified_local": "2026-10-03T11:14:40.000+07:00",
+          "created_local": "2026-10-03T10:54:08.820+07:00"
+        },
+        "baseline_report": {
+          "path": "outputs/research_2026_10_03/benchmark/benchmark_report.json",
+          "modified_local": "2026-10-03T00:30:26.000+07:00",
+          "created_local": "2026-10-03T00:30:24.410+07:00"
+        },
+        "bootstrap_metrics_py": {
+          "path": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/bootstrap_metrics.py",
+          "modified_local": "2026-10-03T13:28:28.000+07:00",
+          "created_local": "2026-10-03T13:28:26.130+07:00"
+        },
+        "bootstrap_metrics_json": {
+          "path": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/bootstrap_metrics.json",
+          "modified_local": "2026-10-03T13:29:02.000+07:00",
+          "created_local": "2026-10-03T13:28:38.420+07:00"
+        },
+        "writing_brief": {
+          "path": "paper/lemon8_ieee_rewrite_2026_10_03/sources/writing_brief.md",
+          "modified_local": "2026-10-03T14:23:18.000+07:00",
+          "created_local": "2026-10-03T14:23:16.740+07:00"
+        },
+        "drafts": [
+          {
+            "path": "paper/lemon8_ieee_rewrite_2026_10_03/drafts/draft_1.tex",
+            "modified_local": "2026-10-03T14:57:02.000+07:00",
+            "created_local": "2026-10-03T14:57:00.250+07:00"
+          },
+          {
+            "path": "paper/lemon8_ieee_rewrite_2026_10_03/drafts/draft_2.tex",
+            "modified_local": "2026-10-03T14:58:00.000+07:00",
+            "created_local": "2026-10-03T14:57:58.770+07:00"
+          },
+          {
+            "path": "paper/lemon8_ieee_rewrite_2026_10_03/drafts/draft_3.tex",
+            "modified_local": "2026-10-03T14:55:20.000+07:00",
+            "created_local": "2026-10-03T14:55:18.520+07:00"
+          }
+        ],
+        "labeling_folder": {
+          "path": "output/paper_rewrite_2026_10_03/pelabelan_manusia",
+          "modified_local": "2026-10-03T19:25:34.950+07:00",
+          "created_local": "2026-10-03T19:25:34.950+07:00"
+        },
+        "make_labeling_sheets_py": {
+          "path": "paper/lemon8_ieee_rewrite_2026_10_03/tools/make_labeling_sheets.py",
+          "modified_local": "2026-10-03T19:26:06.000+07:00",
+          "created_local": "2026-10-03T19:26:04.430+07:00"
+        },
+        "workbook_A": {
+          "path": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelA_terisi.xlsx",
+          "modified_local": "2026-10-03T19:47:14.000+07:00",
+          "created_local": "2026-10-03T19:47:23.670+07:00"
+        },
+        "workbook_B": {
+          "path": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelB_terisi.xlsx",
+          "modified_local": "2026-10-03T19:46:58.000+07:00",
+          "created_local": "2026-10-03T19:47:23.690+07:00"
+        },
+        "human_label_metrics_py": {
+          "path": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/human_label_metrics.py",
+          "modified_local": "2026-10-03T19:51:22.000+07:00",
+          "created_local": "2026-10-03T19:51:21.430+07:00"
+        },
+        "human_label_metrics_json": {
+          "path": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/human_label_metrics.json",
+          "modified_local": "2026-10-03T19:51:30.000+07:00",
+          "created_local": "2026-10-03T19:51:29.030+07:00"
+        },
+        "bytecode_bootstrap_metrics": {
+          "pyc": {
+            "path": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/__pycache__/bootstrap_metrics.cpython-313.pyc",
+            "modified_local": "2026-10-03T19:51:30.000+07:00",
+            "created_local": "2026-10-03T19:51:28.670+07:00"
+          },
+          "recorded_source_mtime_local": "2026-10-03T13:28:28.000+07:00",
+          "recorded_source_size": 23930,
+          "current_source_size": 23930,
+          "current_source_mtime_local": "2026-10-03T13:28:28.000+07:00"
+        },
+        "bytecode_human_label_metrics": {
+          "pyc": {
+            "path": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/__pycache__/human_label_metrics.cpython-313.pyc",
+            "modified_local": "2026-10-03T20:45:10.000+07:00",
+            "created_local": "2026-10-03T20:45:08.870+07:00"
+          },
+          "recorded_source_mtime_local": "2026-10-03T19:51:22.000+07:00",
+          "recorded_source_size": 9499,
+          "current_source_size": 9499,
+          "current_source_mtime_local": "2026-10-03T19:51:22.000+07:00"
+        }
+      },
+      "filesystem_note": "G: is exFAT; 'created' is the file creation (copy-in) time and folder times do not track content changes"
+    },
+    "teacher_error_crosstab": [
+      {
+        "system": "TF-IDF + LR",
+        "teacher_errors": 56,
+        "teacher_errors_system_repeats_teacher": 53,
+        "teacher_errors_system_matches_human": 3,
+        "teacher_errors_system_third_label": 0,
+        "teacher_correct": 264,
+        "teacher_correct_system_right": 260,
+        "teacher_correct_system_wrong": 4,
+        "system_right_teacher_wrong": 3,
+        "system_wrong_teacher_right": 4,
+        "system_disagrees_with_teacher_320": 7,
+        "system_disagrees_with_teacher_324": 7,
+        "mcnemar_system_vs_teacher_human_labels_p": 1.0
+      },
+      {
+        "system": "mmBERT-small",
+        "teacher_errors": 56,
+        "teacher_errors_system_repeats_teacher": 46,
+        "teacher_errors_system_matches_human": 6,
+        "teacher_errors_system_third_label": 4,
+        "teacher_correct": 264,
+        "teacher_correct_system_right": 243,
+        "teacher_correct_system_wrong": 21,
+        "system_right_teacher_wrong": 6,
+        "system_wrong_teacher_right": 21,
+        "system_disagrees_with_teacher_320": 31,
+        "system_disagrees_with_teacher_324": 32,
+        "mcnemar_system_vs_teacher_human_labels_p": 0.005924612283706665
+      },
+      {
+        "system": "Nomic v2 MoE",
+        "teacher_errors": 56,
+        "teacher_errors_system_repeats_teacher": 45,
+        "teacher_errors_system_matches_human": 4,
+        "teacher_errors_system_third_label": 7,
+        "teacher_correct": 264,
+        "teacher_correct_system_right": 254,
+        "teacher_correct_system_wrong": 10,
+        "system_right_teacher_wrong": 4,
+        "system_wrong_teacher_right": 10,
+        "system_disagrees_with_teacher_320": 21,
+        "system_disagrees_with_teacher_324": 22,
+        "mcnemar_system_vs_teacher_human_labels_p": 0.1795654296875
+      },
+      {
+        "system": "mGTE",
+        "teacher_errors": 56,
+        "teacher_errors_system_repeats_teacher": 39,
+        "teacher_errors_system_matches_human": 10,
+        "teacher_errors_system_third_label": 7,
+        "teacher_correct": 264,
+        "teacher_correct_system_right": 250,
+        "teacher_correct_system_wrong": 14,
+        "system_right_teacher_wrong": 10,
+        "system_wrong_teacher_right": 14,
+        "system_disagrees_with_teacher_320": 31,
+        "system_disagrees_with_teacher_324": 32,
+        "mcnemar_system_vs_teacher_human_labels_p": 0.5412561893463135
+      },
+      {
+        "system": "Jina v5 nano",
+        "teacher_errors": 56,
+        "teacher_errors_system_repeats_teacher": 47,
+        "teacher_errors_system_matches_human": 5,
+        "teacher_errors_system_third_label": 4,
+        "teacher_correct": 264,
+        "teacher_correct_system_right": 240,
+        "teacher_correct_system_wrong": 24,
+        "system_right_teacher_wrong": 5,
+        "system_wrong_teacher_right": 24,
+        "system_disagrees_with_teacher_320": 33,
+        "system_disagrees_with_teacher_324": 34,
+        "mcnemar_system_vs_teacher_human_labels_p": 0.0005461126565933228
+      },
+      {
+        "system": "NusaBERT-base",
+        "teacher_errors": 56,
+        "teacher_errors_system_repeats_teacher": 30,
+        "teacher_errors_system_matches_human": 13,
+        "teacher_errors_system_third_label": 13,
+        "teacher_correct": 264,
+        "teacher_correct_system_right": 222,
+        "teacher_correct_system_wrong": 42,
+        "system_right_teacher_wrong": 13,
+        "system_wrong_teacher_right": 42,
+        "system_disagrees_with_teacher_320": 68,
+        "system_disagrees_with_teacher_324": 71,
+        "mcnemar_system_vs_teacher_human_labels_p": 0.00011361060320691507
+      }
+    ]
+  },
+  "comment_8": {
+    "check_changes": [
+      {
+        "row_id": "044608bc2f95ae9aed95",
+        "pseudo_label": 0,
+        "initial_A": "1",
+        "final_B": "0",
+        "transition": "Lifestyle and recommendations -> Recipes and cooking",
+        "direction_relative_to_pseudo_label": "toward"
+      },
+      {
+        "row_id": "1a35f35d898776bcb0d6",
+        "pseudo_label": 4,
+        "initial_A": "4",
+        "final_B": "3",
+        "transition": "App use and community -> Content and creative ideas",
+        "direction_relative_to_pseudo_label": "away"
+      },
+      {
+        "row_id": "7934bd6c3840a17e4756",
+        "pseudo_label": 0,
+        "initial_A": "0",
+        "final_B": "1",
+        "transition": "Recipes and cooking -> Lifestyle and recommendations",
+        "direction_relative_to_pseudo_label": "away"
+      },
+      {
+        "row_id": "98736432875670e58afd",
+        "pseudo_label": 3,
+        "initial_A": "3",
+        "final_B": "4",
+        "transition": "Content and creative ideas -> App use and community",
+        "direction_relative_to_pseudo_label": "away"
+      },
+      {
+        "row_id": "9d0224f76c14401d4b1d",
+        "pseudo_label": 4,
+        "initial_A": "3",
+        "final_B": "4",
+        "transition": "Content and creative ideas -> App use and community",
+        "direction_relative_to_pseudo_label": "toward"
+      },
+      {
+        "row_id": "a50ef74612a2cdf7e3cb",
+        "pseudo_label": 1,
+        "initial_A": "4",
+        "final_B": "1",
+        "transition": "App use and community -> Lifestyle and recommendations",
+        "direction_relative_to_pseudo_label": "toward"
+      },
+      {
+        "row_id": "b92353f3cec06acc463b",
+        "pseudo_label": 3,
+        "initial_A": "3",
+        "final_B": "4",
+        "transition": "Content and creative ideas -> App use and community",
+        "direction_relative_to_pseudo_label": "away"
+      },
+      {
+        "row_id": "bb1d7994cc8faa975aab",
+        "pseudo_label": 4,
+        "initial_A": "4",
+        "final_B": "3",
+        "transition": "App use and community -> Content and creative ideas",
+        "direction_relative_to_pseudo_label": "away"
+      },
+      {
+        "row_id": "bf1d5b5bcd3fe21f6c22",
+        "pseudo_label": 0,
+        "initial_A": "3",
+        "final_B": "4",
+        "transition": "Content and creative ideas -> App use and community",
+        "direction_relative_to_pseudo_label": "neither"
+      },
+      {
+        "row_id": "dae2a3b486aa01acb91c",
+        "pseudo_label": 4,
+        "initial_A": "3",
+        "final_B": "4",
+        "transition": "Content and creative ideas -> App use and community",
+        "direction_relative_to_pseudo_label": "toward"
+      }
+    ],
+    "changes_by_direction": {
+      "toward": 4,
+      "away": 5,
+      "neither": 1
+    },
+    "changes_by_transition": {
+      "Lifestyle and recommendations -> Recipes and cooking": 1,
+      "App use and community -> Content and creative ideas": 2,
+      "Recipes and cooking -> Lifestyle and recommendations": 1,
+      "Content and creative ideas -> App use and community": 5,
+      "App use and community -> Lifestyle and recommendations": 1
+    },
+    "changes_by_class": {
+      "Recipes and cooking": {
+        "changed_from": 1,
+        "changed_to": 1
+      },
+      "Lifestyle and recommendations": {
+        "changed_from": 1,
+        "changed_to": 2
+      },
+      "TikTok account and login": {
+        "changed_from": 0,
+        "changed_to": 0
+      },
+      "Content and creative ideas": {
+        "changed_from": 5,
+        "changed_to": 2
+      },
+      "App use and community": {
+        "changed_from": 3,
+        "changed_to": 5
+      },
+      "Photo and video editing": {
+        "changed_from": 0,
+        "changed_to": 0
+      },
+      "Skin and face analysis": {
+        "changed_from": 0,
+        "changed_to": 0
+      },
+      "Ads and promotion": {
+        "changed_from": 0,
+        "changed_to": 0
+      }
+    },
+    "agreement_A_B": {
+      "A_vs_B_agreement_324": 0.9691358024691358,
+      "A_vs_B_kappa_324": 0.962413429078549,
+      "A_vs_B_agreement_320": 0.96875,
+      "A_vs_B_kappa_320": 0.9617412513001996,
+      "caveat": "B was produced by checking A (as reported), so this is not independent inter-annotator agreement",
+      "pseudo_vs_A_agreement_320": 0.828125,
+      "pseudo_vs_A_kappa_320": 0.7920555778728231,
+      "pseudo_vs_B_agreement_320": 0.825,
+      "A_class_support_320": [
+        44,
+        79,
+        41,
+        84,
+        38,
+        20,
+        7,
+        7
+      ]
+    },
+    "scores_vs_first_pass_A_labels": [
+      {
+        "system": "TF-IDF + LR",
+        "macro_f1_vs_A": 0.8175362338358259,
+        "ci95": [
+          0.7555716004402757,
+          0.8642198141427857
+        ],
+        "accuracy_vs_A": 0.825
+      },
+      {
+        "system": "mmBERT-small",
+        "macro_f1_vs_A": 0.7649970024534404,
+        "ci95": [
+          0.6933151594474526,
+          0.8175106531506408
+        ],
+        "accuracy_vs_A": 0.78125
+      },
+      {
+        "system": "Nomic v2 MoE",
+        "macro_f1_vs_A": 0.7932827229985806,
+        "ci95": [
+          0.7268099309221184,
+          0.8421178480229644
+        ],
+        "accuracy_vs_A": 0.809375
+      },
+      {
+        "system": "mGTE",
+        "macro_f1_vs_A": 0.8140011358761359,
+        "ci95": [
+          0.7511515164024072,
+          0.8613364937776585
+        ],
+        "accuracy_vs_A": 0.81875
+      },
+      {
+        "system": "Jina v5 nano",
+        "macro_f1_vs_A": 0.7240272045561043,
+        "ci95": [
+          0.6455556542151513,
+          0.7798145806172015
+        ],
+        "accuracy_vs_A": 0.7625
+      },
+      {
+        "system": "NusaBERT-base",
+        "macro_f1_vs_A": 0.6690081011175314,
+        "ci95": [
+          0.5862915837627972,
+          0.7333796057413051
+        ],
+        "accuracy_vs_A": 0.740625
+      },
+      {
+        "system": "Teacher (pseudo-labels)",
+        "macro_f1_vs_A": 0.8229279772211393,
+        "ci95": [
+          0.7610425812887391,
+          0.8687228162720796
+        ],
+        "accuracy_vs_A": 0.828125
+      }
+    ],
+    "baseline_gaps_vs_first_pass_A_labels": [
+      {
+        "encoder": "mmBERT-small",
+        "gap_vs_A": 0.052539231382385476,
+        "ci95": [
+          0.006233765937835531,
+          0.10595066201923917
+        ]
+      },
+      {
+        "encoder": "Nomic v2 MoE",
+        "gap_vs_A": 0.02425351083724525,
+        "ci95": [
+          -0.0075507410328733,
+          0.06108558183867879
+        ]
+      },
+      {
+        "encoder": "mGTE",
+        "gap_vs_A": 0.003535097959689981,
+        "ci95": [
+          -0.035440249649507906,
+          0.04429666099070145
+        ]
+      },
+      {
+        "encoder": "Jina v5 nano",
+        "gap_vs_A": 0.0935090292797216,
+        "ci95": [
+          0.04014567832462077,
+          0.15757143825393233
+        ]
+      },
+      {
+        "encoder": "NusaBERT-base",
+        "gap_vs_A": 0.14852813271829446,
+        "ci95": [
+          0.08102388559873731,
+          0.22564597851221288
+        ]
+      }
+    ],
+    "workbooks": {
+      "workbooks": {
+        "initial_A": {
+          "file": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelA_terisi.xlsx",
+          "sheets": [
+            "Petunjuk",
+            "Label"
+          ],
+          "sheet_states": {
+            "Petunjuk": "visible",
+            "Label": "visible"
+          },
+          "defined_names": [],
+          "instructions_identical_to_generator_except_C3": true,
+          "instructions_differing_cells": [],
+          "instruction_step_4": "4. Kerjakan sendiri. Jangan melihat file pelabel lain, label otomatis, atau hasil model.",
+          "annotator_name_cell_C3_nonempty": true,
+          "label_sheet_columns": [
+            "No",
+            "ID ulasan",
+            "Ulasan",
+            "Label (0-7 / X)",
+            "Catatan"
+          ],
+          "label_sheet_max_column": 5,
+          "label_sheet_data_rows": 324,
+          "example_row_identical_to_generator": true,
+          "columns_A_to_C_identical_to_generator": true,
+          "row_order_is_generator_shuffle_seed_2026": true,
+          "freeze_panes": null,
+          "auto_filter": null,
+          "generator_freeze_panes": "A2",
+          "generator_auto_filter": "A1:E326",
+          "cell_comments": 0,
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "numeric_cells_outside_columns_A_and_D": [],
+          "non_integer_numeric_cells_anywhere": [],
+          "label_sheet_cells_equal_to_a_category_name": [],
+          "notes_nonempty": 324,
+          "notes_with_model_pseudo_or_other_annotator_terms": [],
+          "notes_with_secondary_theme_marker": {
+            "sekunder": 67,
+            "tema lain": 0,
+            "perlu tinjau": 0
+          },
+          "docprops": {
+            "zip_members": [
+              "[Content_Types].xml",
+              "_rels/.rels",
+              "xl/workbook.xml",
+              "xl/_rels/workbook.xml.rels",
+              "xl/worksheets/sheet1.xml",
+              "xl/worksheets/sheet2.xml",
+              "xl/theme/theme1.xml",
+              "xl/styles.xml",
+              "xl/sharedStrings.xml",
+              "docProps/core.xml",
+              "docProps/app.xml"
+            ],
+            "core_modified_utc": "2026-10-03T12:47:13Z",
+            "core_created_utc": null,
+            "creator_field_nonempty": false,
+            "last_modified_by_field_nonempty": true,
+            "application": "Microsoft Excel",
+            "app_version": "16.0300"
+          },
+          "file_times": {
+            "path": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelA_terisi.xlsx",
+            "modified_local": "2026-10-03T19:47:14.000+07:00",
+            "created_local": "2026-10-03T19:47:23.670+07:00"
+          }
+        },
+        "final_B": {
+          "file": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelB_terisi.xlsx",
+          "sheets": [
+            "Petunjuk",
+            "Label"
+          ],
+          "sheet_states": {
+            "Petunjuk": "visible",
+            "Label": "visible"
+          },
+          "defined_names": [],
+          "instructions_identical_to_generator_except_C3": true,
+          "instructions_differing_cells": [],
+          "instruction_step_4": "4. Kerjakan sendiri. Jangan melihat file pelabel lain, label otomatis, atau hasil model.",
+          "annotator_name_cell_C3_nonempty": true,
+          "label_sheet_columns": [
+            "No",
+            "ID ulasan",
+            "Ulasan",
+            "Label (0-7 / X)",
+            "Catatan"
+          ],
+          "label_sheet_max_column": 5,
+          "label_sheet_data_rows": 324,
+          "example_row_identical_to_generator": true,
+          "columns_A_to_C_identical_to_generator": true,
+          "row_order_is_generator_shuffle_seed_2026": true,
+          "freeze_panes": null,
+          "auto_filter": null,
+          "generator_freeze_panes": "A2",
+          "generator_auto_filter": "A1:E326",
+          "cell_comments": 0,
+          "hidden_columns": [],
+          "hidden_rows": [],
+          "numeric_cells_outside_columns_A_and_D": [],
+          "non_integer_numeric_cells_anywhere": [],
+          "label_sheet_cells_equal_to_a_category_name": [],
+          "notes_nonempty": 324,
+          "notes_with_model_pseudo_or_other_annotator_terms": [],
+          "notes_with_secondary_theme_marker": {
+            "sekunder": 0,
+            "tema lain": 90,
+            "perlu tinjau": 19
+          },
+          "docprops": {
+            "zip_members": [
+              "[Content_Types].xml",
+              "_rels/.rels",
+              "xl/workbook.xml",
+              "xl/_rels/workbook.xml.rels",
+              "xl/worksheets/sheet1.xml",
+              "xl/worksheets/sheet2.xml",
+              "xl/theme/theme1.xml",
+              "xl/styles.xml",
+              "xl/sharedStrings.xml",
+              "docProps/core.xml",
+              "docProps/app.xml"
+            ],
+            "core_modified_utc": "2026-10-03T12:46:57Z",
+            "core_created_utc": null,
+            "creator_field_nonempty": false,
+            "last_modified_by_field_nonempty": true,
+            "application": "Microsoft Excel",
+            "app_version": "16.0300"
+          },
+          "file_times": {
+            "path": "output/paper_rewrite_2026_10_03/pelabelan_manusia/Lemon8_pelabelan_test_PelabelB_terisi.xlsx",
+            "modified_local": "2026-10-03T19:46:58.000+07:00",
+            "created_local": "2026-10-03T19:47:23.690+07:00"
+          }
+        }
+      },
+      "both_files_last_saved_by_the_same_excel_account": true,
+      "notes_verbatim_identical_A_vs_B": 94,
+      "notes_identical_median_words": 4.0,
+      "notes_differing_A_vs_B": 230,
+      "changed_rows_with_differing_notes": 10,
+      "what_the_checker_could_see_in_workbook_B": "Sheet 'Petunjuk': six instructions, including step 4 'work alone; do not look at the other labeler's file, automatic labels, or model results', the eight category definitions of docs/lemon8_label_map.json with an X option, and a source note naming the test-split file; sheet 'Label': No, review ID, review text, an empty label column with a 0-7/X dropdown and an empty notes column. No pseudo-label, prediction, probability or first-pass label appears in either workbook.",
+      "generator_docstring_design": "tools/make_labeling_sheets.py: 'Each annotator gets an identical workbook (A and B) and labels every review'; no pseudo-label or model prediction is shown"
+    },
+    "x_reviews": [
+      {
+        "row_id": "2029fab1348364e1326d",
+        "description": "three-word recommendation of the app for girls that names no feature or topic; 4 stars",
+        "first_pass_A": "X",
+        "pseudo_label_id": 1,
+        "pseudo_label": "Lifestyle and recommendations",
+        "label_origin": "baseline_2026_10_02",
+        "star_rating": "4.0",
+        "teacher_margin": 0.5168482526651914,
+        "teacher_margin_percentile_among_324": 99.69135802469135,
+        "teacher_margin_rank_from_lowest": 323,
+        "systems": {
+          "TF-IDF + LR": {
+            "predicted_id": 1,
+            "predicted": "Lifestyle and recommendations",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.44790720176340204,
+            "percentile_among_324": 45.06172839506173,
+            "rank_from_lowest_of_324": 146
+          },
+          "mmBERT-small": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": false,
+            "predicted_probability": 0.167682,
+            "percentile_among_324": 1.2345679012345678,
+            "rank_from_lowest_of_324": 4
+          },
+          "Nomic v2 MoE": {
+            "predicted_id": 1,
+            "predicted": "Lifestyle and recommendations",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.2570245,
+            "percentile_among_324": 9.876543209876543,
+            "rank_from_lowest_of_324": 32
+          },
+          "mGTE": {
+            "predicted_id": 1,
+            "predicted": "Lifestyle and recommendations",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.24227287,
+            "percentile_among_324": 16.358024691358025,
+            "rank_from_lowest_of_324": 53
+          },
+          "Jina v5 nano": {
+            "predicted_id": 1,
+            "predicted": "Lifestyle and recommendations",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.37635985,
+            "percentile_among_324": 61.11111111111111,
+            "rank_from_lowest_of_324": 198
+          },
+          "NusaBERT-base": {
+            "predicted_id": 3,
+            "predicted": "Content and creative ideas",
+            "equals_pseudo_label": false,
+            "predicted_probability": 0.16388519,
+            "percentile_among_324": 20.98765432098765,
+            "rank_from_lowest_of_324": 68
+          }
+        }
+      },
+      {
+        "row_id": "711003ef2e406b57d73c",
+        "description": "long, incoherent sentence about using the app for events and live streaming; 4 stars",
+        "first_pass_A": "X",
+        "pseudo_label_id": 4,
+        "pseudo_label": "App use and community",
+        "label_origin": "baseline_2026_10_02",
+        "star_rating": "4.0",
+        "teacher_margin": 0.1272231184283334,
+        "teacher_margin_percentile_among_324": 33.95061728395061,
+        "teacher_margin_rank_from_lowest": 110,
+        "systems": {
+          "TF-IDF + LR": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.4568459519451838,
+            "percentile_among_324": 46.913580246913575,
+            "rank_from_lowest_of_324": 152
+          },
+          "mmBERT-small": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.15799607,
+            "percentile_among_324": 0.6172839506172839,
+            "rank_from_lowest_of_324": 2
+          },
+          "Nomic v2 MoE": {
+            "predicted_id": 2,
+            "predicted": "TikTok account and login",
+            "equals_pseudo_label": false,
+            "predicted_probability": 0.18430941,
+            "percentile_among_324": 0.6172839506172839,
+            "rank_from_lowest_of_324": 2
+          },
+          "mGTE": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.20160636,
+            "percentile_among_324": 7.4074074074074066,
+            "rank_from_lowest_of_324": 24
+          },
+          "Jina v5 nano": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.24236174,
+            "percentile_among_324": 15.74074074074074,
+            "rank_from_lowest_of_324": 51
+          },
+          "NusaBERT-base": {
+            "predicted_id": 2,
+            "predicted": "TikTok account and login",
+            "equals_pseudo_label": false,
+            "predicted_probability": 0.14220355,
+            "percentile_among_324": 0.9259259259259258,
+            "rank_from_lowest_of_324": 3
+          }
+        }
+      },
+      {
+        "row_id": "a90086e4840acfbaa13b",
+        "description": "one praise word followed by an unrelated remark about a video and a beetle taxon; 5 stars",
+        "first_pass_A": "X",
+        "pseudo_label_id": 4,
+        "pseudo_label": "App use and community",
+        "label_origin": "baseline_2026_10_02",
+        "star_rating": "5.0",
+        "teacher_margin": 0.1078938754390193,
+        "teacher_margin_percentile_among_324": 23.456790123456788,
+        "teacher_margin_rank_from_lowest": 76,
+        "systems": {
+          "TF-IDF + LR": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.3759177073938966,
+            "percentile_among_324": 27.469135802469133,
+            "rank_from_lowest_of_324": 89
+          },
+          "mmBERT-small": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.16885751,
+            "percentile_among_324": 1.8518518518518516,
+            "rank_from_lowest_of_324": 6
+          },
+          "Nomic v2 MoE": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.28296763,
+            "percentile_among_324": 21.296296296296294,
+            "rank_from_lowest_of_324": 69
+          },
+          "mGTE": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.18949807,
+            "percentile_among_324": 3.7037037037037033,
+            "rank_from_lowest_of_324": 12
+          },
+          "Jina v5 nano": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.22302984,
+            "percentile_among_324": 7.098765432098765,
+            "rank_from_lowest_of_324": 23
+          },
+          "NusaBERT-base": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.14874251,
+            "percentile_among_324": 4.320987654320987,
+            "rank_from_lowest_of_324": 14
+          }
+        }
+      },
+      {
+        "row_id": "c89a96029107669f3097",
+        "description": "angry one-star complaint that the downloaded app is useless and an unclear data/exit problem; refresh text",
+        "first_pass_A": "X",
+        "pseudo_label_id": 4,
+        "pseudo_label": "App use and community",
+        "label_origin": "frozen_2026_10_02_transfer",
+        "star_rating": "1.0",
+        "teacher_margin": 0.08744278706573758,
+        "teacher_margin_percentile_among_324": 6.481481481481481,
+        "teacher_margin_rank_from_lowest": 21,
+        "systems": {
+          "TF-IDF + LR": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.21461711215751658,
+            "percentile_among_324": 0.9259259259259258,
+            "rank_from_lowest_of_324": 3
+          },
+          "mmBERT-small": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.19727084,
+            "percentile_among_324": 15.123456790123456,
+            "rank_from_lowest_of_324": 49
+          },
+          "Nomic v2 MoE": {
+            "predicted_id": 4,
+            "predicted": "App use and community",
+            "equals_pseudo_label": true,
+            "predicted_probability": 0.24892642,
+            "percentile_among_324": 8.024691358024691,
+            "rank_from_lowest_of_324": 26
+          },
+          "mGTE": {
+            "predicted_id": 2,
+            "predicted": "TikTok account and login",
+            "equals_pseudo_label": false,
+            "predicted_probability": 0.21412663,
+            "percentile_among_324": 11.728395061728394,
+            "rank_from_lowest_of_324": 38
+          },
+          "Jina v5 nano": {
+            "predicted_id": 3,
+            "predicted": "Content and creative ideas",
+            "equals_pseudo_label": false,
+            "predicted_probability": 0.20151988,
+            "percentile_among_324": 2.1604938271604937,
+            "rank_from_lowest_of_324": 7
+          },
+          "NusaBERT-base": {
+            "predicted_id": 7,
+            "predicted": "Ads and promotion",
+            "equals_pseudo_label": false,
+            "predicted_probability": 0.1410926,
+            "percentile_among_324": 0.6172839506172839,
+            "rank_from_lowest_of_324": 2
+          }
+        }
+      }
+    ],
+    "system_confidence_summary_324": {
+      "TF-IDF + LR": {
+        "median_confidence_324": 0.4723436211798203,
+        "min": 0.20222897101902787,
+        "max": 0.949846469420348
+      },
+      "mmBERT-small": {
+        "median_confidence_324": 0.313573185,
+        "min": 0.15742213,
+        "max": 0.4772458
+      },
+      "Nomic v2 MoE": {
+        "median_confidence_324": 0.394470235,
+        "min": 0.16413121,
+        "max": 0.6285094
+      },
+      "mGTE": {
+        "median_confidence_324": 0.343985835,
+        "min": 0.15586069,
+        "max": 0.55903286
+      },
+      "Jina v5 nano": {
+        "median_confidence_324": 0.326085385,
+        "min": 0.17511731,
+        "max": 0.6127529
+      },
+      "NusaBERT-base": {
+        "median_confidence_324": 0.18908705999999997,
+        "min": 0.13896911,
+        "max": 0.3962819
+      }
+    },
+    "baseline_refit": {
+      "benchmark_function_check": {
+        "selected_model": "tfidf_logistic_regression",
+        "row_order_identical_to_stored_file": true,
+        "predicted_labels_identical_to_stored_file": true,
+        "validation_macro_f1_none_weights_stored": [
+          0.8264943791126953,
+          0.974119911575063
+        ],
+        "validation_macro_f1_none_weights_refit": [
+          0.8264943791126953,
+          0.974119911575063
+        ],
+        "validation_identical": true,
+        "test_macro_f1_stored": 0.9725653757494589,
+        "test_macro_f1_refit": 0.9725653757494589
+      },
+      "explicit_refit_check": {
+        "vocabulary_size": 19609,
+        "vocabulary_size_stored": 19609,
+        "class_weights_identical": true,
+        "validation_macro_f1": 0.974119911575063,
+        "validation_macro_f1_stored_weights_run": 0.974119911575063,
+        "predictions_identical_to_stored_file": true,
+        "predictions_identical_to_argmax_proba": true,
+        "row_order_identical_to_stored_file": true
+      },
+      "settings": {
+        "input": "outputs/research_2026_10_03/clustered_reviews.csv",
+        "vectorizer": "TfidfVectorizer(ngram_range=(1, 2), max_features=20000, sublinear_tf=True), fitted on training rows",
+        "classifier": "LogisticRegression(max_iter=2000, random_state=42, class_weight=training weights N/(K n_c))",
+        "selected_variant": "weights (chosen on validation macro-F1, as stored)",
+        "sklearn": "1.9.0",
+        "output_file": "paper/lemon8_ieee_rewrite_2026_10_03/analysis/revision_2026_11/tfidf_lr_test_probabilities.csv"
+      }
+    }
+  },
+  "manuscript_checks": [
+    {
+      "claim": "TF-IDF + LR drops most, by 0.157 (Sec. 3.3)",
+      "computed_drop": {
+        "TF-IDF + LR": 0.1568990930054055,
+        "mmBERT-small": 0.12659326996518283,
+        "Nomic v2 MoE": 0.13602950944604686,
+        "mGTE": 0.08751486362265326,
+        "Jina v5 nano": 0.1251701737062978,
+        "NusaBERT-base": 0.055416339418935534
+      },
+      "largest_drop": "TF-IDF + LR"
+    },
+    {
+      "claim": "No system reaches the pseudo-labels' own macro-F1 of 0.821 (Sec. 3.3) / label quality limits every model (Sec. 3.4)",
+      "teacher_minus_system": [
+        {
+          "system": "TF-IDF + LR",
+          "teacher_minus_system_human_macro_f1": 0.005405462164239649,
+          "ci95": [
+            -0.01665454151303861,
+            0.02865063588124283
+          ],
+          "ci99": [
+            -0.025143646677599066,
+            0.037800964009882886
+          ],
+          "fraction_resamples_system_ge_teacher": 0.3228
+        },
+        {
+          "system": "mmBERT-small",
+          "teacher_minus_system_human_macro_f1": 0.05775119454715594,
+          "ci95": [
+            0.01874386616892346,
+            0.10602740490544324
+          ],
+          "ci99": [
+            0.006992849182115749,
+            0.1257587035958368
+          ],
+          "fraction_resamples_system_ge_teacher": 0.0009
+        },
+        {
+          "system": "Nomic v2 MoE",
+          "teacher_minus_system_human_macro_f1": 0.029691372901583746,
+          "ci95": [
+            0.001226482303660468,
+            0.06403288624377736
+          ],
+          "ci99": [
+            -0.006694188359037497,
+            0.07688714002787836
+          ],
+          "fraction_resamples_system_ge_teacher": 0.0195
+        },
+        {
+          "system": "mGTE",
+          "teacher_minus_system_human_macro_f1": 0.010793157675545562,
+          "ci95": [
+            -0.025206597962806596,
+            0.049563835167779756
+          ],
+          "ci99": [
+            -0.037901952754276706,
+            0.06294756137249229
+          ],
+          "fraction_resamples_system_ge_teacher": 0.2726
+        },
+        {
+          "system": "Jina v5 nano",
+          "teacher_minus_system_human_macro_f1": 0.093566089855182,
+          "ci95": [
+            0.04110945880283788,
+            0.15720864269322665
+          ],
+          "ci99": [
+            0.01934697036226778,
+            0.18484768357142659
+          ],
+          "fraction_resamples_system_ge_teacher": 0.0012
+        },
+        {
+          "system": "NusaBERT-base",
+          "teacher_minus_system_human_macro_f1": 0.15503993059704269,
+          "ci95": [
+            0.0860833135389311,
+            0.2315800514498422
+          ],
+          "ci99": [
+            0.06284991616072384,
+            0.251373146835063
+          ],
+          "fraction_resamples_system_ge_teacher": 0.0
+        }
+      ]
+    },
+    {
+      "claim": "App use and community has the lowest F1 for the pseudo-labels and every system except Jina v5 nano, whose weakest is Photo and video editing",
+      "weakest_class_vs_human": {
+        "TF-IDF + LR": "App use and community",
+        "mmBERT-small": "App use and community",
+        "Nomic v2 MoE": "App use and community",
+        "mGTE": "App use and community",
+        "Jina v5 nano": "Photo and video editing",
+        "NusaBERT-base": "App use and community",
+        "Teacher (pseudo-labels)": "App use and community"
+      }
+    },
+    {
+      "claim": "only 7 each in Skin and face analysis and Ads and promotion",
+      "human_support": {
+        "Recipes and cooking": 44,
+        "Lifestyle and recommendations": 80,
+        "TikTok account and login": 41,
+        "Content and creative ideas": 81,
+        "App use and community": 40,
+        "Photo and video editing": 20,
+        "Skin and face analysis": 7,
+        "Ads and promotion": 7
+      }
+    },
+    {
+      "claim": "largest teacher disagreements: 14 Lifestyle->Recipes, 13 Content->App use",
+      "human_lifestyle_pseudo_recipes": 14,
+      "human_content_pseudo_appuse": 13
+    },
+    {
+      "claim": "TF-IDF + LR disagrees with the teacher on only 7 of the 324 test reviews, so it repeats most of the 56 teacher errors",
+      "disagreements_324": 7,
+      "disagreements_320": 7,
+      "repeats_of_56": 53
+    },
+    {
+      "claim": "validation-selected mmBERT-small is fourth of six on both label sets",
+      "rank_pseudo_324": 4,
+      "rank_pseudo_320": 4,
+      "rank_human_320": 4
+    },
+    {
+      "claim": "Abstract: TF-IDF 0.9726 on pseudo-labels falls to 0.8154 on human-checked labels",
+      "pseudo_324": 0.9725653757494589,
+      "pseudo_320_matched": 0.972291858943684,
+      "human_320": 0.8153927659382785
+    },
+    {
+      "claim": "Methods: a second person checked the first labels (protocol)",
+      "workbook_B_instruction_step_4": "4. Kerjakan sendiri. Jangan melihat file pelabel lain, label otomatis, atau hasil model.",
+      "notes_verbatim_identical_A_vs_B": 94
+    }
+  ]
+}
